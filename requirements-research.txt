@@ -1,0 +1,4 @@
+-r requirements-ml.txt
+matplotlib>=3.8
+reportlab>=4.0
+jupyter>=1.0              # ноутбук notebooks/ML_двійник_поля.ipynb

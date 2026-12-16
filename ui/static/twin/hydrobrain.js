@@ -1,0 +1,68 @@
+/* Сторінка «HydroBrain»: що це за ядро поливу, як воно працює у FieldTwin, точність ML-ядра і команда. */
+"use strict";
+(function () {
+  const { el, t } = T;
+  const $ = (id) => document.getElementById(id);
+  T.L({
+    "hb.lead": ["Ядро поливу, на якому працює FieldTwin: погодинна фізика ґрунту й рослини, фільтр Калмана за датчиком і ML, що вчиться лише там, де перевірено краще за фізику.",
+      "The irrigation core behind FieldTwin: hourly soil-and-plant physics, a Kalman filter on the sensor, and ML that learns only where it is proven better than physics."],
+    "hb.what": ["Що таке HydroBrain", "What HydroBrain is"],
+    "hb.what1": ["HydroBrain щогодини рахує, скільки води в кореневій зоні, скільки її забере рослина й погода в найближчі 72 години, і вирішує: поливати зараз, відкласти чи спершу виміряти. Відповідь — норма в міліметрах (= л/м²), обсяг на всю площу, тривалість і ризик водного стресу.",
+      "Every hour HydroBrain estimates how much water is in the root zone, how much the plant and the weather will take over the next 72 hours, and decides: irrigate now, postpone, or measure first. The answer is a depth in millimetres (= l/m²), the volume for the whole area, the run time and the water-stress risk."],
+    "hb.what2": ["Ядро створила команда на Lviv Data Science Summer School 2026. У FieldTwin воно стало «мотором» цифрового двійника поля: журнал поля, параметри, порада поливу, план на тиждень і мережа поливу — усе рахується через нього.",
+      "The core was built by a team at the Lviv Data Science Summer School 2026. In FieldTwin it became the engine of the digital field twin: the field journal, parameters, irrigation advice, the weekly plan and the irrigation network all run through it."],
+    "hb.how": ["З чого складається", "What it is made of"],
+    "hb.ml": ["Точність ML-ядра", "ML core accuracy"],
+    "hb.ml1": ["Прогноз зміни вологості кореневої зони (0–100 см) без поливу. Дані: 14 агроточок України, сезони 2016–2025, ~32 тис. діб реаналізу ERA5-Land; перевірка на пізніших роках (за часом).",
+      "Forecast of the root-zone (0–100 cm) moisture change without irrigation. Data: 14 Ukrainian agro sites, seasons 2016–2025, ~32 k days of ERA5-Land reanalysis; tested on later years (temporal split)."],
+    "hb.ml2": ["MAE — середня абсолютна похибка зміни вологості, процентних пунктів. Обмеження: ціль — реаналіз, а не польові датчики, тому на полі ядро донавчається на ваших вимірах.",
+      "MAE — mean absolute error of the moisture change, percentage points. Limitation: the target is reanalysis, not field sensors, so on a field the core is fine-tuned on your readings."],
+    "hb.c.model": ["Модель", "Model"], "hb.c.h1": ["1 доба", "1 day"], "hb.c.h2": ["2 доби", "2 days"],
+    "hb.team": ["Команда HydroBrain", "The HydroBrain team"],
+    "hb.team1": ["HydroBrain розробили учасники Lviv Data Science Summer School 2026:", "HydroBrain was developed by participants of the Lviv Data Science Summer School 2026:"],
+    "hb.in": ["HydroBrain у FieldTwin", "HydroBrain in FieldTwin"],
+    "hb.in1": ["Відкрийте двійник поля → вкладка «Полив» → «Отримати рекомендацію»: це і є відповідь HydroBrain для вашої ділянки. Параметри ядра — на вкладці «Параметри», точність ML — на вкладці «ML».",
+      "Open the field twin → the Irrigation tab → Get recommendation: that is HydroBrain's answer for your plot. Its parameters are on the Parameters tab, ML accuracy on the ML tab."],
+    "hb.open": ["Відкрити двійник поля", "Open the field twin"],
+  });
+
+  const FLOW = [["Погода (Open-Meteo, ERA5)", "Weather (Open-Meteo, ERA5)"], ["Ґрунт і рельєф (SoilGrids)", "Soil & terrain (SoilGrids)"], ["Датчик вологості", "Moisture sensor"],
+      ["Водний баланс FAO-56", "FAO-56 water balance"], ["Фільтр Калмана", "Kalman filter"], ["Ансамбль 72 год", "72 h ensemble"], ["Рішення про полив", "Irrigation decision"]];
+  const PARTS = [
+      [["Водний баланс FAO-56", "FAO-56 water balance"], ["Пенман–Монтейт для ETo, подвійний коефіцієнт культури Kcb + Ke, ґрунт за Saxton & Rawls, стік SCS-CN, дренаж, засолення.", "Penman–Monteith ETo, dual crop coefficient Kcb + Ke, Saxton & Rawls soil, SCS-CN runoff, drainage, salinity."]],
+      [["Фільтр Калмана", "Kalman filter"], ["Поєднує модель і покази датчика з урахуванням похибок обох; оцінює ще й зсув датчика.", "Blends the model and sensor readings according to the errors of both; also estimates sensor bias."]],
+      [["Ансамбль погоди", "Weather ensemble"], ["Десятки сценаріїв прогнозу → медіана і 10–90 % дефіциту води, ризик стресу за 48 год.", "Dozens of forecast scenarios → median and 10–90 % water deficit, 48-hour stress risk."]],
+      [["Рішення й навчання", "Decision & learning"], ["Поливати / відкласти / не поливати / виміряти; цикли «полив–пауза», дозволені години. Запам'ятовує, коли ви поливаєте більше чи менше за пораду.", "Irrigate / postpone / skip / measure; pulse cycles, allowed hours. Remembers when you water more or less than advised."]],
+      [["ML-ядро", "ML core"], ["Прогнозує природну зміну вологи на 1–2 доби; вмикається лише там, де на перевірці точніше за фізику, і донавчається на вашому датчику.", "Forecasts the natural moisture change 1–2 days ahead; switched on only where it beats physics in validation, and fine-tuned on your sensor."]],
+      [["71 параметр", "71 parameters"], ["Ґрунт, клімат, рослина, техніка поливу, мікроклімат, датчики, невизначеності — кожен з позначкою, звідки він: ви, карта чи розрахунок.", "Soil, climate, plant, equipment, microclimate, sensors, uncertainties — each labelled with its origin: you, a map or a calculation."]],
+    ];
+  const ML = [[["Без змін (persistence)", "No change (persistence)"], "0,233", "0,412"], [["Фізика FAO-56", "FAO-56 physics"], "0,136", "0,225"],
+      [["Фізика, відкалібрована", "Physics, calibrated"], "0,085", "0,137"], [["Ridge + фізичні ознаки", "Ridge + physics features"], "0,052", "0,081"],
+      [["Random Forest + фізичні ознаки", "Random Forest + physics features"], "0,048", "0,071"], [["MLP (нейромережа)", "MLP (neural net)"], "0,048", "0,069"]];
+  const TEAM = ["Alina Shevchenko", "Yaroslava Stetsenko", "Maksym Klymenko", "Yaroslav Dzuibenko", "Ruslan Korytich", "Maryna Bondarenko"];
+  const L = (pair) => pair[T.lang() === "en" ? 1 : 0];
+
+  function render() {
+    document.documentElement.lang = T.lang();
+    document.title = "HydroBrain — FieldTwin";
+    document.querySelectorAll("[data-t]").forEach((n) => { n.textContent = t(n.dataset.t); });
+    document.querySelectorAll("[data-t-title]").forEach((n) => { n.title = t(n.dataset.tTitle); });
+    document.querySelectorAll("#langSeg button").forEach((b) => b.classList.toggle("on", b.dataset.lang === T.lang()));
+    T.fill($("hbFlow"), FLOW.flatMap((p, i) => (i ? [el("i", {}, "→"), el("span", {}, L(p))] : [el("span", {}, L(p))])));
+    T.fill($("hbParts"), PARTS.map(([h, p]) => el("div", {}, el("h3", {}, L(h)), el("p", {}, L(p)))));
+    T.fill($("hbMl"), el("thead", {}, el("tr", {}, ["model", "h1", "h2"].map((k) => el("th", {}, t("hb.c." + k))))),
+      el("tbody", {}, ML.map(([n, a, b]) => el("tr", {}, el("td", {}, L(n)), el("td", {}, a), el("td", {}, b)))));
+    T.fill($("hbTeam"), TEAM.map((n) => el("div", {}, el("span", { class: "av", "aria-hidden": "true" }, n.split(" ").map((w) => w[0]).join("")), el("b", {}, n))));
+  }
+  try { const l = localStorage.getItem("agz-lang"); if (l) T.useLang(l); } catch (_) { /* без сховища */ }
+  document.querySelectorAll("#langSeg button").forEach((b) => b.addEventListener("click", () => {
+    T.useLang(b.dataset.lang); try { localStorage.setItem("agz-lang", b.dataset.lang); } catch (_) { /* ok */ }
+    render();
+  }));
+  $("themeBtn").addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("agz-theme", next); } catch (_) { /* ok */ }
+  });
+  render();
+})();

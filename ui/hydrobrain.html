@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HydroBrain — FieldTwin</title>
+<link rel="icon" type="image/svg+xml" href="/static/img/logo.svg">
+<link rel="stylesheet" href="/static/css/base.css">
+<link rel="stylesheet" href="/static/twin/twin.css">
+<script>
+  // тема й мова — ті самі налаштування, що й на інших сторінках
+  (function () {
+    var t = null, l = null;
+    try { t = localStorage.getItem("agz-theme"); l = localStorage.getItem("agz-lang"); } catch (e) {}
+    if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+    document.documentElement.lang = l === "en" ? "en" : "uk";
+  })();
+</script>
+<style>
+  .hb-wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(14px, 3vw, 28px) 40px; display: grid; gap: 22px; }
+  .hb-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px 26px; }
+  .hb-card h2 { margin-top: 0; }
+  .hb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .hb-grid > div { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: var(--surface-2); }
+  .hb-grid h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .hb-grid p, .hb-card > p { margin: 0; color: var(--muted); line-height: 1.55; }
+  .hb-card > p + p { margin-top: .7em; }
+  .hb-team { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 14px; }
+  .hb-team div { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+  .hb-team .av { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: var(--accent-ink); background: var(--accent); flex-shrink: 0; }
+  .hb-event { display: inline-block; margin-top: 10px; padding: 6px 14px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 15%, var(--surface)); font-weight: 700; }
+  .hb-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+  .hb-flow span { padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); }
+  .hb-flow i { color: var(--muted); font-style: normal; }
+  .hb-ml td:not(:first-child), .hb-ml th:not(:first-child) { text-align: right; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="FieldTwin">
+    <img src="/static/img/logo.svg" alt="" aria-hidden="true">
+    <span><b>FieldTwin</b><small>HydroBrain</small></span>
+  </a>
+  <nav class="topnav" aria-label="FieldTwin">
+    <a href="/" data-t="nav.twin"></a>
+    <a href="/fields" data-t="nav.fields"></a>
+    <a href="/data" data-t="nav.data"></a>
+    <a href="/rotation" data-t="nav.rotation"></a>
+  </nav>
+  <div class="top-actions">
+    <div class="seg seg-sm" role="group" aria-label="Language" id="langSeg">
+      <button type="button" data-lang="uk">UA</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" data-t-title="theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>
+        <g class="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></g></svg>
+    </button>
+  </div>
+</header>
+<div class="hero hero-sm" id="top">
+  <div class="hero-inner">
+    <p class="eyebrow">Lviv Data Science Summer School 2026</p>
+    <h1>HydroBrain</h1>
+    <p class="lead" data-t="hb.lead"></p>
+  </div>
+</div>
+<div class="hb-wrap" id="page">
+  <section class="hb-card">
+    <h2 data-t="hb.what"></h2>
+    <p data-t="hb.what1"></p>
+    <p data-t="hb.what2"></p>
+    <div class="hb-flow" id="hbFlow"></div>
+  </section>
+  <section class="hb-card">
+    <h2 data-t="hb.how"></h2>
+    <div class="hb-grid" id="hbParts"></div>
+  </section>
+  <section class="hb-card">
+    <h2 data-t="hb.ml"></h2>
+    <p data-t="hb.ml1"></p>
+    <div class="md-table"><table class="tbl hb-ml" id="hbMl"></table></div>
+    <p class="hint" data-t="hb.ml2"></p>
+  </section>
+  <section class="hb-card">
+    <h2 data-t="hb.team"></h2>
+    <p data-t="hb.team1"></p>
+    <span class="hb-event">Lviv Data Science Summer School 2026</span>
+    <div class="hb-team" id="hbTeam"></div>
+  </section>
+  <section class="hb-card">
+    <h2 data-t="hb.in"></h2>
+    <p data-t="hb.in1"></p>
+    <p><a class="btn btn-primary" href="/" data-t="hb.open"></a></p>
+  </section>
+</div>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="footer-logo" href="#top" aria-label="FieldTwin">
+          <img src="/static/img/logo.svg" alt="" aria-hidden="true">
+          <span>FieldTwin</span>
+        </a>
+        <p data-t="f.tagline"></p>
+        <span class="footer-challenge" data-t="f.badge"></span>
+      </div>
+      <div class="footer-section">
+        <h2 data-t="f.project"></h2>
+        <p><span data-t="f.author"></span> <b>Yaroslava Stetsenko / Стеценко Ярослава</b></p>
+        <p data-t="f.disclaimer"></p>
+      </div>
+      <div class="footer-section footer-hb">
+        <h2><a href="/hydrobrain">HydroBrain →</a></h2>
+        <p data-t="f.hb"></p>
+        <p class="team">Alina Shevchenko · Yaroslava Stetsenko · Maksym Klymenko · Yaroslav Dzuibenko · Ruslan Korytich · Maryna Bondarenko</p>
+      </div>
+      <div class="footer-section">
+        <h2 data-t="f.sources"></h2>
+        <p>Open-Meteo <span data-t="f.src_weather"></span></p>
+        <p>ERA5-Land <span data-t="f.src_era5"></span></p>
+        <p>ISRIC SoilGrids <span data-t="f.src_soil"></span></p>
+        <p>NASA MODIS <span data-t="f.src_modis"></span></p>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <p data-t="footer"></p>
+      <p class="credits">Leaflet · Chart.js · three.js · © OpenStreetMap · <a href="https://bootstrapmade.com/" rel="noopener" target="_blank">BootstrapMade</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="/static/twin/core.js"></script>
+<script src="/static/twin/hydrobrain.js"></script>
+</body>
+</html>

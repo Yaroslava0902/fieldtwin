@@ -1,0 +1,10 @@
+"""HTTP-шар двійника: лише маршрути, перевірка форми запиту (pydantic) і виклик сервісу.
+Помилки перекладає на HTTP agrozone.errors (UserError → 400, NotFound → 404, джерело даних → 503)."""
+
+from fastapi import APIRouter
+
+from . import insights, irrigation, journal, ml, network, plots, rotation, season
+
+router = APIRouter()
+for module in (plots, journal, season, irrigation, network, rotation, ml, insights):
+    router.include_router(module.router)

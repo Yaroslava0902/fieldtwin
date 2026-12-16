@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FieldTwin — мої поля</title>
+<link rel="icon" type="image/svg+xml" href="/static/img/logo.svg">
+<link rel="stylesheet" href="/static/css/base.css">
+<link rel="stylesheet" href="/static/twin/twin.css">
+<script>
+  // тема й мова — ті самі налаштування, що й на інших сторінках
+  (function () {
+    var t = null, l = null;
+    try { t = localStorage.getItem("agz-theme"); l = localStorage.getItem("agz-lang"); } catch (e) {}
+    if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+    document.documentElement.lang = l === "en" ? "en" : "uk";
+  })();
+</script>
+<style>
+  .fl-wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(14px, 3vw, 28px) 40px; display: grid; gap: 18px; }
+  .fl-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .fl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px; }
+  .fl-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; display: grid; gap: 10px; align-content: start; }
+  .fl-card h3 { margin: 0; display: flex; gap: 8px; align-items: center; font-size: 1.15rem; }
+  .fl-card .meta { color: var(--muted); font-size: .9rem; }
+  .fl-seasons { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .fl-seasons li { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 8px 10px; border-radius: 12px; background: var(--surface-2); }
+  .fl-seasons li.cur { outline: 2px solid var(--accent); }
+  .fl-seasons li .lbl { flex: 1 1 160px; font-weight: 600; }
+  .fl-seasons li .lbl small { display: block; font-weight: 400; color: var(--muted); }
+  .fl-farm { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; }
+  .fl-farm h2 { margin: 0 0 6px; }
+  .fl-sched table { width: 100%; }
+  .fl-empty { text-align: center; padding: 40px 10px; }
+  .row-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+  .row-actions button { padding: 5px 10px; min-height: 34px; }
+  .danger { color: var(--warn); }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="FieldTwin">
+    <img src="/static/img/logo.svg" alt="" aria-hidden="true">
+    <span><b>FieldTwin</b><small data-t="fl.title"></small></span>
+  </a>
+  <nav class="topnav" aria-label="FieldTwin">
+    <a href="/" data-t="nav.twin"></a>
+    <a href="/fields" class="on" data-t="nav.fields"></a>
+    <a href="/data" data-t="nav.data"></a>
+    <a href="/rotation" data-t="nav.rotation"></a>
+  </nav>
+  <div class="top-actions">
+    <div class="seg seg-sm" role="group" aria-label="Language" id="langSeg">
+      <button type="button" data-lang="uk">UA</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" data-t-title="theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>
+        <g class="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></g></svg>
+    </button>
+  </div>
+</header>
+<div class="hero hero-sm" id="top">
+  <div class="hero-inner">
+    <p class="eyebrow">FieldTwin</p>
+    <h1 data-t="fl.title"></h1>
+    <p class="lead" data-t="fl.lead"></p>
+  </div>
+</div>
+<div id="status" role="alert"></div>
+<div id="busy" hidden><span class="spin"></span><span id="busyText"></span></div>
+<div class="fl-wrap" id="page"></div>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="footer-logo" href="#top" aria-label="FieldTwin">
+          <img src="/static/img/logo.svg" alt="" aria-hidden="true">
+          <span>FieldTwin</span>
+        </a>
+        <p data-t="f.tagline"></p>
+        <span class="footer-challenge" data-t="f.badge"></span>
+      </div>
+      <div class="footer-section">
+        <h2 data-t="f.project"></h2>
+        <p><span data-t="f.author"></span> <b>Yaroslava Stetsenko / Стеценко Ярослава</b></p>
+        <p data-t="f.disclaimer"></p>
+      </div>
+      <div class="footer-section footer-hb">
+        <h2><a href="/hydrobrain">HydroBrain →</a></h2>
+        <p data-t="f.hb"></p>
+        <p class="team">Alina Shevchenko · Yaroslava Stetsenko · Maksym Klymenko · Yaroslav Dzuibenko · Ruslan Korytich · Maryna Bondarenko</p>
+      </div>
+      <div class="footer-section">
+        <h2 data-t="f.sources"></h2>
+        <p>Open-Meteo <span data-t="f.src_weather"></span></p>
+        <p>ERA5-Land <span data-t="f.src_era5"></span></p>
+        <p>ISRIC SoilGrids <span data-t="f.src_soil"></span></p>
+        <p>NASA MODIS <span data-t="f.src_modis"></span></p>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <p data-t="footer"></p>
+      <p class="credits">Leaflet · Chart.js · three.js · © OpenStreetMap · <a href="https://bootstrapmade.com/" rel="noopener" target="_blank">BootstrapMade</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="/static/twin/core.js"></script>
+<script src="/static/twin/messages.js"></script>
+<script src="/static/twin/fields.js"></script>
+</body>
+</html>

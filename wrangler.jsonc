@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fieldtwin",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-01",
+  "containers": [
+    {
+      "class_name": "FieldTwin",
+      "image": "./Dockerfile",
+      "instance_type": "basic",
+      "max_instances": 1
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "FIELDTWIN", "class_name": "FieldTwin" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["FieldTwin"] }],
+  "observability": { "enabled": true }
+}

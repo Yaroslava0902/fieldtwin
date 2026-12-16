@@ -1,0 +1,146 @@
+/* FieldTwin — спільний дизайн обох сторінок (двійник і аналіз сівозміни): шрифти Alegreya (SIL OFL, локально),
+   кольори світлої й темної теми, шапка, кнопки, перемикачі. */
+@font-face { font-family: "Alegreya"; font-weight: 400; font-display: swap; src: url(/vendor/fonts/alegreya-cyrillic-400-normal.woff2) format("woff2"); unicode-range: U+0400-04FF; }
+@font-face { font-family: "Alegreya"; font-weight: 400; font-display: swap; src: url(/vendor/fonts/alegreya-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Alegreya"; font-weight: 700; font-display: swap; src: url(/vendor/fonts/alegreya-cyrillic-700-normal.woff2) format("woff2"); unicode-range: U+0400-04FF; }
+@font-face { font-family: "Alegreya"; font-weight: 700; font-display: swap; src: url(/vendor/fonts/alegreya-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-weight: 400; font-display: swap; src: url(/vendor/fonts/alegreya-sans-cyrillic-400-normal.woff2) format("woff2"); unicode-range: U+0400-04FF; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 400; font-display: swap; src: url(/vendor/fonts/alegreya-sans-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-weight: 500; font-display: swap; src: url(/vendor/fonts/alegreya-sans-cyrillic-500-normal.woff2) format("woff2"); unicode-range: U+0400-04FF; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 500; font-display: swap; src: url(/vendor/fonts/alegreya-sans-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-weight: 700; font-display: swap; src: url(/vendor/fonts/alegreya-sans-cyrillic-700-normal.woff2) format("woff2"); unicode-range: U+0400-04FF; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 700; font-display: swap; src: url(/vendor/fonts/alegreya-sans-latin-700-normal.woff2) format("woff2"); }
+
+:root {
+  --topbar-height: 76px;
+  --bg: #f5f3ec; --surface: #ffffff; --surface-2: #f0ede3; --line: #e1dccd;
+  --text: #1d2a22; --muted: #5d6b62; --heading: #173b2a;
+  --accent: #116530; --accent-ink: #ffffff; --accent-soft: #e2efe5;
+  --gold: #c98a1b; --gold-soft: #f8ecd2; --red: #b5412f; --red-soft: #f7e1dc; --blue: #2c6e8f;
+  --shadow: 0 1px 2px rgba(23, 59, 42, .06), 0 8px 24px rgba(23, 59, 42, .07);
+  --radius: 18px; --radius-sm: 12px;
+  /* смислові кольори графіків і схем (ті самі в обох темах за змістом) */
+  --water: #2c6e8f; --soil: #7a5a3a; --leaf: #3d8b4a; --warn: #b5412f; --ok: #2f7d4f; --void: #8a938f; --pump: #7a4fa0;
+  --dry: #d9b97a; --rule: #ebe6d8;
+
+  --font: "Alegreya Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-head: "Alegreya", Georgia, serif;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #0e1411; --surface: #161f1a; --surface-2: #1d2822; --line: #2a372f;
+  --text: #e5ede7; --muted: #9db0a4; --heading: #eef5ef;
+  --accent: #2ea359; --accent-ink: #06130b; --accent-soft: #183526;
+  --gold: #e7b04a; --gold-soft: #3a2f17; --red: #e0735f; --red-soft: #3c211c; --blue: #6db3d6;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px rgba(0, 0, 0, .35);
+  --water: #6bbfdc; --soil: #c9a47c; --leaf: #74c595; --warn: #f08a5d; --ok: #74c595; --void: #76837e; --pump: #b48de0;
+  --dry: #8a7246; --rule: #1f2b25;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.5 var(--font); }
+h1, h2, h3, h4 { font-family: var(--font-head); color: var(--heading); line-height: 1.15; margin: 0 0 .5em; }
+h2 { font-size: 1.7rem; } h3 { font-size: 1.25rem; margin-top: 1.2em; } h4 { font-size: 1.05rem; }
+a { color: var(--accent); }
+.hidden { display: none !important; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px 48px; }
+.hint { color: var(--muted); margin: .2em 0 1em; font-size: .97rem; }
+
+/* ---------- top bar ---------- */
+.topbar { position: sticky; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 16px; padding-top: max(10px, env(safe-area-inset-top));
+  background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--heading); }
+.brand img { width: 32px; height: 32px; object-fit: contain; }
+.brand span { display: flex; flex-direction: column; line-height: 1.05; }
+.brand b { font-family: var(--font-head); font-size: 1.3rem; }
+.brand small { color: var(--muted); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
+.top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.icon-btn { width: 42px; height: 42px; padding: 0; line-height: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--surface);
+  display: grid; place-items: center; cursor: pointer; color: var(--text); flex-shrink: 0; }
+.icon-btn svg { display: block; width: 20px; height: 20px; margin: auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.icon-btn .i-moon { fill: currentColor; stroke: none; }
+[data-theme="dark"] .icon-btn .i-moon, :root:not([data-theme="dark"]) .icon-btn .i-sun { display: none; }
+
+
+/* навігація між двійником і аналізом сівозміни */
+.topnav { display: flex; gap: 4px; margin: 0 auto 0 18px; flex-wrap: wrap; }
+.topnav a, .topnav button { border: 0; background: transparent; color: var(--muted); font: 600 1rem var(--font); padding: 8px 12px;
+  border-radius: 999px; cursor: pointer; min-height: 40px; text-decoration: none; display: inline-flex; align-items: center; }
+.topnav a.on, .topnav button.on { color: var(--accent); background: var(--accent-soft); }
+@media (max-width: 760px) { .topnav { margin: 0; gap: 0; } .brand small { display: none; } }
+
+/* ---------- buttons ---------- */
+.btn { font: 600 1rem var(--font); border-radius: 999px; padding: 10px 18px; border: 1px solid transparent; cursor: pointer;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { filter: brightness(1.07); }
+.btn-ghost { background: transparent; border-color: var(--line); color: var(--text); }
+.btn-ghost:hover { background: var(--surface-2); }
+.btn-lg { padding: 13px 26px; font-size: 1.08rem; }
+.btn[disabled] { opacity: .55; cursor: progress; }
+.seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+.seg button { border: 0; background: transparent; color: var(--text); font: 500 .97rem var(--font); padding: 8px 14px;
+  border-radius: 999px; cursor: pointer; min-height: 38px; }
+.seg button.on { background: var(--accent); color: var(--accent-ink); }
+.seg-sm button { padding: 5px 11px; min-height: 32px; font-size: .88rem; }
+
+/* ---------- спільний шаблон сторінок (BootstrapMade): банер і підвал ---------- */
+.hero { position: relative; color: #fff; min-height: 440px; display: flex; align-items: flex-end;
+  background: linear-gradient(180deg, rgba(10, 30, 18, .25), rgba(10, 30, 18, .78)), url(/static/img/hero_fields.jpg) center/cover; }
+.hero-inner { max-width: 1180px; width: 100%; margin: 0 auto; padding: 72px 16px 40px; }
+.hero h1 { color: #fff; font-size: clamp(2.2rem, 6vw, 3.6rem); max-width: 14ch; }
+.hero .lead { font-size: clamp(1.05rem, 2.4vw, 1.25rem); max-width: 60ch; opacity: .95; color: #fff; }
+.eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; opacity: .9; margin: 0 0 .6em; }
+.hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 24px; }
+.hero-badges span { border: 1px solid rgba(255, 255, 255, .45); border-radius: 999px; padding: 3px 12px; font-size: .85rem;
+  background: rgba(255, 255, 255, .08); }
+
+/* компактний банер для робочих сторінок: заголовок і опис змінюються разом із вкладкою */
+.hero.hero-sm { min-height: 0; }
+.hero.hero-sm .hero-inner { padding: 44px 16px 74px; max-width: 1360px; }
+.hero.hero-sm h1 { font-size: clamp(1.9rem, 4.4vw, 2.8rem); max-width: none; margin-bottom: .3em; }
+.hero.hero-sm .lead { margin: 0; }
+@media (max-width: 760px) { .hero.hero-sm .hero-inner { padding: 28px 16px 64px; } }
+/* ---------- footer ---------- */
+.footer { border-top: 1px solid var(--line); padding: 48px 16px calc(24px + env(safe-area-inset-bottom)); background: var(--surface); }
+.footer-inner { max-width: 1180px; margin: 0 auto; }
+.footer-main { display: grid; grid-template-columns: minmax(240px, 1.35fr) repeat(3, minmax(170px, 1fr)); gap: clamp(28px, 6vw, 80px); padding-bottom: 36px; }
+.footer-brand p, .footer-section p { margin: .35em 0; color: var(--muted); font-size: .92rem; line-height: 1.45; }
+.footer-logo { display: inline-flex; align-items: center; gap: 10px; color: var(--heading); text-decoration: none; font: 700 1.35rem var(--font-head); }
+.footer-logo img { width: 30px; height: 30px; object-fit: contain; }
+.footer-brand > p { max-width: 30ch; margin: .7em 0 1em; }
+.footer-challenge { display: inline-flex; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: .75rem; letter-spacing: .04em; }
+.footer-section h2 { margin: 3px 0 12px; color: var(--text); font: 700 .78rem var(--font); letter-spacing: .1em; text-transform: uppercase; }
+.footer-section b { color: var(--text); font-weight: 600; }
+.footer-section p[data-i18n="f.disclaimer"] { margin-top: 12px; max-width: 38ch; }
+.footer-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .78rem; }
+.footer-meta p { margin: 0; }
+.credits { margin-left: auto !important; }
+.credits a { color: inherit; text-underline-offset: 2px; }
+@media (max-width: 760px) {
+  .footer { padding-top: 36px; }
+  .footer-main { grid-template-columns: 1fr; gap: 28px; padding-bottom: 28px; }
+  .footer-meta { display: grid; }
+  .credits { margin-left: 0 !important; }
+}
+
+
+/* шапка на вузьких екранах — однаково на всіх сторінках */
+@media (max-width: 960px) {
+  .topbar { flex-wrap: wrap; gap: 8px; }
+  .topnav { order: 3; width: 100%; margin: 0; overflow-x: auto; flex-wrap: nowrap; }
+  .topnav a, .topnav button { white-space: nowrap; }
+}
+@media (max-width: 560px) {
+  .brand small { display: none; }
+  .brand { gap: 6px; }
+  .topnav a, .topnav button { padding: 6px 9px; font-size: .9rem; }
+}
+/* кнопка вибору файлу в стилі шаблону */
+input[type=file]::file-selector-button { font: 600 .92rem var(--font); border: 1px solid var(--line); background: var(--surface-2);
+  color: var(--text); border-radius: 999px; padding: 6px 14px; margin-right: 10px; cursor: pointer; }
+@media (min-width: 761px) and (max-width: 1100px) { .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; } }

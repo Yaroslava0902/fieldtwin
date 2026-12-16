@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.idea/
+.DS_Store
+.env
+agrozone_data/
+*.zip
+
+agrozone_data/
+
+# Local Cloud Run deployment configuration
+/scripts/deploy_cloud_run.sh
+
+node_modules
+.wrangler

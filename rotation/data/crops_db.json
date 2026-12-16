@@ -1,0 +1,5695 @@
+{
+ "meta": {
+  "version": "1.14",
+  "note": "Values tagged LITERATURE were checked against the cited tables in Nov 2026. Values tagged HEURISTIC are team estimates, analogs or regional assumptions and must be reviewed by a local agronomist.",
+  "citations": {
+   "FAO-56": "Allen R.G., Pereira L.S., Raes D., Smith M. (1998). Crop evapotranspiration. FAO Irrigation and Drainage Paper 56.",
+   "FAO-33": "Doorenbos J., Kassam A.H. (1979). Yield response to water. FAO Irrigation and Drainage Paper 33.",
+   "FAO-66": "Steduto P., Hsiao T.C., Fereres E., Raes D. (2012). Crop yield response to water. FAO Irrigation and Drainage Paper 66.",
+   "Panagos 2015": "Panagos P. et al. (2015). Estimating the soil erosion cover-management factor at the European scale. Land Use Policy 48:38-50.",
+   "IPCC 2006": "IPCC (2006). Guidelines for National Greenhouse Gas Inventories, Vol. 4, Ch. 11, Table 11.2.",
+   "Porter & Gawith 1999": "Porter J.R., Gawith M. (1999). Temperatures and the growth and development of wheat: a review. Eur. J. Agron. 10:23-36.",
+   "Luo 2011": "Luo Q. (2011). Temperature thresholds and crop production: a review. Climatic Change 109:583-598.",
+   "DüV 2020": "Düngeverordnung (2017, amended 2020), Anlage 7: Nährstoffgehalte pflanzlicher Erzeugnisse. BGBl. I 2020, 855-860.",
+   "Peoples 2009": "Peoples M.B. et al. (2009). The contributions of nitrogen-fixing crop legumes to the productivity of agricultural systems. Symbiosis 48:1-17.",
+   "MSU 2014": "Phillips B. (2014). Identifying and preventing freeze damage in fall vegetables. Michigan State University Extension.",
+   "USDA FDC": "USDA FoodData Central (SR Legacy): water and protein content of raw products.",
+   "Mohler & Johnson 2009": "Mohler C.L., Johnson S.E. (2009). Crop Rotation on Organic Farms: A Planning Manual. NRAES-177."
+  }
+ },
+ "crops": [
+  {
+   "crop_id": "winter_wheat",
+   "name_en": "Winter wheat",
+   "name_uk": "Пшениця озима",
+   "category": "cereal",
+   "botanical_family": "Poaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "grain"
+   ],
+   "sowing": {
+    "month": 9,
+    "day": 25
+   },
+   "season_class": "winter",
+   "min_return_interval_years": 2,
+   "water_phenology": {
+    "kc_ini": 0.4,
+    "kc_mid": 1.15,
+    "kc_end": 0.3,
+    "stage_days": [
+     165,
+     60,
+     45,
+     23
+    ],
+    "root_depth_m": 1.5,
+    "depletion_p": 0.55,
+    "ky": 1.05,
+    "height_m": 1.0,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "HEURISTIC",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "LITERATURE",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12 (frozen soils)",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12 (0.25-0.40)",
+     "stage_days": "Adapted to the Ukrainian Forest-Steppe calendar (team estimate); FAO-56 Table 11 lists 160/75/75/25 for Idaho, Oct",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (1.5-1.8)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "FAO-33 (Doorenbos & Kassam, 1979), seasonal Ky, as tabulated in FAO-66 (Steduto et al., 2012)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 0.0,
+    "gdd_maturity": 2000,
+    "t_frost_damage_c": -17.0,
+    "t_heat_stress_c": 31.0,
+    "provenance": {
+     "t_base_c": "LITERATURE",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "LITERATURE",
+     "t_heat_stress_c": "LITERATURE"
+    },
+    "sources": {
+     "t_base_c": "Porter & Gawith, 1999, Eur. J. Agron. 10:23-36",
+     "gdd_maturity": "Typical value, team estimate",
+     "t_frost_damage_c": "Porter & Gawith, 1999, Eur. J. Agron. 10:23-36 (lethal minimum ~-17.2 °C, hardened)",
+     "t_heat_stress_c": "Porter & Gawith, 1999, Eur. J. Agron. 10:23-36 (anthesis upper threshold)"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 18.1,
+    "provenance": {
+     "n_removal_kg_per_t": "LITERATURE"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "DüV 2020 (German Fertiliser Ordinance) Annex 7, N content of the harvested product (kg N/dt FM × 10), wheat 12 % protein"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.89,
+    "ag_slope": 1.61,
+    "ag_intercept": 0.4,
+    "r_bg": 0.23,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "LITERATURE",
+     "ag_slope": "LITERATURE",
+     "ag_intercept": "LITERATURE",
+     "r_bg": "LITERATURE",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2 (winter wheat)",
+     "ag_slope": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "ag_intercept": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "r_bg": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.2,
+    "cn_cover": "small_grain",
+    "provenance": {
+     "rusle_c": "LITERATURE",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Panagos et al., 2015, Land Use Policy 48:38-50, Table 1 (common wheat)",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "After maize: high Fusarium head blight / mycotoxin risk; after a late harvest sowing is delayed.",
+   "notes_uk": "Після кукурудзи — високий ризик фузаріозу колоса й мікотоксинів; після пізнього збирання сівба запізнюється.",
+   "economics": {
+    "ref_yield_t_ha": 5.0,
+    "price_uah_t": 8000,
+    "cost_uah_ha": 22000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "price_uah_t": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "cost_uah_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)"
+    }
+   }
+  },
+  {
+   "crop_id": "spring_barley",
+   "name_en": "Spring barley",
+   "name_uk": "Ячмінь ярий",
+   "category": "cereal",
+   "botanical_family": "Poaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "grain"
+   ],
+   "sowing": {
+    "month": 4,
+    "day": 1
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 2,
+   "water_phenology": {
+    "kc_ini": 0.3,
+    "kc_mid": 1.15,
+    "kc_end": 0.25,
+    "stage_days": [
+     15,
+     25,
+     40,
+     20
+    ],
+    "root_depth_m": 1.0,
+    "depletion_p": 0.55,
+    "ky": 1.0,
+    "height_m": 1.0,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "HEURISTIC",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "HEURISTIC",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12, crop-group Kc ini (cereals)",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12",
+     "stage_days": "Adapted to the Ukrainian Forest-Steppe calendar (team estimate)",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (1.0-1.5)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "Analog of winter wheat (no crop-specific table value)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 0.0,
+    "gdd_maturity": 1400,
+    "t_frost_damage_c": -4.0,
+    "t_heat_stress_c": 30.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "HEURISTIC",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "As wheat",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Team estimate",
+     "t_heat_stress_c": "Team estimate"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 16.5,
+    "provenance": {
+     "n_removal_kg_per_t": "LITERATURE"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "DüV 2020 (German Fertiliser Ordinance) Annex 7, N content of the harvested product (kg N/dt FM × 10), spring feed barley 12 % protein"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.89,
+    "ag_slope": 0.98,
+    "ag_intercept": 0.59,
+    "r_bg": 0.22,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "LITERATURE",
+     "ag_slope": "LITERATURE",
+     "ag_intercept": "LITERATURE",
+     "r_bg": "LITERATURE",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "ag_slope": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "ag_intercept": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "r_bg": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.21,
+    "cn_cover": "small_grain",
+    "provenance": {
+     "rusle_c": "LITERATURE",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Panagos et al., 2015, Land Use Policy 48:38-50, Table 1",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "",
+   "notes_uk": "",
+   "economics": {
+    "ref_yield_t_ha": 3.5,
+    "price_uah_t": 7000,
+    "cost_uah_ha": 17000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "price_uah_t": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "cost_uah_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)"
+    }
+   }
+  },
+  {
+   "crop_id": "maize",
+   "name_en": "Grain maize",
+   "name_uk": "Кукурудза на зерно",
+   "category": "cereal",
+   "botanical_family": "Poaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "row"
+   ],
+   "sowing": {
+    "month": 4,
+    "day": 25
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 2,
+   "water_phenology": {
+    "kc_ini": 0.3,
+    "kc_mid": 1.2,
+    "kc_end": 0.35,
+    "stage_days": [
+     30,
+     40,
+     50,
+     30
+    ],
+    "root_depth_m": 1.5,
+    "depletion_p": 0.55,
+    "ky": 1.25,
+    "height_m": 2.0,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "LITERATURE",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "LITERATURE",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12, crop-group Kc ini (cereals)",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12 (0.60-0.35, dry harvest)",
+     "stage_days": "FAO-56 (Allen et al., 1998), Table 11 (April, Spain/California)",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (1.0-1.7)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "FAO-33 (Doorenbos & Kassam, 1979), seasonal Ky, as tabulated in FAO-66 (Steduto et al., 2012)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 10.0,
+    "gdd_maturity": 1500,
+    "t_frost_damage_c": -2.0,
+    "t_heat_stress_c": 35.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "HEURISTIC",
+     "t_heat_stress_c": "LITERATURE"
+    },
+    "sources": {
+     "t_base_c": "Common base temperature, team choice",
+     "gdd_maturity": "Mid-early hybrid, team estimate",
+     "t_frost_damage_c": "Team estimate",
+     "t_heat_stress_c": "Luo 2011, Climatic Change 109:583-598 (review of crop temperature thresholds): maize pollen viability is lost above 35 °C"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 13.8,
+    "provenance": {
+     "n_removal_kg_per_t": "LITERATURE"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "DüV 2020 (German Fertiliser Ordinance) Annex 7, N content of the harvested product (kg N/dt FM × 10), grain maize 10 % protein"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.87,
+    "ag_slope": 1.03,
+    "ag_intercept": 0.61,
+    "r_bg": 0.22,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "LITERATURE",
+     "ag_slope": "LITERATURE",
+     "ag_intercept": "LITERATURE",
+     "r_bg": "LITERATURE",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "ag_slope": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "ag_intercept": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "r_bg": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.38,
+    "cn_cover": "row",
+    "provenance": {
+     "rusle_c": "LITERATURE",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Panagos et al., 2015, Land Use Policy 48:38-50, Table 1",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "Late harvest leaves little time to sow a winter crop; residues carry Fusarium into wheat.",
+   "notes_uk": "Пізнє збирання майже не лишає часу на озимі; рештки переносять фузаріоз на пшеницю.",
+   "economics": {
+    "ref_yield_t_ha": 7.0,
+    "price_uah_t": 7500,
+    "cost_uah_ha": 32000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "price_uah_t": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "cost_uah_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)"
+    }
+   }
+  },
+  {
+   "crop_id": "winter_rye",
+   "name_en": "Winter rye",
+   "name_uk": "Жито озиме",
+   "category": "cereal",
+   "botanical_family": "Poaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "grain"
+   ],
+   "sowing": {
+    "month": 9,
+    "day": 20
+   },
+   "season_class": "winter",
+   "min_return_interval_years": 2,
+   "water_phenology": {
+    "kc_ini": 0.4,
+    "kc_mid": 1.15,
+    "kc_end": 0.3,
+    "stage_days": [
+     165,
+     55,
+     45,
+     20
+    ],
+    "root_depth_m": 1.5,
+    "depletion_p": 0.55,
+    "ky": 1.05,
+    "height_m": 1.3,
+    "provenance": {
+     "kc_ini": "HEURISTIC",
+     "kc_mid": "HEURISTIC",
+     "kc_end": "HEURISTIC",
+     "stage_days": "HEURISTIC",
+     "root_depth_m": "HEURISTIC",
+     "depletion_p": "HEURISTIC",
+     "ky": "HEURISTIC",
+     "height_m": "HEURISTIC"
+    },
+    "sources": {
+     "kc_ini": "Analog of winter wheat (no crop-specific table value)",
+     "kc_mid": "Analog of winter wheat (no crop-specific table value)",
+     "kc_end": "Analog of winter wheat (no crop-specific table value)",
+     "stage_days": "Adapted to the Ukrainian Forest-Steppe calendar (team estimate)",
+     "root_depth_m": "Analog of wheat (no crop-specific table value)",
+     "depletion_p": "Analog of wheat (no crop-specific table value)",
+     "ky": "Analog of winter wheat (no crop-specific table value)",
+     "height_m": "Team estimate"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 0.0,
+    "gdd_maturity": 1800,
+    "t_frost_damage_c": -25.0,
+    "t_heat_stress_c": 31.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "HEURISTIC",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "As wheat",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Team estimate (very winter-hardy)",
+     "t_heat_stress_c": "Analog of wheat (no crop-specific table value)"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 15.1,
+    "provenance": {
+     "n_removal_kg_per_t": "LITERATURE"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "DüV 2020 (German Fertiliser Ordinance) Annex 7, N content of the harvested product (kg N/dt FM × 10), rye 11 % protein"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.88,
+    "ag_slope": 1.09,
+    "ag_intercept": 0.88,
+    "r_bg": 0.23,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "LITERATURE",
+     "ag_slope": "LITERATURE",
+     "ag_intercept": "LITERATURE",
+     "r_bg": "HEURISTIC",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "ag_slope": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2 (all-grain default)",
+     "ag_intercept": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "r_bg": "Analog of winter wheat (no crop-specific table value); IPCC gives NA",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.2,
+    "cn_cover": "small_grain",
+    "provenance": {
+     "rusle_c": "LITERATURE",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Panagos et al., 2015, Land Use Policy 48:38-50, Table 1",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "",
+   "notes_uk": "",
+   "economics": {
+    "ref_yield_t_ha": 3.5,
+    "price_uah_t": 6500,
+    "cost_uah_ha": 15000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "price_uah_t": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "cost_uah_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)"
+    }
+   }
+  },
+  {
+   "crop_id": "sorghum",
+   "name_en": "Grain sorghum",
+   "name_uk": "Сорго зернове",
+   "category": "cereal",
+   "botanical_family": "Poaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "row"
+   ],
+   "sowing": {
+    "month": 5,
+    "day": 10
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 2,
+   "water_phenology": {
+    "kc_ini": 0.3,
+    "kc_mid": 1.05,
+    "kc_end": 0.55,
+    "stage_days": [
+     20,
+     35,
+     40,
+     30
+    ],
+    "root_depth_m": 1.5,
+    "depletion_p": 0.55,
+    "ky": 0.9,
+    "height_m": 1.5,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "LITERATURE",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "LITERATURE",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12, crop-group Kc ini (cereals)",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12 (1.00-1.10)",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12",
+     "stage_days": "FAO-56 (Allen et al., 1998), Table 11 (May/June)",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (1.0-2.0)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "FAO-33 (Doorenbos & Kassam, 1979), seasonal Ky, as tabulated in FAO-66 (Steduto et al., 2012)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 10.0,
+    "gdd_maturity": 1500,
+    "t_frost_damage_c": -1.0,
+    "t_heat_stress_c": 40.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "HEURISTIC",
+     "t_heat_stress_c": "LITERATURE"
+    },
+    "sources": {
+     "t_base_c": "Team choice",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Team estimate",
+     "t_heat_stress_c": "Luo 2011, Climatic Change 109:583-598 (review of crop temperature thresholds): sorghum yield failure point 40/30 °C (Prasad et al. 2006)"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 17.0,
+    "provenance": {
+     "n_removal_kg_per_t": "DERIVED"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "Derived: protein of the harvested product (USDA FoodData Central) ÷ 6.25 (Jones factor), per t fresh product (sorghum grain 10.6 % protein)"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.89,
+    "ag_slope": 0.88,
+    "ag_intercept": 1.33,
+    "r_bg": 0.22,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "LITERATURE",
+     "ag_slope": "LITERATURE",
+     "ag_intercept": "LITERATURE",
+     "r_bg": "HEURISTIC",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "ag_slope": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "ag_intercept": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "r_bg": "Analog of maize (no crop-specific table value); IPCC gives NA",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.38,
+    "cn_cover": "row",
+    "provenance": {
+     "rusle_c": "HEURISTIC",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Analog of grain maize (no crop-specific table value) (Panagos has no sorghum row)",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "Drought-tolerant; needs warm soil at sowing; market outlets are thinner than for maize.",
+   "notes_uk": "Посухостійке; потребує теплого ґрунту під час сівби; ринок вужчий, ніж для кукурудзи.",
+   "economics": {
+    "ref_yield_t_ha": 5.0,
+    "price_uah_t": 6000,
+    "cost_uah_ha": 24000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "price_uah_t": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "cost_uah_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)"
+    }
+   }
+  },
+  {
+   "crop_id": "oats",
+   "name_en": "Oats",
+   "name_uk": "Овес",
+   "category": "cereal",
+   "botanical_family": "Poaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "grain"
+   ],
+   "sowing": {
+    "month": 4,
+    "day": 1
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 2,
+   "water_phenology": {
+    "kc_ini": 0.3,
+    "kc_mid": 1.15,
+    "kc_end": 0.25,
+    "stage_days": [
+     15,
+     25,
+     45,
+     20
+    ],
+    "root_depth_m": 1.0,
+    "depletion_p": 0.55,
+    "ky": 1.0,
+    "height_m": 1.0,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "HEURISTIC",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "HEURISTIC",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12, crop-group Kc ini (cereals)",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12",
+     "stage_days": "Adapted to the Ukrainian Forest-Steppe calendar (team estimate)",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (1.0-1.5)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "Analog of winter wheat (no crop-specific table value)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 0.0,
+    "gdd_maturity": 1400,
+    "t_frost_damage_c": -4.0,
+    "t_heat_stress_c": 30.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "HEURISTIC",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "As wheat",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Team estimate",
+     "t_heat_stress_c": "Team estimate"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 15.1,
+    "provenance": {
+     "n_removal_kg_per_t": "LITERATURE"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "DüV 2020 (German Fertiliser Ordinance) Annex 7, N content of the harvested product (kg N/dt FM × 10), oats 11 % protein"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.89,
+    "ag_slope": 0.91,
+    "ag_intercept": 0.89,
+    "r_bg": 0.25,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "LITERATURE",
+     "ag_slope": "LITERATURE",
+     "ag_intercept": "LITERATURE",
+     "r_bg": "LITERATURE",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "ag_slope": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "ag_intercept": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "r_bg": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.2,
+    "cn_cover": "small_grain",
+    "provenance": {
+     "rusle_c": "HEURISTIC",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Analog of wheat/rye (no crop-specific table value) (Panagos has no oats row)",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "",
+   "notes_uk": "",
+   "economics": {
+    "ref_yield_t_ha": 3.0,
+    "price_uah_t": 6000,
+    "cost_uah_ha": 14000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "price_uah_t": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "cost_uah_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)"
+    }
+   }
+  },
+  {
+   "crop_id": "soybean",
+   "name_en": "Soybean",
+   "name_uk": "Соя",
+   "category": "legume",
+   "botanical_family": "Fabaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": true,
+   "equipment": [
+    "row"
+   ],
+   "sowing": {
+    "month": 5,
+    "day": 5
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 3,
+   "water_phenology": {
+    "kc_ini": 0.4,
+    "kc_mid": 1.15,
+    "kc_end": 0.5,
+    "stage_days": [
+     20,
+     35,
+     60,
+     25
+    ],
+    "root_depth_m": 1.0,
+    "depletion_p": 0.5,
+    "ky": 0.85,
+    "height_m": 0.8,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "LITERATURE",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "LITERATURE",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12, crop-group Kc ini (legumes)",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12",
+     "stage_days": "FAO-56 (Allen et al., 1998), Table 11 (May, Central USA)",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (0.6-1.3)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "FAO-33 (Doorenbos & Kassam, 1979), seasonal Ky, as tabulated in FAO-66 (Steduto et al., 2012)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12 (0.5-1.0)"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 10.0,
+    "gdd_maturity": 1300,
+    "t_frost_damage_c": -2.0,
+    "t_heat_stress_c": 35.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "HEURISTIC",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "Team choice",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Team estimate",
+     "t_heat_stress_c": "Team estimate"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 44.0,
+    "provenance": {
+     "n_removal_kg_per_t": "LITERATURE"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "DüV 2020 (German Fertiliser Ordinance) Annex 7, N content of the harvested product (kg N/dt FM × 10), soybean 32 % protein"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.91,
+    "ag_slope": 0.93,
+    "ag_intercept": 1.35,
+    "r_bg": 0.19,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "LITERATURE",
+     "ag_slope": "LITERATURE",
+     "ag_intercept": "LITERATURE",
+     "r_bg": "LITERATURE",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "ag_slope": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "ag_intercept": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "r_bg": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.28,
+    "cn_cover": "row",
+    "provenance": {
+     "rusle_c": "LITERATURE",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Panagos et al., 2015, Land Use Policy 48:38-50, Table 1",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "Shares Sclerotinia (white mould) with sunflower and rapeseed — keep them apart in time.",
+   "notes_uk": "Має спільну склеротинію з соняшником і ріпаком — розводьте їх у часі.",
+   "economics": {
+    "ref_yield_t_ha": 2.6,
+    "price_uah_t": 15000,
+    "cost_uah_ha": 22000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "price_uah_t": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "cost_uah_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)"
+    }
+   }
+  },
+  {
+   "crop_id": "field_pea",
+   "name_en": "Field pea",
+   "name_uk": "Горох",
+   "category": "legume",
+   "botanical_family": "Fabaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": true,
+   "equipment": [
+    "grain"
+   ],
+   "sowing": {
+    "month": 3,
+    "day": 25
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 5,
+   "water_phenology": {
+    "kc_ini": 0.4,
+    "kc_mid": 1.15,
+    "kc_end": 0.3,
+    "stage_days": [
+     15,
+     25,
+     35,
+     15
+    ],
+    "root_depth_m": 0.8,
+    "depletion_p": 0.4,
+    "ky": 1.15,
+    "height_m": 0.5,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "LITERATURE",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "LITERATURE",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12, crop-group Kc ini (legumes)",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12 (dry/seed)",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12",
+     "stage_days": "FAO-56 (Allen et al., 1998), Table 11 (May, Europe)",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (0.6-1.0)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22 (dry/seed)",
+     "ky": "FAO-33 (Doorenbos & Kassam, 1979), seasonal Ky, as tabulated in FAO-66 (Steduto et al., 2012)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 4.0,
+    "gdd_maturity": 1100,
+    "t_frost_damage_c": -4.0,
+    "t_heat_stress_c": 30.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "HEURISTIC",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "Team estimate",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Team estimate",
+     "t_heat_stress_c": "Team estimate"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 36.0,
+    "provenance": {
+     "n_removal_kg_per_t": "LITERATURE"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "DüV 2020 (German Fertiliser Ordinance) Annex 7, N content of the harvested product (kg N/dt FM × 10), pea 26 % protein"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.91,
+    "ag_slope": 1.13,
+    "ag_intercept": 0.85,
+    "r_bg": 0.19,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "LITERATURE",
+     "ag_slope": "LITERATURE",
+     "ag_intercept": "LITERATURE",
+     "r_bg": "LITERATURE",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2 (beans & pulses)",
+     "ag_slope": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "ag_intercept": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "r_bg": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.32,
+    "cn_cover": "legume",
+    "provenance": {
+     "rusle_c": "LITERATURE",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Panagos et al., 2015, Land Use Policy 48:38-50, Table 1 (dried pulses)",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "Root rots (Fusarium, Aphanomyces) build up if peas return sooner than every 5-6 years.",
+   "notes_uk": "Кореневі гнилі накопичуються, якщо горох повертається частіше ніж раз на 5–6 років.",
+   "economics": {
+    "ref_yield_t_ha": 2.5,
+    "price_uah_t": 9000,
+    "cost_uah_ha": 15000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "price_uah_t": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "cost_uah_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)"
+    }
+   }
+  },
+  {
+   "crop_id": "chickpea",
+   "name_en": "Chickpea",
+   "name_uk": "Нут",
+   "category": "legume",
+   "botanical_family": "Fabaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": true,
+   "equipment": [
+    "grain"
+   ],
+   "sowing": {
+    "month": 4,
+    "day": 5
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 4,
+   "water_phenology": {
+    "kc_ini": 0.4,
+    "kc_mid": 1.0,
+    "kc_end": 0.35,
+    "stage_days": [
+     20,
+     30,
+     45,
+     20
+    ],
+    "root_depth_m": 0.8,
+    "depletion_p": 0.5,
+    "ky": 1.15,
+    "height_m": 0.4,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "HEURISTIC",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "HEURISTIC",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12, crop-group Kc ini (legumes)",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12",
+     "stage_days": "Adapted to the Ukrainian Forest-Steppe calendar (team estimate)",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (0.6-1.0)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "Analog of beans/peas (no crop-specific table value)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 3.0,
+    "gdd_maturity": 1300,
+    "t_frost_damage_c": -4.0,
+    "t_heat_stress_c": 33.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "HEURISTIC",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "Team estimate",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Team estimate",
+     "t_heat_stress_c": "Team estimate"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 35,
+    "provenance": {
+     "n_removal_kg_per_t": "HEURISTIC"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "Typical N concentration of the harvested product (team estimate)"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.91,
+    "ag_slope": 1.13,
+    "ag_intercept": 0.85,
+    "r_bg": 0.19,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "LITERATURE",
+     "ag_slope": "LITERATURE",
+     "ag_intercept": "LITERATURE",
+     "r_bg": "LITERATURE",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2 (beans & pulses)",
+     "ag_slope": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "ag_intercept": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "r_bg": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.32,
+    "cn_cover": "legume",
+    "provenance": {
+     "rusle_c": "LITERATURE",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Panagos et al., 2015, Land Use Policy 48:38-50, Table 1 (dried pulses)",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "Drought-tolerant pulse for the South; Ascochyta blight in wet springs.",
+   "notes_uk": "Посухостійка зернобобова для Півдня; аскохітоз у вологі весни.",
+   "economics": {
+    "ref_yield_t_ha": 1.8,
+    "price_uah_t": 18000,
+    "cost_uah_ha": 15000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "price_uah_t": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "cost_uah_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)"
+    }
+   }
+  },
+  {
+   "crop_id": "lentil",
+   "name_en": "Lentil",
+   "name_uk": "Сочевиця",
+   "category": "legume",
+   "botanical_family": "Fabaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": true,
+   "equipment": [
+    "grain"
+   ],
+   "sowing": {
+    "month": 4,
+    "day": 1
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 4,
+   "water_phenology": {
+    "kc_ini": 0.4,
+    "kc_mid": 1.1,
+    "kc_end": 0.3,
+    "stage_days": [
+     15,
+     25,
+     40,
+     20
+    ],
+    "root_depth_m": 0.7,
+    "depletion_p": 0.5,
+    "ky": 1.15,
+    "height_m": 0.5,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "HEURISTIC",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "HEURISTIC",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12, crop-group Kc ini (legumes)",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12",
+     "stage_days": "Adapted to the Ukrainian Forest-Steppe calendar (team estimate); FAO-56 Table 11 lists 150 days for Europe",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (0.6-0.8)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "Analog of beans/peas (no crop-specific table value)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 3.0,
+    "gdd_maturity": 1100,
+    "t_frost_damage_c": -4.0,
+    "t_heat_stress_c": 32.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "HEURISTIC",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "Team estimate",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Team estimate",
+     "t_heat_stress_c": "Team estimate"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 40,
+    "provenance": {
+     "n_removal_kg_per_t": "HEURISTIC"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "Typical N concentration of the harvested product (team estimate)"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.91,
+    "ag_slope": 1.13,
+    "ag_intercept": 0.85,
+    "r_bg": 0.19,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "LITERATURE",
+     "ag_slope": "LITERATURE",
+     "ag_intercept": "LITERATURE",
+     "r_bg": "LITERATURE",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2 (beans & pulses)",
+     "ag_slope": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "ag_intercept": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "r_bg": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.32,
+    "cn_cover": "legume",
+    "provenance": {
+     "rusle_c": "LITERATURE",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Panagos et al., 2015, Land Use Policy 48:38-50, Table 1 (dried pulses)",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "",
+   "notes_uk": "",
+   "economics": {
+    "ref_yield_t_ha": 1.5,
+    "price_uah_t": 20000,
+    "cost_uah_ha": 14000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "price_uah_t": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "cost_uah_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)"
+    }
+   }
+  },
+  {
+   "crop_id": "faba_bean",
+   "name_en": "Faba bean",
+   "name_uk": "Боби кормові",
+   "category": "legume",
+   "botanical_family": "Fabaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": true,
+   "equipment": [
+    "grain"
+   ],
+   "sowing": {
+    "month": 3,
+    "day": 25
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 4,
+   "water_phenology": {
+    "kc_ini": 0.5,
+    "kc_mid": 1.15,
+    "kc_end": 0.3,
+    "stage_days": [
+     20,
+     30,
+     40,
+     25
+    ],
+    "root_depth_m": 0.8,
+    "depletion_p": 0.4,
+    "ky": 1.15,
+    "height_m": 0.8,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "HEURISTIC",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "HEURISTIC",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12 (dry/seed)",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12",
+     "stage_days": "Adapted to the Ukrainian Forest-Steppe calendar (team estimate)",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (0.6-1.0)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22 (dry/seed)",
+     "ky": "Analog of beans (no crop-specific table value)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 3.0,
+    "gdd_maturity": 1300,
+    "t_frost_damage_c": -5.0,
+    "t_heat_stress_c": 30.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "HEURISTIC",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "Team estimate",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Team estimate",
+     "t_heat_stress_c": "Team estimate"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 41.0,
+    "provenance": {
+     "n_removal_kg_per_t": "LITERATURE"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "DüV 2020 (German Fertiliser Ordinance) Annex 7, N content of the harvested product (kg N/dt FM × 10), faba bean 30 % protein"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.91,
+    "ag_slope": 1.13,
+    "ag_intercept": 0.85,
+    "r_bg": 0.19,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "LITERATURE",
+     "ag_slope": "LITERATURE",
+     "ag_intercept": "LITERATURE",
+     "r_bg": "LITERATURE",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2 (beans & pulses)",
+     "ag_slope": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "ag_intercept": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "r_bg": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.32,
+    "cn_cover": "legume",
+    "provenance": {
+     "rusle_c": "LITERATURE",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Panagos et al., 2015, Land Use Policy 48:38-50, Table 1 (dried pulses)",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "",
+   "notes_uk": "",
+   "economics": {
+    "ref_yield_t_ha": 3.0,
+    "price_uah_t": 10000,
+    "cost_uah_ha": 16000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "price_uah_t": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "cost_uah_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)"
+    }
+   }
+  },
+  {
+   "crop_id": "sunflower",
+   "name_en": "Sunflower",
+   "name_uk": "Соняшник",
+   "category": "oilseed",
+   "botanical_family": "Asteraceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "row"
+   ],
+   "sowing": {
+    "month": 4,
+    "day": 25
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 6,
+   "water_phenology": {
+    "kc_ini": 0.35,
+    "kc_mid": 1.1,
+    "kc_end": 0.35,
+    "stage_days": [
+     25,
+     35,
+     45,
+     25
+    ],
+    "root_depth_m": 1.5,
+    "depletion_p": 0.45,
+    "ky": 0.95,
+    "height_m": 2.0,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "LITERATURE",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "LITERATURE",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12, crop-group Kc ini (oil crops)",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12 (1.0-1.15)",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12",
+     "stage_days": "FAO-56 (Allen et al., 1998), Table 11 (April/May, Mediterranean)",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (0.8-1.5)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "FAO-33 (Doorenbos & Kassam, 1979), seasonal Ky, as tabulated in FAO-66 (Steduto et al., 2012)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 6.0,
+    "gdd_maturity": 1600,
+    "t_frost_damage_c": -3.0,
+    "t_heat_stress_c": 35.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "HEURISTIC",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "Team estimate",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Team estimate",
+     "t_heat_stress_c": "Team estimate"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 29.1,
+    "provenance": {
+     "n_removal_kg_per_t": "LITERATURE"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "DüV 2020 (German Fertiliser Ordinance) Annex 7, N content of the harvested product (kg N/dt FM × 10), sunflower 20 % protein"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.91,
+    "ag_slope": 2.0,
+    "ag_intercept": 0.0,
+    "r_bg": 0.2,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "HEURISTIC",
+     "ag_slope": "HEURISTIC",
+     "ag_intercept": "HEURISTIC",
+     "r_bg": "HEURISTIC",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "Team estimate",
+     "ag_slope": "Team estimate; no IPCC row",
+     "ag_intercept": "Team estimate",
+     "r_bg": "Team estimate",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.32,
+    "cn_cover": "row",
+    "provenance": {
+     "rusle_c": "LITERATURE",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Panagos et al., 2015, Land Use Policy 48:38-50, Table 1",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "Deep roots dry out the subsoil for the next crop; Sclerotinia and broomrape need 6-7-year breaks.",
+   "notes_uk": "Глибоке коріння висушує підґрунтя для наступника; склеротинія і вовчок потребують перерви 6–7 років.",
+   "economics": {
+    "ref_yield_t_ha": 2.5,
+    "price_uah_t": 18000,
+    "cost_uah_ha": 23000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "price_uah_t": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "cost_uah_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)"
+    }
+   }
+  },
+  {
+   "crop_id": "winter_rapeseed",
+   "name_en": "Winter rapeseed",
+   "name_uk": "Ріпак озимий",
+   "category": "oilseed",
+   "botanical_family": "Brassicaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "grain"
+   ],
+   "sowing": {
+    "month": 8,
+    "day": 25
+   },
+   "season_class": "winter",
+   "min_return_interval_years": 4,
+   "water_phenology": {
+    "kc_ini": 0.35,
+    "kc_mid": 1.1,
+    "kc_end": 0.35,
+    "stage_days": [
+     200,
+     40,
+     50,
+     20
+    ],
+    "root_depth_m": 1.2,
+    "depletion_p": 0.6,
+    "ky": 1.0,
+    "height_m": 0.6,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "HEURISTIC",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "HEURISTIC",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12, crop-group Kc ini (oil crops)",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12 (1.0-1.15)",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12",
+     "stage_days": "Adapted to the Ukrainian Forest-Steppe calendar (team estimate)",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (1.0-1.5)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "Team estimate (not in FAO-33)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 0.0,
+    "gdd_maturity": 1700,
+    "t_frost_damage_c": -15.0,
+    "t_heat_stress_c": 30.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "HEURISTIC",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "Team estimate",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Team estimate (hardened)",
+     "t_heat_stress_c": "Team estimate"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 33.5,
+    "provenance": {
+     "n_removal_kg_per_t": "LITERATURE"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "DüV 2020 (German Fertiliser Ordinance) Annex 7, N content of the harvested product (kg N/dt FM × 10), rapeseed 23 % protein"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.91,
+    "ag_slope": 1.8,
+    "ag_intercept": 0.0,
+    "r_bg": 0.2,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "HEURISTIC",
+     "ag_slope": "HEURISTIC",
+     "ag_intercept": "HEURISTIC",
+     "r_bg": "HEURISTIC",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "Team estimate",
+     "ag_slope": "Team estimate; no IPCC row",
+     "ag_intercept": "Team estimate",
+     "r_bg": "Team estimate",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.3,
+    "cn_cover": "small_grain",
+    "provenance": {
+     "rusle_c": "LITERATURE",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Panagos et al., 2015, Land Use Policy 48:38-50, Table 1 (rape and turnip rape)",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "Needs an early-harvested predecessor and autumn rain to establish; clubroot with other brassicas.",
+   "notes_uk": "Потребує рано зібраного попередника й осінніх дощів для сходів; кила з іншими хрестоцвітими.",
+   "economics": {
+    "ref_yield_t_ha": 2.8,
+    "price_uah_t": 19000,
+    "cost_uah_ha": 30000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "price_uah_t": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "cost_uah_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)"
+    }
+   }
+  },
+  {
+   "crop_id": "linseed",
+   "name_en": "Linseed (flax)",
+   "name_uk": "Льон олійний",
+   "category": "oilseed",
+   "botanical_family": "Linaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "grain"
+   ],
+   "sowing": {
+    "month": 4,
+    "day": 15
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 5,
+   "water_phenology": {
+    "kc_ini": 0.35,
+    "kc_mid": 1.1,
+    "kc_end": 0.25,
+    "stage_days": [
+     20,
+     30,
+     40,
+     25
+    ],
+    "root_depth_m": 1.2,
+    "depletion_p": 0.5,
+    "ky": 1.0,
+    "height_m": 1.2,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "HEURISTIC",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "HEURISTIC",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12, crop-group Kc ini (oil crops)",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12 (flax)",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12",
+     "stage_days": "Adapted to the Ukrainian Forest-Steppe calendar (team estimate)",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (1.0-1.5)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "Team estimate (not in FAO-33)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 3.0,
+    "gdd_maturity": 1300,
+    "t_frost_damage_c": -3.0,
+    "t_heat_stress_c": 32.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "HEURISTIC",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "Team estimate",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Team estimate",
+     "t_heat_stress_c": "Team estimate"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 35.0,
+    "provenance": {
+     "n_removal_kg_per_t": "LITERATURE"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "DüV 2020 (German Fertiliser Ordinance) Annex 7, N content of the harvested product (kg N/dt FM × 10), linseed"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.91,
+    "ag_slope": 1.5,
+    "ag_intercept": 0.0,
+    "r_bg": 0.2,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "HEURISTIC",
+     "ag_slope": "HEURISTIC",
+     "ag_intercept": "HEURISTIC",
+     "r_bg": "HEURISTIC",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "Team estimate",
+     "ag_slope": "Team estimate; no IPCC row",
+     "ag_intercept": "Team estimate",
+     "r_bg": "Team estimate",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.25,
+    "cn_cover": "small_grain",
+    "provenance": {
+     "rusle_c": "LITERATURE",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Panagos et al., 2015, Land Use Policy 48:38-50, Table 1",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "",
+   "notes_uk": "",
+   "economics": {
+    "ref_yield_t_ha": 1.5,
+    "price_uah_t": 17000,
+    "cost_uah_ha": 13000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "price_uah_t": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "cost_uah_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)"
+    }
+   }
+  },
+  {
+   "crop_id": "safflower",
+   "name_en": "Safflower",
+   "name_uk": "Сафлор",
+   "category": "oilseed",
+   "botanical_family": "Asteraceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "grain"
+   ],
+   "sowing": {
+    "month": 4,
+    "day": 15
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 5,
+   "water_phenology": {
+    "kc_ini": 0.35,
+    "kc_mid": 1.1,
+    "kc_end": 0.25,
+    "stage_days": [
+     20,
+     35,
+     45,
+     25
+    ],
+    "root_depth_m": 1.6,
+    "depletion_p": 0.6,
+    "ky": 0.8,
+    "height_m": 0.8,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "HEURISTIC",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "LITERATURE",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12, crop-group Kc ini (oil crops)",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12 (1.0-1.15)",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12",
+     "stage_days": "Adapted to the Ukrainian Forest-Steppe calendar (team estimate)",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (1.0-2.0)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "FAO-33 (Doorenbos & Kassam, 1979), seasonal Ky, as tabulated in FAO-66 (Steduto et al., 2012)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 5.0,
+    "gdd_maturity": 1500,
+    "t_frost_damage_c": -3.0,
+    "t_heat_stress_c": 37.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "HEURISTIC",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "Team estimate",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Team estimate",
+     "t_heat_stress_c": "Team estimate (heat-tolerant)"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 25,
+    "provenance": {
+     "n_removal_kg_per_t": "HEURISTIC"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "Typical N concentration of the harvested product (team estimate)"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.91,
+    "ag_slope": 1.8,
+    "ag_intercept": 0.0,
+    "r_bg": 0.2,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "HEURISTIC",
+     "ag_slope": "HEURISTIC",
+     "ag_intercept": "HEURISTIC",
+     "r_bg": "HEURISTIC",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "Team estimate",
+     "ag_slope": "Team estimate; no IPCC row",
+     "ag_intercept": "Team estimate",
+     "r_bg": "Team estimate",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.28,
+    "cn_cover": "row",
+    "provenance": {
+     "rusle_c": "LITERATURE",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Panagos et al., 2015, Land Use Policy 48:38-50, Table 1 (oilseeds)",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "Same family as sunflower (Asteraceae): do not follow sunflower directly.",
+   "notes_uk": "Та сама родина, що й соняшник (айстрові): не сіяти одразу після соняшнику.",
+   "economics": {
+    "ref_yield_t_ha": 1.5,
+    "price_uah_t": 14000,
+    "cost_uah_ha": 12000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "price_uah_t": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "cost_uah_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)"
+    }
+   }
+  },
+  {
+   "crop_id": "sugar_beet",
+   "name_en": "Sugar beet",
+   "name_uk": "Буряк цукровий",
+   "category": "root",
+   "botanical_family": "Amaranthaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "root"
+   ],
+   "sowing": {
+    "month": 4,
+    "day": 5
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 4,
+   "water_phenology": {
+    "kc_ini": 0.35,
+    "kc_mid": 1.2,
+    "kc_end": 0.7,
+    "stage_days": [
+     50,
+     40,
+     50,
+     40
+    ],
+    "root_depth_m": 1.0,
+    "depletion_p": 0.55,
+    "ky": 1.0,
+    "height_m": 0.5,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "LITERATURE",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "LITERATURE",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12",
+     "stage_days": "FAO-56 (Allen et al., 1998), Table 11 (April, Idaho)",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (0.7-1.2)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "FAO-33 (Doorenbos & Kassam, 1979), seasonal Ky, as tabulated in FAO-66 (Steduto et al., 2012)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 3.0,
+    "gdd_maturity": 2400,
+    "t_frost_damage_c": -3.0,
+    "t_heat_stress_c": 35.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "HEURISTIC",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "Team estimate",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Team estimate",
+     "t_heat_stress_c": "Team estimate"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 1.8,
+    "provenance": {
+     "n_removal_kg_per_t": "LITERATURE"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "DüV 2020 (German Fertiliser Ordinance) Annex 7, N content of the harvested product (kg N/dt FM × 10), sugar beet root"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.22,
+    "ag_slope": 0.3,
+    "ag_intercept": 1.0,
+    "r_bg": 0.2,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "HEURISTIC",
+     "ag_slope": "HEURISTIC",
+     "ag_intercept": "HEURISTIC",
+     "r_bg": "LITERATURE",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "Team estimate",
+     "ag_slope": "Team estimate (leaves left on field)",
+     "ag_intercept": "Team estimate",
+     "r_bg": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2 (root crops)",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.34,
+    "cn_cover": "row",
+    "provenance": {
+     "rusle_c": "LITERATURE",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Panagos et al., 2015, Land Use Policy 48:38-50, Table 1",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "Needs a sugar factory contract within hauling distance and beet harvesters.",
+   "notes_uk": "Потрібен контракт із цукровим заводом поблизу і бурякозбиральна техніка.",
+   "economics": {
+    "ref_yield_t_ha": 45.0,
+    "price_uah_t": 1600,
+    "cost_uah_ha": 55000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "price_uah_t": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "cost_uah_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)"
+    }
+   }
+  },
+  {
+   "crop_id": "potato",
+   "name_en": "Potato",
+   "name_uk": "Картопля",
+   "category": "root",
+   "botanical_family": "Solanaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "root",
+    "hand"
+   ],
+   "sowing": {
+    "month": 4,
+    "day": 20
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 4,
+   "water_phenology": {
+    "kc_ini": 0.5,
+    "kc_mid": 1.15,
+    "kc_end": 0.75,
+    "stage_days": [
+     30,
+     35,
+     50,
+     30
+    ],
+    "root_depth_m": 0.5,
+    "depletion_p": 0.35,
+    "ky": 1.1,
+    "height_m": 0.6,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "LITERATURE",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "LITERATURE",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12",
+     "stage_days": "FAO-56 (Allen et al., 1998), Table 11 (April, Europe)",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (0.4-0.6)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "FAO-33 (Doorenbos & Kassam, 1979), seasonal Ky, as tabulated in FAO-66 (Steduto et al., 2012)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 7.0,
+    "gdd_maturity": 1500,
+    "t_frost_damage_c": -2.0,
+    "t_heat_stress_c": 30.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "HEURISTIC",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "Team estimate",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Team estimate",
+     "t_heat_stress_c": "Team estimate (tuber set)"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 3.5,
+    "provenance": {
+     "n_removal_kg_per_t": "LITERATURE"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "DüV 2020 (German Fertiliser Ordinance) Annex 7, N content of the harvested product (kg N/dt FM × 10), potato tuber"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.22,
+    "ag_slope": 0.1,
+    "ag_intercept": 1.06,
+    "r_bg": 0.2,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "LITERATURE",
+     "ag_slope": "LITERATURE",
+     "ag_intercept": "LITERATURE",
+     "r_bg": "LITERATURE",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "ag_slope": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "ag_intercept": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "r_bg": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.34,
+    "cn_cover": "row",
+    "provenance": {
+     "rusle_c": "LITERATURE",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Panagos et al., 2015, Land Use Policy 48:38-50, Table 1",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "Shallow roots: most sensitive to dry spells; usually needs irrigation for stable yields.",
+   "notes_uk": "Неглибоке коріння: найчутливіша до посушливих періодів; для стабільного врожаю зазвичай потрібен полив.",
+   "economics": {
+    "ref_yield_t_ha": 25.0,
+    "price_uah_t": 8000,
+    "cost_uah_ha": 120000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "price_uah_t": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "cost_uah_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)"
+    }
+   }
+  },
+  {
+   "crop_id": "spring_wheat",
+   "name_en": "Spring wheat",
+   "name_uk": "Пшениця яра",
+   "category": "cereal",
+   "botanical_family": "Poaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "grain"
+   ],
+   "sowing": {
+    "month": 4,
+    "day": 5
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 2,
+   "water_phenology": {
+    "kc_ini": 0.3,
+    "kc_mid": 1.15,
+    "kc_end": 0.3,
+    "stage_days": [
+     20,
+     25,
+     60,
+     30
+    ],
+    "root_depth_m": 1.5,
+    "depletion_p": 0.55,
+    "ky": 1.15,
+    "height_m": 1.0,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "LITERATURE",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "LITERATURE",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12, crop-group Kc ini (cereals)",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12 (0.25-0.40)",
+     "stage_days": "FAO-56 (Allen et al., 1998), Table 11 (barley/oats/wheat, March/April, 35-45° lat.)",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (1.0-1.5, larger value for rainfed)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "FAO-33 (Doorenbos & Kassam, 1979), seasonal Ky, as tabulated in FAO-66 (Steduto et al., 2012)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 0.0,
+    "gdd_maturity": 1500,
+    "t_frost_damage_c": -4.0,
+    "t_heat_stress_c": 31.0,
+    "provenance": {
+     "t_base_c": "LITERATURE",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "HEURISTIC",
+     "t_heat_stress_c": "LITERATURE"
+    },
+    "sources": {
+     "t_base_c": "Porter & Gawith, 1999, Eur. J. Agron. 10:23-36",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Analog of spring barley (no crop-specific table value)",
+     "t_heat_stress_c": "Porter & Gawith, 1999, Eur. J. Agron. 10:23-36 (anthesis upper threshold, as winter wheat)"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 21.1,
+    "provenance": {
+     "n_removal_kg_per_t": "LITERATURE"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "DüV 2020 (German Fertiliser Ordinance) Annex 7, N content of the harvested product (kg N/dt FM × 10), wheat 14 % protein"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.89,
+    "ag_slope": 1.29,
+    "ag_intercept": 0.75,
+    "r_bg": 0.28,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "LITERATURE",
+     "ag_slope": "LITERATURE",
+     "ag_intercept": "LITERATURE",
+     "r_bg": "LITERATURE",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2 (spring wheat)",
+     "ag_slope": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "ag_intercept": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "r_bg": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.2,
+    "cn_cover": "small_grain",
+    "provenance": {
+     "rusle_c": "LITERATURE",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Panagos et al., 2015, Land Use Policy 48:38-50, Table 1 (common wheat)",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "Spring wheat yields less than winter wheat but fits after late predecessors (maize, sunflower).",
+   "notes_uk": "Ярова пшениця дає менше за озиму, але підходить після пізніх попередників (кукурудза, соняшник).",
+   "economics": {
+    "ref_yield_t_ha": 3.5,
+    "price_uah_t": 8000,
+    "cost_uah_ha": 18000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "price_uah_t": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "cost_uah_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)"
+    }
+   }
+  },
+  {
+   "crop_id": "winter_barley",
+   "name_en": "Winter barley",
+   "name_uk": "Ячмінь озимий",
+   "category": "cereal",
+   "botanical_family": "Poaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "grain"
+   ],
+   "sowing": {
+    "month": 9,
+    "day": 25
+   },
+   "season_class": "winter",
+   "min_return_interval_years": 2,
+   "water_phenology": {
+    "kc_ini": 0.4,
+    "kc_mid": 1.15,
+    "kc_end": 0.25,
+    "stage_days": [
+     160,
+     55,
+     40,
+     20
+    ],
+    "root_depth_m": 1.5,
+    "depletion_p": 0.55,
+    "ky": 1.05,
+    "height_m": 1.0,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "HEURISTIC",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "HEURISTIC",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12 (winter wheat, frozen soils)",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12 (barley)",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12 (barley)",
+     "stage_days": "Adapted to the Ukrainian Forest-Steppe calendar (team estimate)",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (barley 1.0-1.5)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "Analog of winter wheat (no crop-specific table value)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 0.0,
+    "gdd_maturity": 1800,
+    "t_frost_damage_c": -15.0,
+    "t_heat_stress_c": 31.0,
+    "provenance": {
+     "t_base_c": "LITERATURE",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "DERIVED",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "Porter & Gawith, 1999, Eur. J. Agron. 10:23-36",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Luo 2011, Climatic Change 109:583-598 (review of crop temperature thresholds): barley lethal minimum (50 % kill) −12.9…−17.3 °C, Prasil et al. 2007; midpoint",
+     "t_heat_stress_c": "Analog of wheat (no crop-specific table value)"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 16.5,
+    "provenance": {
+     "n_removal_kg_per_t": "LITERATURE"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "DüV 2020 (German Fertiliser Ordinance) Annex 7, N content of the harvested product (kg N/dt FM × 10), winter barley 12 % protein"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.89,
+    "ag_slope": 0.98,
+    "ag_intercept": 0.59,
+    "r_bg": 0.22,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "LITERATURE",
+     "ag_slope": "LITERATURE",
+     "ag_intercept": "LITERATURE",
+     "r_bg": "LITERATURE",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2 (barley)",
+     "ag_slope": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "ag_intercept": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "r_bg": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.21,
+    "cn_cover": "small_grain",
+    "provenance": {
+     "rusle_c": "LITERATURE",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Panagos et al., 2015, Land Use Policy 48:38-50, Table 1 (barley)",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "Less winter-hardy than wheat; harvested ~10 days earlier — a good slot for rapeseed or a cover crop.",
+   "notes_uk": "Менш зимостійкий за пшеницю; збирають на ~10 днів раніше — добре вікно для ріпаку чи покривної.",
+   "economics": {
+    "ref_yield_t_ha": 4.5,
+    "price_uah_t": 7000,
+    "cost_uah_ha": 20000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "price_uah_t": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "cost_uah_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)"
+    }
+   }
+  },
+  {
+   "crop_id": "millet",
+   "name_en": "Proso millet",
+   "name_uk": "Просо",
+   "category": "cereal",
+   "botanical_family": "Poaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "grain"
+   ],
+   "sowing": {
+    "month": 5,
+    "day": 15
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 2,
+   "water_phenology": {
+    "kc_ini": 0.3,
+    "kc_mid": 1.0,
+    "kc_end": 0.3,
+    "stage_days": [
+     15,
+     25,
+     40,
+     25
+    ],
+    "root_depth_m": 2.0,
+    "depletion_p": 0.55,
+    "ky": 0.9,
+    "height_m": 1.5,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "LITERATURE",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "HEURISTIC",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12, crop-group Kc ini (cereals)",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12",
+     "stage_days": "FAO-56 (Allen et al., 1998), Table 11 (June, Pakistan)",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (1.0-2.0)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "Analog of sorghum (no crop-specific table value)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 10.0,
+    "gdd_maturity": 1300,
+    "t_frost_damage_c": -1.0,
+    "t_heat_stress_c": 38.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "HEURISTIC",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "Warm-season C4 cereal, team choice",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Team estimate (frost-tender)",
+     "t_heat_stress_c": "Analog of sorghum (no crop-specific table value)"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 17.6,
+    "provenance": {
+     "n_removal_kg_per_t": "DERIVED"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "Derived: protein of the harvested product (USDA FoodData Central) ÷ 6.25 (Jones factor), per t fresh product (millet 11.0 % protein)"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.89,
+    "ag_slope": 0.88,
+    "ag_intercept": 1.33,
+    "r_bg": 0.22,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "HEURISTIC",
+     "ag_slope": "HEURISTIC",
+     "ag_intercept": "HEURISTIC",
+     "r_bg": "HEURISTIC",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "Analog of sorghum (no crop-specific table value)",
+     "ag_slope": "Analog of sorghum (no crop-specific table value)",
+     "ag_intercept": "Analog of sorghum (no crop-specific table value)",
+     "r_bg": "Analog of cereals (no crop-specific table value)",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.21,
+    "cn_cover": "small_grain",
+    "provenance": {
+     "rusle_c": "HEURISTIC",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Analog of barley (no crop-specific table value) (Panagos has no millet row)",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "Short, drought-tolerant summer cereal; a classic catch-up crop after a failed winter crop.",
+   "notes_uk": "Коротка посухостійка літня культура; класичний страховий посів після загибелі озимих.",
+   "economics": {
+    "ref_yield_t_ha": 2.5,
+    "price_uah_t": 7000,
+    "cost_uah_ha": 13000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "price_uah_t": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "cost_uah_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)"
+    }
+   }
+  },
+  {
+   "crop_id": "buckwheat",
+   "name_en": "Buckwheat",
+   "name_uk": "Гречка",
+   "category": "cereal",
+   "botanical_family": "Polygonaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "grain"
+   ],
+   "sowing": {
+    "month": 5,
+    "day": 15
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 2,
+   "water_phenology": {
+    "kc_ini": 0.3,
+    "kc_mid": 1.0,
+    "kc_end": 0.3,
+    "stage_days": [
+     15,
+     25,
+     30,
+     20
+    ],
+    "root_depth_m": 0.8,
+    "depletion_p": 0.55,
+    "ky": 1.0,
+    "height_m": 0.8,
+    "provenance": {
+     "kc_ini": "HEURISTIC",
+     "kc_mid": "HEURISTIC",
+     "kc_end": "HEURISTIC",
+     "stage_days": "HEURISTIC",
+     "root_depth_m": "HEURISTIC",
+     "depletion_p": "HEURISTIC",
+     "ky": "HEURISTIC",
+     "height_m": "HEURISTIC"
+    },
+    "sources": {
+     "kc_ini": "Cereal group Kc ini, team choice",
+     "kc_mid": "Team estimate (not in FAO-56)",
+     "kc_end": "Team estimate",
+     "stage_days": "Adapted to the Ukrainian Forest-Steppe calendar (team estimate)",
+     "root_depth_m": "Team estimate",
+     "depletion_p": "Analog of cereals (no crop-specific table value)",
+     "ky": "Team estimate (not in FAO-33)",
+     "height_m": "Team estimate"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 7.0,
+    "gdd_maturity": 1100,
+    "t_frost_damage_c": -1.0,
+    "t_heat_stress_c": 30.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "HEURISTIC",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "Team estimate",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Team estimate (frost-tender)",
+     "t_heat_stress_c": "Team estimate (flower abortion in heat)"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 21.2,
+    "provenance": {
+     "n_removal_kg_per_t": "DERIVED"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "Derived: protein of the harvested product (USDA FoodData Central) ÷ 6.25 (Jones factor), per t fresh product (buckwheat 13.3 % protein)"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.89,
+    "ag_slope": 0.91,
+    "ag_intercept": 0.89,
+    "r_bg": 0.25,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "HEURISTIC",
+     "ag_slope": "HEURISTIC",
+     "ag_intercept": "HEURISTIC",
+     "r_bg": "HEURISTIC",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "Analog of oats (no crop-specific table value)",
+     "ag_slope": "Analog of oats (no crop-specific table value)",
+     "ag_intercept": "Analog of oats (no crop-specific table value)",
+     "r_bg": "Analog of oats (no crop-specific table value)",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.25,
+    "cn_cover": "small_grain",
+    "provenance": {
+     "rusle_c": "HEURISTIC",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Team estimate (Panagos has no buckwheat row)",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "Short season, good for bees and weed suppression; not related to any other crop here.",
+   "notes_uk": "Короткий сезон, медонос, пригнічує бур'яни; не споріднена з іншими культурами списку.",
+   "economics": {
+    "ref_yield_t_ha": 1.5,
+    "price_uah_t": 16000,
+    "cost_uah_ha": 14000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "price_uah_t": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "cost_uah_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)"
+    }
+   }
+  },
+  {
+   "crop_id": "dry_bean",
+   "name_en": "Dry bean",
+   "name_uk": "Квасоля (зерно)",
+   "category": "legume",
+   "botanical_family": "Fabaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": true,
+   "equipment": [
+    "row",
+    "hand"
+   ],
+   "sowing": {
+    "month": 5,
+    "day": 10
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 3,
+   "water_phenology": {
+    "kc_ini": 0.4,
+    "kc_mid": 1.15,
+    "kc_end": 0.35,
+    "stage_days": [
+     20,
+     30,
+     40,
+     20
+    ],
+    "root_depth_m": 0.9,
+    "depletion_p": 0.45,
+    "ky": 1.15,
+    "height_m": 0.4,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "LITERATURE",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "LITERATURE",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12 (beans, dry)",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12 (beans, dry)",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12 (beans, dry)",
+     "stage_days": "FAO-56 (Allen et al., 1998), Table 11 (May/June, continental climates)",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (0.6-0.9)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "FAO-33 (Doorenbos & Kassam, 1979), seasonal Ky, as tabulated in FAO-66 (Steduto et al., 2012) (beans)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 10.0,
+    "gdd_maturity": 1200,
+    "t_frost_damage_c": -1.0,
+    "t_heat_stress_c": 32.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "DERIVED",
+     "t_heat_stress_c": "LITERATURE"
+    },
+    "sources": {
+     "t_base_c": "Team estimate",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Phillips 2014, Michigan State Univ. Extension: light-frost-susceptible crop, damaged at −2.2…0 °C (midpoint used)",
+     "t_heat_stress_c": "Luo 2011, Climatic Change 109:583-598 (review of crop temperature thresholds): common bean yield failure point 32 °C (Prasad et al. 2002)"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 37.7,
+    "provenance": {
+     "n_removal_kg_per_t": "DERIVED"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "Derived: protein of the harvested product (USDA FoodData Central) ÷ 6.25 (Jones factor), per t fresh product (kidney bean 23.6 % protein)"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.91,
+    "ag_slope": 1.13,
+    "ag_intercept": 0.85,
+    "r_bg": 0.19,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "LITERATURE",
+     "ag_slope": "LITERATURE",
+     "ag_intercept": "LITERATURE",
+     "r_bg": "LITERATURE",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2 (beans & pulses)",
+     "ag_slope": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "ag_intercept": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "r_bg": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.32,
+    "cn_cover": "legume",
+    "provenance": {
+     "rusle_c": "LITERATURE",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Panagos et al., 2015, Land Use Policy 48:38-50, Table 1 (dried pulses)",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "Frost-tender: sow after the last frost. Bacterial blight and anthracnose carry over on seed and residue.",
+   "notes_uk": "Боїться заморозків: сіяти після останніх приморозків. Бактеріоз і антракноз передаються з насінням і рештками.",
+   "economics": {
+    "ref_yield_t_ha": 1.8,
+    "price_uah_t": 35000,
+    "cost_uah_ha": 25000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "price_uah_t": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "cost_uah_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)"
+    }
+   }
+  },
+  {
+   "crop_id": "watermelon",
+   "name_en": "Watermelon",
+   "name_uk": "Кавун",
+   "category": "melon",
+   "botanical_family": "Cucurbitaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "veg",
+    "hand"
+   ],
+   "sowing": {
+    "month": 5,
+    "day": 10
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 5,
+   "water_phenology": {
+    "kc_ini": 0.4,
+    "kc_mid": 1.0,
+    "kc_end": 0.75,
+    "stage_days": [
+     20,
+     30,
+     30,
+     30
+    ],
+    "root_depth_m": 1.5,
+    "depletion_p": 0.4,
+    "ky": 1.1,
+    "height_m": 0.4,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "LITERATURE",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "LITERATURE",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12",
+     "stage_days": "FAO-56 (Allen et al., 1998), Table 11 (April, Italy)",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (0.8-1.5, larger value for rainfed)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "FAO-33 (Doorenbos & Kassam, 1979), seasonal Ky, as tabulated in FAO-66 (Steduto et al., 2012)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 12.0,
+    "gdd_maturity": 1200,
+    "t_frost_damage_c": -1.0,
+    "t_heat_stress_c": 35.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "DERIVED",
+     "t_heat_stress_c": "LITERATURE"
+    },
+    "sources": {
+     "t_base_c": "Team estimate",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Phillips 2014, Michigan State Univ. Extension: light-frost-susceptible crop, damaged at −2.2…0 °C (midpoint used)",
+     "t_heat_stress_c": "FAO Land & Water crop information, watermelon: maximum temperature for growth ≈35 °C"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 1.0,
+    "provenance": {
+     "n_removal_kg_per_t": "DERIVED"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "Derived: protein of the harvested product (USDA FoodData Central) ÷ 6.25 (Jones factor), per t fresh product (watermelon 0.61 % protein)"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.085,
+    "ag_slope": 1.0,
+    "ag_intercept": 0.0,
+    "r_bg": 0.2,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "DERIVED",
+     "ag_slope": "HEURISTIC",
+     "ag_intercept": "HEURISTIC",
+     "r_bg": "HEURISTIC",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "Derived: 1 − water content of the product (USDA FoodData Central) (91.5 % water)",
+     "ag_slope": "Residue from an assumed harvest index HI: slope = (1−HI)/HI (team estimate), HI 0.5",
+     "ag_intercept": "Team estimate",
+     "r_bg": "Analog of root crops (IPCC) (no crop-specific table value)",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.34,
+    "cn_cover": "row",
+    "provenance": {
+     "rusle_c": "HEURISTIC",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Analog of potatoes / sugar beet (no crop-specific table value) (wide-row crop; Panagos has no melon row)",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "Fusarium wilt survives in soil for years: keep watermelons 5-7 years apart and away from other cucurbits.",
+   "notes_uk": "Фузаріозне в'янення роками живе в ґрунті: повертати кавуни через 5–7 років, не після інших гарбузових.",
+   "economics": {
+    "ref_yield_t_ha": 25.0,
+    "price_uah_t": 6000,
+    "cost_uah_ha": 80000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI",
+     "price_uah_t": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI",
+     "cost_uah_ha": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI"
+    }
+   }
+  },
+  {
+   "crop_id": "melon",
+   "name_en": "Melon",
+   "name_uk": "Диня",
+   "category": "melon",
+   "botanical_family": "Cucurbitaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "veg",
+    "hand"
+   ],
+   "sowing": {
+    "month": 5,
+    "day": 10
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 4,
+   "water_phenology": {
+    "kc_ini": 0.5,
+    "kc_mid": 1.05,
+    "kc_end": 0.75,
+    "stage_days": [
+     25,
+     35,
+     40,
+     20
+    ],
+    "root_depth_m": 1.5,
+    "depletion_p": 0.4,
+    "ky": 1.1,
+    "height_m": 0.4,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "LITERATURE",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "HEURISTIC",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12 (cucumber-family group)",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12 (sweet melons)",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12",
+     "stage_days": "FAO-56 (Allen et al., 1998), Table 11 (May, Mediterranean)",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (sweet melons 0.8-1.5)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "Analog of watermelon (no crop-specific table value)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 12.0,
+    "gdd_maturity": 1300,
+    "t_frost_damage_c": -1.0,
+    "t_heat_stress_c": 35.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "DERIVED",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "Team estimate",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Phillips 2014, Michigan State Univ. Extension: light-frost-susceptible crop, damaged at −2.2…0 °C (midpoint used)",
+     "t_heat_stress_c": "Analog of watermelon (no crop-specific table value)"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 1.3,
+    "provenance": {
+     "n_removal_kg_per_t": "DERIVED"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "Derived: protein of the harvested product (USDA FoodData Central) ÷ 6.25 (Jones factor), per t fresh product (cantaloupe 0.84 % protein)"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.098,
+    "ag_slope": 1.0,
+    "ag_intercept": 0.0,
+    "r_bg": 0.2,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "DERIVED",
+     "ag_slope": "HEURISTIC",
+     "ag_intercept": "HEURISTIC",
+     "r_bg": "HEURISTIC",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "Derived: 1 − water content of the product (USDA FoodData Central) (90.2 % water)",
+     "ag_slope": "Residue from an assumed harvest index HI: slope = (1−HI)/HI (team estimate), HI 0.5",
+     "ag_intercept": "Team estimate",
+     "r_bg": "Analog of root crops (IPCC) (no crop-specific table value)",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.34,
+    "cn_cover": "row",
+    "provenance": {
+     "rusle_c": "HEURISTIC",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Analog of potatoes / sugar beet (no crop-specific table value) (wide-row crop)",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "Needs warm, light soil; shares Fusarium and powdery mildew with all cucurbits.",
+   "notes_uk": "Потребує теплого легкого ґрунту; спільні фузаріоз і борошниста роса з усіма гарбузовими.",
+   "economics": {
+    "ref_yield_t_ha": 18.0,
+    "price_uah_t": 12000,
+    "cost_uah_ha": 90000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI",
+     "price_uah_t": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI",
+     "cost_uah_ha": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI"
+    }
+   }
+  },
+  {
+   "crop_id": "pumpkin",
+   "name_en": "Pumpkin",
+   "name_uk": "Гарбуз",
+   "category": "melon",
+   "botanical_family": "Cucurbitaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "veg",
+    "hand"
+   ],
+   "sowing": {
+    "month": 5,
+    "day": 10
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 3,
+   "water_phenology": {
+    "kc_ini": 0.5,
+    "kc_mid": 1.0,
+    "kc_end": 0.8,
+    "stage_days": [
+     25,
+     35,
+     35,
+     25
+    ],
+    "root_depth_m": 1.5,
+    "depletion_p": 0.35,
+    "ky": 1.1,
+    "height_m": 0.4,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "LITERATURE",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "HEURISTIC",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12 (cucumber-family group)",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12",
+     "stage_days": "FAO-56 (Allen et al., 1998), Table 11 (June, Europe)",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (1.0-1.5)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "Analog of watermelon (no crop-specific table value)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 10.0,
+    "gdd_maturity": 1300,
+    "t_frost_damage_c": -1.0,
+    "t_heat_stress_c": 35.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "DERIVED",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "Team estimate",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Phillips 2014, Michigan State Univ. Extension: light-frost-susceptible crop, damaged at −2.2…0 °C (midpoint used)",
+     "t_heat_stress_c": "Analog of watermelon (no crop-specific table value)"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 2.5,
+    "provenance": {
+     "n_removal_kg_per_t": "LITERATURE"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "DüV 2020 (German Fertiliser Ordinance) Annex 7, N content of the harvested product (kg N/dt FM × 10), pumpkin"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.084,
+    "ag_slope": 1.0,
+    "ag_intercept": 0.0,
+    "r_bg": 0.2,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "DERIVED",
+     "ag_slope": "HEURISTIC",
+     "ag_intercept": "HEURISTIC",
+     "r_bg": "HEURISTIC",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "Derived: 1 − water content of the product (USDA FoodData Central) (91.6 % water)",
+     "ag_slope": "Residue from an assumed harvest index HI: slope = (1−HI)/HI (team estimate), HI 0.5",
+     "ag_intercept": "Team estimate",
+     "r_bg": "Analog of root crops (IPCC) (no crop-specific table value)",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.34,
+    "cn_cover": "row",
+    "provenance": {
+     "rusle_c": "HEURISTIC",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Analog of potatoes / sugar beet (no crop-specific table value) (wide-row crop)",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "",
+   "notes_uk": "",
+   "economics": {
+    "ref_yield_t_ha": 25.0,
+    "price_uah_t": 5000,
+    "cost_uah_ha": 60000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI",
+     "price_uah_t": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI",
+     "cost_uah_ha": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI"
+    }
+   }
+  },
+  {
+   "crop_id": "zucchini",
+   "name_en": "Zucchini",
+   "name_uk": "Кабачок",
+   "category": "vegetable",
+   "botanical_family": "Cucurbitaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "veg",
+    "hand"
+   ],
+   "sowing": {
+    "month": 5,
+    "day": 15
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 3,
+   "water_phenology": {
+    "kc_ini": 0.5,
+    "kc_mid": 0.95,
+    "kc_end": 0.75,
+    "stage_days": [
+     20,
+     30,
+     25,
+     15
+    ],
+    "root_depth_m": 1.0,
+    "depletion_p": 0.5,
+    "ky": 1.1,
+    "height_m": 0.3,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "LITERATURE",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "HEURISTIC",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12 (cucumber-family group)",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12",
+     "stage_days": "FAO-56 (Allen et al., 1998), Table 11 (May/June, Mediterranean / Europe)",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (0.6-1.0)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "Analog of watermelon (no crop-specific table value)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 10.0,
+    "gdd_maturity": 900,
+    "t_frost_damage_c": -1.0,
+    "t_heat_stress_c": 35.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "DERIVED",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "Team estimate",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Phillips 2014, Michigan State Univ. Extension: light-frost-susceptible crop, damaged at −2.2…0 °C (midpoint used)",
+     "t_heat_stress_c": "Analog of watermelon (no crop-specific table value)"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 1.6,
+    "provenance": {
+     "n_removal_kg_per_t": "LITERATURE"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "DüV 2020 (German Fertiliser Ordinance) Annex 7, N content of the harvested product (kg N/dt FM × 10), zucchini"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.052,
+    "ag_slope": 1.0,
+    "ag_intercept": 0.0,
+    "r_bg": 0.2,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "DERIVED",
+     "ag_slope": "HEURISTIC",
+     "ag_intercept": "HEURISTIC",
+     "r_bg": "HEURISTIC",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "Derived: 1 − water content of the product (USDA FoodData Central) (94.8 % water)",
+     "ag_slope": "Residue from an assumed harvest index HI: slope = (1−HI)/HI (team estimate), HI 0.5",
+     "ag_intercept": "Team estimate",
+     "r_bg": "Analog of root crops (IPCC) (no crop-specific table value)",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.34,
+    "cn_cover": "row",
+    "provenance": {
+     "rusle_c": "HEURISTIC",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Analog of potatoes / sugar beet (no crop-specific table value) (wide-row crop)",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "",
+   "notes_uk": "",
+   "economics": {
+    "ref_yield_t_ha": 30.0,
+    "price_uah_t": 8000,
+    "cost_uah_ha": 90000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI",
+     "price_uah_t": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI",
+     "cost_uah_ha": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI"
+    }
+   }
+  },
+  {
+   "crop_id": "cucumber",
+   "name_en": "Cucumber (open field)",
+   "name_uk": "Огірок (відкритий ґрунт)",
+   "category": "vegetable",
+   "botanical_family": "Cucurbitaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "veg",
+    "hand"
+   ],
+   "sowing": {
+    "month": 5,
+    "day": 20
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 3,
+   "water_phenology": {
+    "kc_ini": 0.6,
+    "kc_mid": 1.0,
+    "kc_end": 0.75,
+    "stage_days": [
+     20,
+     30,
+     40,
+     15
+    ],
+    "root_depth_m": 1.2,
+    "depletion_p": 0.5,
+    "ky": 1.1,
+    "height_m": 0.3,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "LITERATURE",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "HEURISTIC",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12 (fresh market)",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12",
+     "stage_days": "FAO-56 (Allen et al., 1998), Table 11 (June/Aug, arid region)",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (0.7-1.2)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "Analog of watermelon (no crop-specific table value)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 12.0,
+    "gdd_maturity": 900,
+    "t_frost_damage_c": -1.0,
+    "t_heat_stress_c": 35.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "DERIVED",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "Team estimate",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Phillips 2014, Michigan State Univ. Extension: light-frost-susceptible crop, damaged at −2.2…0 °C (midpoint used)",
+     "t_heat_stress_c": "Analog of watermelon (no crop-specific table value)"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 1.5,
+    "provenance": {
+     "n_removal_kg_per_t": "LITERATURE"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "DüV 2020 (German Fertiliser Ordinance) Annex 7, N content of the harvested product (kg N/dt FM × 10), pickling cucumber"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.048,
+    "ag_slope": 1.0,
+    "ag_intercept": 0.0,
+    "r_bg": 0.2,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "DERIVED",
+     "ag_slope": "HEURISTIC",
+     "ag_intercept": "HEURISTIC",
+     "r_bg": "HEURISTIC",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "Derived: 1 − water content of the product (USDA FoodData Central) (95.2 % water)",
+     "ag_slope": "Residue from an assumed harvest index HI: slope = (1−HI)/HI (team estimate), HI 0.5",
+     "ag_intercept": "Team estimate",
+     "r_bg": "Analog of root crops (IPCC) (no crop-specific table value)",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.34,
+    "cn_cover": "row",
+    "provenance": {
+     "rusle_c": "HEURISTIC",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Analog of potatoes / sugar beet (no crop-specific table value) (wide-row crop)",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "Very water-hungry and shallow-rooted: without watering the yield is unstable.",
+   "notes_uk": "Дуже вологолюбний, неглибоке коріння: без поливу врожай нестабільний.",
+   "economics": {
+    "ref_yield_t_ha": 25.0,
+    "price_uah_t": 15000,
+    "cost_uah_ha": 150000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI",
+     "price_uah_t": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI",
+     "cost_uah_ha": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI"
+    }
+   }
+  },
+  {
+   "crop_id": "tomato",
+   "name_en": "Tomato (open field)",
+   "name_uk": "Томат (відкритий ґрунт)",
+   "category": "vegetable",
+   "botanical_family": "Solanaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "veg",
+    "hand"
+   ],
+   "sowing": {
+    "month": 5,
+    "day": 15
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 3,
+   "water_phenology": {
+    "kc_ini": 0.6,
+    "kc_mid": 1.15,
+    "kc_end": 0.8,
+    "stage_days": [
+     30,
+     40,
+     45,
+     30
+    ],
+    "root_depth_m": 1.5,
+    "depletion_p": 0.4,
+    "ky": 1.05,
+    "height_m": 0.6,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "LITERATURE",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "LITERATURE",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12 (Solanum group)",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12 (0.70-0.90)",
+     "stage_days": "FAO-56 (Allen et al., 1998), Table 11 (April/May, Mediterranean; from transplanting)",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (0.7-1.5)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "FAO-33 (Doorenbos & Kassam, 1979), seasonal Ky, as tabulated in FAO-66 (Steduto et al., 2012)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 7.0,
+    "gdd_maturity": 1400,
+    "t_frost_damage_c": -1.0,
+    "t_heat_stress_c": 32.0,
+    "provenance": {
+     "t_base_c": "LITERATURE",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "DERIVED",
+     "t_heat_stress_c": "LITERATURE"
+    },
+    "sources": {
+     "t_base_c": "Luo 2011, Climatic Change 109:583-598 (review of crop temperature thresholds) (Adams et al. 2001)",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Phillips 2014, Michigan State Univ. Extension: light-frost-susceptible crop, damaged at −2.2…0 °C (midpoint used)",
+     "t_heat_stress_c": "Luo 2011, Climatic Change 109:583-598 (review of crop temperature thresholds): fruit number at 32/26 °C ≈ 10 % of 28/22 °C (Peat et al. 1998)"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 1.4,
+    "provenance": {
+     "n_removal_kg_per_t": "DERIVED"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "Derived: protein of the harvested product (USDA FoodData Central) ÷ 6.25 (Jones factor), per t fresh product (tomato 0.88 % protein)"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.055,
+    "ag_slope": 0.67,
+    "ag_intercept": 0.0,
+    "r_bg": 0.2,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "DERIVED",
+     "ag_slope": "HEURISTIC",
+     "ag_intercept": "HEURISTIC",
+     "r_bg": "HEURISTIC",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "Derived: 1 − water content of the product (USDA FoodData Central) (94.5 % water)",
+     "ag_slope": "Residue from an assumed harvest index HI: slope = (1−HI)/HI (team estimate), HI 0.6",
+     "ag_intercept": "Team estimate",
+     "r_bg": "Analog of root crops (IPCC) (no crop-specific table value)",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.34,
+    "cn_cover": "row",
+    "provenance": {
+     "rusle_c": "HEURISTIC",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Analog of potatoes (no crop-specific table value) (wide-row crop)",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "Same family as potato, pepper and eggplant: late blight and wilts are shared — keep them apart.",
+   "notes_uk": "Та сама родина, що картопля, перець, баклажан: спільні фітофтороз і в'янення — розводьте їх.",
+   "economics": {
+    "ref_yield_t_ha": 35.0,
+    "price_uah_t": 15000,
+    "cost_uah_ha": 180000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI",
+     "price_uah_t": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI",
+     "cost_uah_ha": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI"
+    }
+   }
+  },
+  {
+   "crop_id": "sweet_pepper",
+   "name_en": "Sweet pepper",
+   "name_uk": "Перець солодкий",
+   "category": "vegetable",
+   "botanical_family": "Solanaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "veg",
+    "hand"
+   ],
+   "sowing": {
+    "month": 5,
+    "day": 20
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 3,
+   "water_phenology": {
+    "kc_ini": 0.6,
+    "kc_mid": 1.05,
+    "kc_end": 0.9,
+    "stage_days": [
+     25,
+     35,
+     40,
+     20
+    ],
+    "root_depth_m": 1.0,
+    "depletion_p": 0.3,
+    "ky": 1.1,
+    "height_m": 0.7,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "LITERATURE",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "LITERATURE",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12 (Solanum group)",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12",
+     "stage_days": "FAO-56 (Allen et al., 1998), Table 11 (April/June, Europe and Mediterranean)",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (0.5-1.0)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "FAO-33 (Doorenbos & Kassam, 1979), seasonal Ky, as tabulated in FAO-66 (Steduto et al., 2012)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 10.0,
+    "gdd_maturity": 1300,
+    "t_frost_damage_c": -1.0,
+    "t_heat_stress_c": 32.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "DERIVED",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "Team estimate",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Phillips 2014, Michigan State Univ. Extension: light-frost-susceptible crop, damaged at −2.2…0 °C (midpoint used)",
+     "t_heat_stress_c": "Analog of tomato (no crop-specific table value)"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 1.6,
+    "provenance": {
+     "n_removal_kg_per_t": "DERIVED"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "Derived: protein of the harvested product (USDA FoodData Central) ÷ 6.25 (Jones factor), per t fresh product (sweet pepper 0.99 % protein)"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.078,
+    "ag_slope": 1.0,
+    "ag_intercept": 0.0,
+    "r_bg": 0.2,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "DERIVED",
+     "ag_slope": "HEURISTIC",
+     "ag_intercept": "HEURISTIC",
+     "r_bg": "HEURISTIC",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "Derived: 1 − water content of the product (USDA FoodData Central) (92.2 % water)",
+     "ag_slope": "Residue from an assumed harvest index HI: slope = (1−HI)/HI (team estimate), HI 0.5",
+     "ag_intercept": "Team estimate",
+     "r_bg": "Analog of root crops (IPCC) (no crop-specific table value)",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.34,
+    "cn_cover": "row",
+    "provenance": {
+     "rusle_c": "HEURISTIC",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Analog of potatoes (no crop-specific table value) (wide-row crop)",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "",
+   "notes_uk": "",
+   "economics": {
+    "ref_yield_t_ha": 20.0,
+    "price_uah_t": 25000,
+    "cost_uah_ha": 170000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI",
+     "price_uah_t": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI",
+     "cost_uah_ha": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI"
+    }
+   }
+  },
+  {
+   "crop_id": "eggplant",
+   "name_en": "Eggplant",
+   "name_uk": "Баклажан",
+   "category": "vegetable",
+   "botanical_family": "Solanaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "veg",
+    "hand"
+   ],
+   "sowing": {
+    "month": 5,
+    "day": 25
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 3,
+   "water_phenology": {
+    "kc_ini": 0.6,
+    "kc_mid": 1.05,
+    "kc_end": 0.9,
+    "stage_days": [
+     30,
+     45,
+     40,
+     25
+    ],
+    "root_depth_m": 1.2,
+    "depletion_p": 0.45,
+    "ky": 1.1,
+    "height_m": 0.8,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "LITERATURE",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "HEURISTIC",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12 (Solanum group)",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12",
+     "stage_days": "FAO-56 (Allen et al., 1998), Table 11 (May/June, Mediterranean)",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (0.7-1.2)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "Analog of pepper (no crop-specific table value)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 12.0,
+    "gdd_maturity": 1400,
+    "t_frost_damage_c": -1.0,
+    "t_heat_stress_c": 35.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "DERIVED",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "Team estimate",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Phillips 2014, Michigan State Univ. Extension: light-frost-susceptible crop, damaged at −2.2…0 °C (midpoint used)",
+     "t_heat_stress_c": "Team estimate (more heat-tolerant than tomato)"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 1.6,
+    "provenance": {
+     "n_removal_kg_per_t": "DERIVED"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "Derived: protein of the harvested product (USDA FoodData Central) ÷ 6.25 (Jones factor), per t fresh product (eggplant 0.98 % protein)"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.077,
+    "ag_slope": 1.0,
+    "ag_intercept": 0.0,
+    "r_bg": 0.2,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "DERIVED",
+     "ag_slope": "HEURISTIC",
+     "ag_intercept": "HEURISTIC",
+     "r_bg": "HEURISTIC",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "Derived: 1 − water content of the product (USDA FoodData Central) (92.3 % water)",
+     "ag_slope": "Residue from an assumed harvest index HI: slope = (1−HI)/HI (team estimate), HI 0.5",
+     "ag_intercept": "Team estimate",
+     "r_bg": "Analog of root crops (IPCC) (no crop-specific table value)",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.34,
+    "cn_cover": "row",
+    "provenance": {
+     "rusle_c": "HEURISTIC",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Analog of potatoes (no crop-specific table value) (wide-row crop)",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "",
+   "notes_uk": "",
+   "economics": {
+    "ref_yield_t_ha": 20.0,
+    "price_uah_t": 20000,
+    "cost_uah_ha": 160000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI",
+     "price_uah_t": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI",
+     "cost_uah_ha": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI"
+    }
+   }
+  },
+  {
+   "crop_id": "cabbage",
+   "name_en": "White cabbage (late)",
+   "name_uk": "Капуста білоголова (пізня)",
+   "category": "vegetable",
+   "botanical_family": "Brassicaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "veg",
+    "hand"
+   ],
+   "sowing": {
+    "month": 5,
+    "day": 20
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 4,
+   "water_phenology": {
+    "kc_ini": 0.7,
+    "kc_mid": 1.05,
+    "kc_end": 0.95,
+    "stage_days": [
+     40,
+     60,
+     50,
+     15
+    ],
+    "root_depth_m": 0.8,
+    "depletion_p": 0.45,
+    "ky": 0.95,
+    "height_m": 0.4,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "LITERATURE",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "LITERATURE",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12 (small-vegetables group)",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12",
+     "stage_days": "FAO-56 (Allen et al., 1998), Table 11 (Sept, California desert; used for the late cabbage cycle)",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (0.5-0.8)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "FAO-33 (Doorenbos & Kassam, 1979), seasonal Ky, as tabulated in FAO-66 (Steduto et al., 2012)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 4.0,
+    "gdd_maturity": 1500,
+    "t_frost_damage_c": -2.2,
+    "t_heat_stress_c": 30.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "DERIVED",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "Team estimate",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Phillips 2014, Michigan State Univ. Extension: light-frost-hardy crop, tolerates −2.2…0 °C, damaged below −2.2 °C",
+     "t_heat_stress_c": "Team estimate (cool-season crop)"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 2.0,
+    "provenance": {
+     "n_removal_kg_per_t": "LITERATURE"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "DüV 2020 (German Fertiliser Ordinance) Annex 7, N content of the harvested product (kg N/dt FM × 10), white cabbage"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.078,
+    "ag_slope": 0.67,
+    "ag_intercept": 0.0,
+    "r_bg": 0.2,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "DERIVED",
+     "ag_slope": "HEURISTIC",
+     "ag_intercept": "HEURISTIC",
+     "r_bg": "HEURISTIC",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "Derived: 1 − water content of the product (USDA FoodData Central) (92.2 % water)",
+     "ag_slope": "Residue from an assumed harvest index HI: slope = (1−HI)/HI (team estimate), HI 0.6",
+     "ag_intercept": "Team estimate",
+     "r_bg": "Analog of root crops (IPCC) (no crop-specific table value)",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.34,
+    "cn_cover": "row",
+    "provenance": {
+     "rusle_c": "HEURISTIC",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Analog of potatoes / sugar beet (no crop-specific table value) (wide-row crop)",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "Brassica: clubroot persists in soil — do not follow rapeseed or mustard.",
+   "notes_uk": "Хрестоцвіта: кила роками живе в ґрунті — не садити після ріпаку чи гірчиці.",
+   "economics": {
+    "ref_yield_t_ha": 40.0,
+    "price_uah_t": 6000,
+    "cost_uah_ha": 90000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI",
+     "price_uah_t": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI",
+     "cost_uah_ha": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI"
+    }
+   }
+  },
+  {
+   "crop_id": "carrot",
+   "name_en": "Carrot",
+   "name_uk": "Морква",
+   "category": "vegetable",
+   "botanical_family": "Apiaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "veg",
+    "hand"
+   ],
+   "sowing": {
+    "month": 4,
+    "day": 25
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 3,
+   "water_phenology": {
+    "kc_ini": 0.7,
+    "kc_mid": 1.05,
+    "kc_end": 0.95,
+    "stage_days": [
+     30,
+     40,
+     60,
+     20
+    ],
+    "root_depth_m": 1.0,
+    "depletion_p": 0.35,
+    "ky": 1.0,
+    "height_m": 0.3,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "LITERATURE",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "HEURISTIC",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12 (small-vegetables group)",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12",
+     "stage_days": "FAO-56 (Allen et al., 1998), Table 11 (Feb/Mar, Mediterranean)",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (0.5-1.0)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "Team estimate (not in FAO-33)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 4.0,
+    "gdd_maturity": 1300,
+    "t_frost_damage_c": -2.2,
+    "t_heat_stress_c": 30.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "DERIVED",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "Team estimate",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Phillips 2014, Michigan State Univ. Extension: light-frost-hardy crop, tolerates −2.2…0 °C, damaged below −2.2 °C",
+     "t_heat_stress_c": "Team estimate"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 1.3,
+    "provenance": {
+     "n_removal_kg_per_t": "LITERATURE"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "DüV 2020 (German Fertiliser Ordinance) Annex 7, N content of the harvested product (kg N/dt FM × 10), carrot (industry / washed)"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.117,
+    "ag_slope": 0.67,
+    "ag_intercept": 0.0,
+    "r_bg": 0.2,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "DERIVED",
+     "ag_slope": "HEURISTIC",
+     "ag_intercept": "HEURISTIC",
+     "r_bg": "LITERATURE",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "Derived: 1 − water content of the product (USDA FoodData Central) (88.3 % water)",
+     "ag_slope": "Residue from an assumed harvest index HI: slope = (1−HI)/HI (team estimate), HI 0.6",
+     "ag_intercept": "Team estimate",
+     "r_bg": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2 (root crops)",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.34,
+    "cn_cover": "row",
+    "provenance": {
+     "rusle_c": "HEURISTIC",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Analog of sugar beet (no crop-specific table value) (root crop)",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "",
+   "notes_uk": "",
+   "economics": {
+    "ref_yield_t_ha": 35.0,
+    "price_uah_t": 8000,
+    "cost_uah_ha": 110000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI",
+     "price_uah_t": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI",
+     "cost_uah_ha": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI"
+    }
+   }
+  },
+  {
+   "crop_id": "table_beet",
+   "name_en": "Table beet",
+   "name_uk": "Буряк столовий",
+   "category": "vegetable",
+   "botanical_family": "Amaranthaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "veg",
+    "hand"
+   ],
+   "sowing": {
+    "month": 5,
+    "day": 5
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 3,
+   "water_phenology": {
+    "kc_ini": 0.5,
+    "kc_mid": 1.05,
+    "kc_end": 0.95,
+    "stage_days": [
+     25,
+     30,
+     25,
+     10
+    ],
+    "root_depth_m": 1.0,
+    "depletion_p": 0.5,
+    "ky": 1.0,
+    "height_m": 0.4,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "LITERATURE",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "HEURISTIC",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12 (roots & tubers group)",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12",
+     "stage_days": "FAO-56 (Allen et al., 1998), Table 11 (Feb/Mar, Mediterranean & arid)",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (0.6-1.0)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "Analog of sugar beet (no crop-specific table value)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 4.0,
+    "gdd_maturity": 1200,
+    "t_frost_damage_c": -2.2,
+    "t_heat_stress_c": 30.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "DERIVED",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "Team estimate",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Phillips 2014, Michigan State Univ. Extension: light-frost-hardy crop, tolerates −2.2…0 °C, damaged below −2.2 °C",
+     "t_heat_stress_c": "Team estimate"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 2.8,
+    "provenance": {
+     "n_removal_kg_per_t": "LITERATURE"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "DüV 2020 (German Fertiliser Ordinance) Annex 7, N content of the harvested product (kg N/dt FM × 10), red beet"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.124,
+    "ag_slope": 0.67,
+    "ag_intercept": 0.0,
+    "r_bg": 0.2,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "DERIVED",
+     "ag_slope": "HEURISTIC",
+     "ag_intercept": "HEURISTIC",
+     "r_bg": "LITERATURE",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "Derived: 1 − water content of the product (USDA FoodData Central) (87.6 % water)",
+     "ag_slope": "Residue from an assumed harvest index HI: slope = (1−HI)/HI (team estimate), HI 0.6",
+     "ag_intercept": "Team estimate",
+     "r_bg": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2 (root crops)",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.34,
+    "cn_cover": "row",
+    "provenance": {
+     "rusle_c": "HEURISTIC",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Analog of sugar beet (no crop-specific table value)",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "Same family as sugar beet: beet nematode and Cercospora are shared.",
+   "notes_uk": "Та сама родина, що цукровий буряк: спільні нематода й церкоспороз.",
+   "economics": {
+    "ref_yield_t_ha": 35.0,
+    "price_uah_t": 6000,
+    "cost_uah_ha": 90000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI",
+     "price_uah_t": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI",
+     "cost_uah_ha": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI"
+    }
+   }
+  },
+  {
+   "crop_id": "onion",
+   "name_en": "Onion (dry bulbs)",
+   "name_uk": "Цибуля ріпчаста",
+   "category": "vegetable",
+   "botanical_family": "Amaryllidaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "veg",
+    "hand"
+   ],
+   "sowing": {
+    "month": 4,
+    "day": 20
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 3,
+   "water_phenology": {
+    "kc_ini": 0.7,
+    "kc_mid": 1.05,
+    "kc_end": 0.75,
+    "stage_days": [
+     15,
+     25,
+     70,
+     40
+    ],
+    "root_depth_m": 0.6,
+    "depletion_p": 0.3,
+    "ky": 1.1,
+    "height_m": 0.4,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "LITERATURE",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "LITERATURE",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12 (small-vegetables group)",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12",
+     "stage_days": "FAO-56 (Allen et al., 1998), Table 11 (April, Mediterranean)",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (0.3-0.6)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "FAO-33 (Doorenbos & Kassam, 1979), seasonal Ky, as tabulated in FAO-66 (Steduto et al., 2012)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 5.0,
+    "gdd_maturity": 1400,
+    "t_frost_damage_c": -2.2,
+    "t_heat_stress_c": 32.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "DERIVED",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "Team estimate",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Phillips 2014, Michigan State Univ. Extension: light-frost-hardy crop, tolerates −2.2…0 °C, damaged below −2.2 °C (onion plants)",
+     "t_heat_stress_c": "Team estimate"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 1.8,
+    "provenance": {
+     "n_removal_kg_per_t": "LITERATURE"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "DüV 2020 (German Fertiliser Ordinance) Annex 7, N content of the harvested product (kg N/dt FM × 10), dry onion"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.109,
+    "ag_slope": 0.25,
+    "ag_intercept": 0.0,
+    "r_bg": 0.2,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "DERIVED",
+     "ag_slope": "HEURISTIC",
+     "ag_intercept": "HEURISTIC",
+     "r_bg": "HEURISTIC",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "Derived: 1 − water content of the product (USDA FoodData Central) (89.1 % water)",
+     "ag_slope": "Residue from an assumed harvest index HI: slope = (1−HI)/HI (team estimate), HI 0.8",
+     "ag_intercept": "Team estimate",
+     "r_bg": "Analog of root crops (IPCC) (no crop-specific table value)",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.34,
+    "cn_cover": "row",
+    "provenance": {
+     "rusle_c": "HEURISTIC",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Analog of potatoes / sugar beet (no crop-specific table value)",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "Shallow roots and a weak canopy: needs weed control and even moisture.",
+   "notes_uk": "Неглибоке коріння і слабке листя: потребує боротьби з бур'янами й рівної вологи.",
+   "economics": {
+    "ref_yield_t_ha": 30.0,
+    "price_uah_t": 9000,
+    "cost_uah_ha": 130000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI",
+     "price_uah_t": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI",
+     "cost_uah_ha": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI"
+    }
+   }
+  },
+  {
+   "crop_id": "garlic",
+   "name_en": "Winter garlic",
+   "name_uk": "Часник озимий",
+   "category": "vegetable",
+   "botanical_family": "Amaryllidaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "veg",
+    "hand"
+   ],
+   "sowing": {
+    "month": 10,
+    "day": 5
+   },
+   "season_class": "winter",
+   "min_return_interval_years": 3,
+   "water_phenology": {
+    "kc_ini": 0.7,
+    "kc_mid": 1.0,
+    "kc_end": 0.7,
+    "stage_days": [
+     160,
+     40,
+     45,
+     25
+    ],
+    "root_depth_m": 0.5,
+    "depletion_p": 0.3,
+    "ky": 1.1,
+    "height_m": 0.3,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "HEURISTIC",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "HEURISTIC",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12 (small-vegetables group)",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12",
+     "stage_days": "Adapted to the Ukrainian Forest-Steppe calendar (team estimate) (no FAO-56 Table 11 row)",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (0.3-0.5)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "Analog of onion (no crop-specific table value)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 0.0,
+    "gdd_maturity": 1500,
+    "t_frost_damage_c": -18.0,
+    "t_heat_stress_c": 32.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "HEURISTIC",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "Team estimate",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Team estimate (cloves in soil, hardened)",
+     "t_heat_stress_c": "Analog of onion (no crop-specific table value)"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 10.2,
+    "provenance": {
+     "n_removal_kg_per_t": "DERIVED"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "Derived: protein of the harvested product (USDA FoodData Central) ÷ 6.25 (Jones factor), per t fresh product (garlic 6.4 % protein)"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.414,
+    "ag_slope": 0.43,
+    "ag_intercept": 0.0,
+    "r_bg": 0.2,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "DERIVED",
+     "ag_slope": "HEURISTIC",
+     "ag_intercept": "HEURISTIC",
+     "r_bg": "HEURISTIC",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "Derived: 1 − water content of the product (USDA FoodData Central) (58.6 % water)",
+     "ag_slope": "Residue from an assumed harvest index HI: slope = (1−HI)/HI (team estimate), HI 0.7",
+     "ag_intercept": "Team estimate",
+     "r_bg": "Analog of root crops (IPCC) (no crop-specific table value)",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.3,
+    "cn_cover": "row",
+    "provenance": {
+     "rusle_c": "HEURISTIC",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Team estimate (overwinters, partial winter cover)",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "Planted in autumn, harvested in July — leaves the plot free for a cover crop or late cabbage.",
+   "notes_uk": "Садять восени, збирають у липні — ділянка звільняється для покривної чи пізньої капусти.",
+   "economics": {
+    "ref_yield_t_ha": 6.0,
+    "price_uah_t": 80000,
+    "cost_uah_ha": 200000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI",
+     "price_uah_t": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI",
+     "cost_uah_ha": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI"
+    }
+   }
+  },
+  {
+   "crop_id": "sweet_corn",
+   "name_en": "Sweet corn",
+   "name_uk": "Кукурудза цукрова",
+   "category": "vegetable",
+   "botanical_family": "Poaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "veg",
+    "hand"
+   ],
+   "sowing": {
+    "month": 5,
+    "day": 5
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 2,
+   "water_phenology": {
+    "kc_ini": 0.3,
+    "kc_mid": 1.15,
+    "kc_end": 1.05,
+    "stage_days": [
+     20,
+     25,
+     25,
+     10
+    ],
+    "root_depth_m": 1.2,
+    "depletion_p": 0.5,
+    "ky": 1.25,
+    "height_m": 1.5,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "LITERATURE",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "HEURISTIC",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12, crop-group Kc ini (cereals)",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12 (maize, sweet)",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12 (harvested fresh)",
+     "stage_days": "FAO-56 (Allen et al., 1998), Table 11 (May/June, Mediterranean)",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (0.8-1.2)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "Analog of grain maize (no crop-specific table value)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 10.0,
+    "gdd_maturity": 1000,
+    "t_frost_damage_c": -1.0,
+    "t_heat_stress_c": 35.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "DERIVED",
+     "t_heat_stress_c": "LITERATURE"
+    },
+    "sources": {
+     "t_base_c": "Common maize base temperature",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Phillips 2014, Michigan State Univ. Extension: light-frost-susceptible crop, damaged at −2.2…0 °C (midpoint used)",
+     "t_heat_stress_c": "Luo 2011, Climatic Change 109:583-598 (review of crop temperature thresholds): maize pollen viability is lost above 35 °C"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 3.5,
+    "provenance": {
+     "n_removal_kg_per_t": "LITERATURE"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "DüV 2020 (German Fertiliser Ordinance) Annex 7, N content of the harvested product (kg N/dt FM × 10), sweet corn"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.24,
+    "ag_slope": 2.0,
+    "ag_intercept": 0.0,
+    "r_bg": 0.22,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "DERIVED",
+     "ag_slope": "HEURISTIC",
+     "ag_intercept": "HEURISTIC",
+     "r_bg": "HEURISTIC",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "Derived: 1 − water content of the product (USDA FoodData Central) (76 % water)",
+     "ag_slope": "Team estimate (stover ≈ 2 × ear DM)",
+     "ag_intercept": "Team estimate",
+     "r_bg": "Analog of maize (no crop-specific table value)",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.38,
+    "cn_cover": "row",
+    "provenance": {
+     "rusle_c": "LITERATURE",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Panagos et al., 2015, Land Use Policy 48:38-50, Table 1 (grain maize)",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "",
+   "notes_uk": "",
+   "economics": {
+    "ref_yield_t_ha": 10.0,
+    "price_uah_t": 12000,
+    "cost_uah_ha": 70000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI",
+     "price_uah_t": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI",
+     "cost_uah_ha": "Indicative 2025/26 open-field values (team estimate; Ukrstat oblast averages for open-ground vegetables are ~19-21 t/ha). Edit in the UI"
+    }
+   }
+  },
+  {
+   "crop_id": "alfalfa",
+   "name_en": "Alfalfa (lucerne)",
+   "name_uk": "Люцерна",
+   "category": "forage",
+   "botanical_family": "Fabaceae",
+   "is_cover_crop": false,
+   "is_perennial": true,
+   "is_legume": true,
+   "equipment": [
+    "forage"
+   ],
+   "sowing": {
+    "month": 4,
+    "day": 10
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 4,
+   "water_phenology": {
+    "kc_ini": 0.4,
+    "kc_mid": 0.95,
+    "kc_end": 0.9,
+    "stage_days": [
+     25,
+     35,
+     120,
+     20
+    ],
+    "root_depth_m": 1.8,
+    "depletion_p": 0.55,
+    "ky": 1.1,
+    "height_m": 0.7,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "HEURISTIC",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "LITERATURE",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12 (hay, averaged cutting)",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12",
+     "stage_days": "Season window for a cut stand, team estimate",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (1.0-2.0)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "FAO-33 (Doorenbos & Kassam, 1979), seasonal Ky, as tabulated in FAO-66 (Steduto et al., 2012)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 5.0,
+    "gdd_maturity": 1200,
+    "t_frost_damage_c": -25.0,
+    "t_heat_stress_c": 35.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "HEURISTIC",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "Team estimate",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Team estimate (established stand)",
+     "t_heat_stress_c": "Team estimate"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 28.0,
+    "provenance": {
+     "n_removal_kg_per_t": "DERIVED"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "DüV 2020 (German Fertiliser Ordinance) Annex 7, N content of the harvested product (kg N/dt FM × 10): lucerne 0.65 kg N/dt FM at 20 % DM → per t hay at 86 % DM"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.9,
+    "ag_slope": 0.29,
+    "ag_intercept": 0.0,
+    "r_bg": 0.4,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "LITERATURE",
+     "ag_slope": "LITERATURE",
+     "ag_intercept": "LITERATURE",
+     "r_bg": "LITERATURE",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "ag_slope": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "ag_intercept": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "r_bg": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.05,
+    "cn_cover": "legume",
+    "provenance": {
+     "rusle_c": "HEURISTIC",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Team estimate (dense perennial cover; Panagos Table 1 has no forage row)",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "Perennial: occupies the field for 2+ years; worth it only with livestock or a hay buyer. Dries deep soil.",
+   "notes_uk": "Багаторічна: займає поле 2+ роки; має сенс лише за наявності худоби чи покупця сіна. Висушує глибокі шари.",
+   "economics": {
+    "ref_yield_t_ha": 8.0,
+    "price_uah_t": 4500,
+    "cost_uah_ha": 18000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "price_uah_t": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "cost_uah_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)"
+    }
+   }
+  },
+  {
+   "crop_id": "sainfoin",
+   "name_en": "Sainfoin",
+   "name_uk": "Еспарцет",
+   "category": "forage",
+   "botanical_family": "Fabaceae",
+   "is_cover_crop": false,
+   "is_perennial": true,
+   "is_legume": true,
+   "equipment": [
+    "forage"
+   ],
+   "sowing": {
+    "month": 4,
+    "day": 10
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 4,
+   "water_phenology": {
+    "kc_ini": 0.4,
+    "kc_mid": 0.95,
+    "kc_end": 0.9,
+    "stage_days": [
+     25,
+     35,
+     110,
+     20
+    ],
+    "root_depth_m": 1.8,
+    "depletion_p": 0.55,
+    "ky": 1.1,
+    "height_m": 0.7,
+    "provenance": {
+     "kc_ini": "HEURISTIC",
+     "kc_mid": "HEURISTIC",
+     "kc_end": "HEURISTIC",
+     "stage_days": "HEURISTIC",
+     "root_depth_m": "HEURISTIC",
+     "depletion_p": "HEURISTIC",
+     "ky": "HEURISTIC",
+     "height_m": "HEURISTIC"
+    },
+    "sources": {
+     "kc_ini": "Analog of alfalfa (no crop-specific table value)",
+     "kc_mid": "Analog of alfalfa (no crop-specific table value)",
+     "kc_end": "Analog of alfalfa (no crop-specific table value)",
+     "stage_days": "Team estimate",
+     "root_depth_m": "Analog of alfalfa (no crop-specific table value)",
+     "depletion_p": "Analog of alfalfa (no crop-specific table value)",
+     "ky": "Analog of alfalfa (no crop-specific table value)",
+     "height_m": "Team estimate"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 5.0,
+    "gdd_maturity": 1100,
+    "t_frost_damage_c": -25.0,
+    "t_heat_stress_c": 35.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "HEURISTIC",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "Team estimate",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Team estimate",
+     "t_heat_stress_c": "Team estimate"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 28.0,
+    "provenance": {
+     "n_removal_kg_per_t": "HEURISTIC"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "Analog of alfalfa (no crop-specific table value) (DüV-derived)"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.9,
+    "ag_slope": 0.3,
+    "ag_intercept": 0.0,
+    "r_bg": 0.4,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "LITERATURE",
+     "ag_slope": "LITERATURE",
+     "ag_intercept": "LITERATURE",
+     "r_bg": "LITERATURE",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2 (N-fixing forages)",
+     "ag_slope": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "ag_intercept": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "r_bg": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.05,
+    "cn_cover": "legume",
+    "provenance": {
+     "rusle_c": "HEURISTIC",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Team estimate (dense perennial cover)",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "Drought-tolerant perennial for calcareous soils; lower yield than alfalfa.",
+   "notes_uk": "Посухостійка багаторічна культура для карбонатних ґрунтів; урожай нижчий, ніж у люцерни.",
+   "economics": {
+    "ref_yield_t_ha": 5.0,
+    "price_uah_t": 4000,
+    "cost_uah_ha": 12000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "price_uah_t": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "cost_uah_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)"
+    }
+   }
+  },
+  {
+   "crop_id": "sorghum_sudangrass",
+   "name_en": "Sorghum-sudangrass",
+   "name_uk": "Сорго-суданковий гібрид",
+   "category": "forage",
+   "botanical_family": "Poaceae",
+   "is_cover_crop": false,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "forage"
+   ],
+   "sowing": {
+    "month": 5,
+    "day": 15
+   },
+   "season_class": "spring",
+   "min_return_interval_years": 2,
+   "water_phenology": {
+    "kc_ini": 0.5,
+    "kc_mid": 0.9,
+    "kc_end": 0.85,
+    "stage_days": [
+     20,
+     30,
+     60,
+     20
+    ],
+    "root_depth_m": 1.3,
+    "depletion_p": 0.55,
+    "ky": 0.9,
+    "height_m": 1.2,
+    "provenance": {
+     "kc_ini": "LITERATURE",
+     "kc_mid": "LITERATURE",
+     "kc_end": "LITERATURE",
+     "stage_days": "HEURISTIC",
+     "root_depth_m": "LITERATURE",
+     "depletion_p": "LITERATURE",
+     "ky": "HEURISTIC",
+     "height_m": "LITERATURE"
+    },
+    "sources": {
+     "kc_ini": "FAO-56 (Allen et al., 1998), Table 12 (Sudan grass hay, averaged)",
+     "kc_mid": "FAO-56 (Allen et al., 1998), Table 12",
+     "kc_end": "FAO-56 (Allen et al., 1998), Table 12",
+     "stage_days": "Team estimate",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 (Sudan grass, 1.0-1.5)",
+     "depletion_p": "FAO-56 (Allen et al., 1998), Table 22",
+     "ky": "Analog of sorghum (no crop-specific table value)",
+     "height_m": "FAO-56 (Allen et al., 1998), Table 12"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 10.0,
+    "gdd_maturity": 1300,
+    "t_frost_damage_c": -1.0,
+    "t_heat_stress_c": 38.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "HEURISTIC",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "Team estimate",
+     "gdd_maturity": "Team estimate",
+     "t_frost_damage_c": "Team estimate",
+     "t_heat_stress_c": "Team estimate"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 15,
+    "provenance": {
+     "n_removal_kg_per_t": "HEURISTIC"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "Typical N concentration of the harvested product (team estimate) (per t DM)"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 0.9,
+    "ag_slope": 0.3,
+    "ag_intercept": 0.0,
+    "r_bg": 0.54,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "LITERATURE",
+     "ag_slope": "LITERATURE",
+     "ag_intercept": "LITERATURE",
+     "r_bg": "LITERATURE",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2 (non-N-fixing forages)",
+     "ag_slope": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "ag_intercept": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "r_bg": "IPCC 2006 Guidelines, Vol. 4, Ch. 11, Table 11.2",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.25,
+    "cn_cover": "small_grain",
+    "provenance": {
+     "rusle_c": "HEURISTIC",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Team estimate",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "",
+   "notes_uk": "",
+   "economics": {
+    "ref_yield_t_ha": 10.0,
+    "price_uah_t": 2500,
+    "cost_uah_ha": 15000,
+    "provenance": {
+     "ref_yield_t_ha": "HEURISTIC",
+     "price_uah_t": "HEURISTIC",
+     "cost_uah_ha": "HEURISTIC"
+    },
+    "sources": {
+     "ref_yield_t_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "price_uah_t": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)",
+     "cost_uah_ha": "Indicative Ukrainian 2025/26 values, editable in the UI (team estimate)"
+    }
+   }
+  },
+  {
+   "crop_id": "cover_winter_rye",
+   "name_en": "Winter rye (cover)",
+   "name_uk": "Жито озиме (покривна)",
+   "category": "cover",
+   "botanical_family": "Poaceae",
+   "is_cover_crop": true,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "grain"
+   ],
+   "sowing": {
+    "month": 9,
+    "day": 1
+   },
+   "season_class": "cover_overwinter",
+   "min_return_interval_years": 1,
+   "water_phenology": {
+    "kc_ini": 0.4,
+    "kc_mid": 1.0,
+    "kc_end": 1.0,
+    "stage_days": [
+     60,
+     60,
+     60,
+     0
+    ],
+    "root_depth_m": 0.8,
+    "depletion_p": 0.55,
+    "ky": 0.0,
+    "height_m": 0.5,
+    "provenance": {
+     "kc_ini": "HEURISTIC",
+     "kc_mid": "HEURISTIC",
+     "kc_end": "HEURISTIC",
+     "stage_days": "HEURISTIC",
+     "root_depth_m": "HEURISTIC",
+     "depletion_p": "HEURISTIC",
+     "ky": "HEURISTIC",
+     "height_m": "HEURISTIC"
+    },
+    "sources": {
+     "kc_ini": "Analog of winter wheat (no crop-specific table value)",
+     "kc_mid": "Team estimate (terminated before heading)",
+     "kc_end": "Team estimate",
+     "stage_days": "Team estimate",
+     "root_depth_m": "Team estimate",
+     "depletion_p": "Analog of wheat (no crop-specific table value)",
+     "ky": "No harvest",
+     "height_m": "Team estimate"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 0.0,
+    "gdd_maturity": 0,
+    "t_frost_damage_c": -25.0,
+    "t_heat_stress_c": 35.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "HEURISTIC",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "As rye",
+     "gdd_maturity": "n/a",
+     "t_frost_damage_c": "Team estimate",
+     "t_heat_stress_c": "n/a"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 0,
+    "provenance": {
+     "n_removal_kg_per_t": "HEURISTIC"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "Not harvested"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 1.0,
+    "ag_slope": 0.0,
+    "ag_intercept": 0.0,
+    "r_bg": 0.3,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "HEURISTIC",
+     "ag_slope": "HEURISTIC",
+     "ag_intercept": "HEURISTIC",
+     "r_bg": "HEURISTIC",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "Biomass given as dry matter",
+     "ag_slope": "n/a",
+     "ag_intercept": "n/a",
+     "r_bg": "Team estimate",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.2,
+    "cn_cover": "small_grain",
+    "provenance": {
+     "rusle_c": "HEURISTIC",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Not used for covers (Panagos cover-crop factor applies instead)",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "Overwinters; terminate 2 weeks before the spring crop or it competes for water.",
+   "notes_uk": "Зимує; знищувати за 2 тижні до сівби ярої культури, інакше конкурує за воду.",
+   "cover": {
+    "biomass_t_dm_ha": 3.0,
+    "frost_kill_c": -25.0,
+    "latest_sowing": [
+     10,
+     15
+    ],
+    "terminate_days_before_sowing": 14,
+    "provenance": {
+     "biomass_t_dm_ha": "HEURISTIC",
+     "frost_kill_c": "HEURISTIC",
+     "latest_sowing": "HEURISTIC",
+     "terminate_days_before_sowing": "HEURISTIC"
+    },
+    "sources": {
+     "biomass_t_dm_ha": "Team estimate",
+     "frost_kill_c": "Team estimate",
+     "latest_sowing": "Team estimate (month, day)",
+     "terminate_days_before_sowing": "Team estimate"
+    }
+   }
+  },
+  {
+   "crop_id": "cover_crimson_clover",
+   "name_en": "Crimson clover (cover)",
+   "name_uk": "Конюшина інкарнатна (покривна)",
+   "category": "cover",
+   "botanical_family": "Fabaceae",
+   "is_cover_crop": true,
+   "is_perennial": false,
+   "is_legume": true,
+   "equipment": [
+    "grain"
+   ],
+   "sowing": {
+    "month": 8,
+    "day": 15
+   },
+   "season_class": "cover_overwinter",
+   "min_return_interval_years": 3,
+   "water_phenology": {
+    "kc_ini": 0.4,
+    "kc_mid": 0.95,
+    "kc_end": 0.9,
+    "stage_days": [
+     60,
+     60,
+     60,
+     0
+    ],
+    "root_depth_m": 0.6,
+    "depletion_p": 0.5,
+    "ky": 0.0,
+    "height_m": 0.4,
+    "provenance": {
+     "kc_ini": "HEURISTIC",
+     "kc_mid": "HEURISTIC",
+     "kc_end": "HEURISTIC",
+     "stage_days": "HEURISTIC",
+     "root_depth_m": "HEURISTIC",
+     "depletion_p": "HEURISTIC",
+     "ky": "HEURISTIC",
+     "height_m": "HEURISTIC"
+    },
+    "sources": {
+     "kc_ini": "Team estimate",
+     "kc_mid": "Team estimate",
+     "kc_end": "Team estimate",
+     "stage_days": "Team estimate",
+     "root_depth_m": "FAO-56 (Allen et al., 1998), Table 22 clover 0.6-0.9, team choice",
+     "depletion_p": "Team estimate",
+     "ky": "No harvest",
+     "height_m": "Team estimate"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 3.0,
+    "gdd_maturity": 0,
+    "t_frost_damage_c": -12.0,
+    "t_heat_stress_c": 35.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "HEURISTIC",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "Team estimate",
+     "gdd_maturity": "n/a",
+     "t_frost_damage_c": "Team estimate (often winter-killed in UA)",
+     "t_heat_stress_c": "n/a"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 0,
+    "provenance": {
+     "n_removal_kg_per_t": "HEURISTIC"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "Not harvested"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 1.0,
+    "ag_slope": 0.0,
+    "ag_intercept": 0.0,
+    "r_bg": 0.4,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "HEURISTIC",
+     "ag_slope": "HEURISTIC",
+     "ag_intercept": "HEURISTIC",
+     "r_bg": "HEURISTIC",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "Biomass given as dry matter",
+     "ag_slope": "n/a",
+     "ag_intercept": "n/a",
+     "r_bg": "Team estimate",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.2,
+    "cn_cover": "legume",
+    "provenance": {
+     "rusle_c": "HEURISTIC",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Not used for covers",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "Adds nitrogen, but often winter-kills in continental winters; sow early.",
+   "notes_uk": "Додає азот, але в континентальні зими часто вимерзає; сіяти рано.",
+   "cover": {
+    "biomass_t_dm_ha": 2.5,
+    "frost_kill_c": -12.0,
+    "latest_sowing": [
+     9,
+     1
+    ],
+    "terminate_days_before_sowing": 14,
+    "provenance": {
+     "biomass_t_dm_ha": "HEURISTIC",
+     "frost_kill_c": "HEURISTIC",
+     "latest_sowing": "HEURISTIC",
+     "terminate_days_before_sowing": "HEURISTIC"
+    },
+    "sources": {
+     "biomass_t_dm_ha": "Team estimate",
+     "frost_kill_c": "Team estimate",
+     "latest_sowing": "Team estimate (month, day)",
+     "terminate_days_before_sowing": "Team estimate"
+    }
+   }
+  },
+  {
+   "crop_id": "cover_phacelia",
+   "name_en": "Phacelia (cover)",
+   "name_uk": "Фацелія (покривна)",
+   "category": "cover",
+   "botanical_family": "Boraginaceae",
+   "is_cover_crop": true,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "grain"
+   ],
+   "sowing": {
+    "month": 8,
+    "day": 10
+   },
+   "season_class": "cover_frostkilled",
+   "min_return_interval_years": 1,
+   "water_phenology": {
+    "kc_ini": 0.4,
+    "kc_mid": 1.0,
+    "kc_end": 0.9,
+    "stage_days": [
+     20,
+     30,
+     60,
+     0
+    ],
+    "root_depth_m": 0.6,
+    "depletion_p": 0.5,
+    "ky": 0.0,
+    "height_m": 0.6,
+    "provenance": {
+     "kc_ini": "HEURISTIC",
+     "kc_mid": "HEURISTIC",
+     "kc_end": "HEURISTIC",
+     "stage_days": "HEURISTIC",
+     "root_depth_m": "HEURISTIC",
+     "depletion_p": "HEURISTIC",
+     "ky": "HEURISTIC",
+     "height_m": "HEURISTIC"
+    },
+    "sources": {
+     "kc_ini": "Team estimate",
+     "kc_mid": "Team estimate",
+     "kc_end": "Team estimate",
+     "stage_days": "Team estimate",
+     "root_depth_m": "Team estimate",
+     "depletion_p": "Team estimate",
+     "ky": "No harvest",
+     "height_m": "Team estimate"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 3.0,
+    "gdd_maturity": 0,
+    "t_frost_damage_c": -7.0,
+    "t_heat_stress_c": 35.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "HEURISTIC",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "Team estimate",
+     "gdd_maturity": "n/a",
+     "t_frost_damage_c": "Team estimate",
+     "t_heat_stress_c": "n/a"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 0,
+    "provenance": {
+     "n_removal_kg_per_t": "HEURISTIC"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "Not harvested"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 1.0,
+    "ag_slope": 0.0,
+    "ag_intercept": 0.0,
+    "r_bg": 0.3,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "HEURISTIC",
+     "ag_slope": "HEURISTIC",
+     "ag_intercept": "HEURISTIC",
+     "r_bg": "HEURISTIC",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "Biomass given as dry matter",
+     "ag_slope": "n/a",
+     "ag_intercept": "n/a",
+     "r_bg": "Team estimate",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.2,
+    "cn_cover": "small_grain",
+    "provenance": {
+     "rusle_c": "HEURISTIC",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Not used for covers",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "Frost-killed; leaves a mulch over winter. Not related to any main crop — safe in most rotations.",
+   "notes_uk": "Вимерзає й лишає мульчу на зиму. Не споріднена з основними культурами — безпечна в більшості сівозмін.",
+   "cover": {
+    "biomass_t_dm_ha": 3.0,
+    "frost_kill_c": -7.0,
+    "latest_sowing": [
+     9,
+     15
+    ],
+    "terminate_days_before_sowing": 7,
+    "provenance": {
+     "biomass_t_dm_ha": "HEURISTIC",
+     "frost_kill_c": "HEURISTIC",
+     "latest_sowing": "HEURISTIC",
+     "terminate_days_before_sowing": "HEURISTIC"
+    },
+    "sources": {
+     "biomass_t_dm_ha": "Team estimate",
+     "frost_kill_c": "Team estimate",
+     "latest_sowing": "Team estimate (month, day)",
+     "terminate_days_before_sowing": "Team estimate"
+    }
+   }
+  },
+  {
+   "crop_id": "cover_white_mustard",
+   "name_en": "White mustard (cover)",
+   "name_uk": "Гірчиця біла (покривна)",
+   "category": "cover",
+   "botanical_family": "Brassicaceae",
+   "is_cover_crop": true,
+   "is_perennial": false,
+   "is_legume": false,
+   "equipment": [
+    "grain"
+   ],
+   "sowing": {
+    "month": 8,
+    "day": 10
+   },
+   "season_class": "cover_frostkilled",
+   "min_return_interval_years": 1,
+   "water_phenology": {
+    "kc_ini": 0.4,
+    "kc_mid": 1.0,
+    "kc_end": 0.9,
+    "stage_days": [
+     20,
+     30,
+     60,
+     0
+    ],
+    "root_depth_m": 0.7,
+    "depletion_p": 0.5,
+    "ky": 0.0,
+    "height_m": 0.8,
+    "provenance": {
+     "kc_ini": "HEURISTIC",
+     "kc_mid": "HEURISTIC",
+     "kc_end": "HEURISTIC",
+     "stage_days": "HEURISTIC",
+     "root_depth_m": "HEURISTIC",
+     "depletion_p": "HEURISTIC",
+     "ky": "HEURISTIC",
+     "height_m": "HEURISTIC"
+    },
+    "sources": {
+     "kc_ini": "Team estimate",
+     "kc_mid": "Team estimate",
+     "kc_end": "Team estimate",
+     "stage_days": "Team estimate",
+     "root_depth_m": "Team estimate",
+     "depletion_p": "Team estimate",
+     "ky": "No harvest",
+     "height_m": "Team estimate"
+    }
+   },
+   "thermal_thresholds": {
+    "t_base_c": 3.0,
+    "gdd_maturity": 0,
+    "t_frost_damage_c": -6.0,
+    "t_heat_stress_c": 35.0,
+    "provenance": {
+     "t_base_c": "HEURISTIC",
+     "gdd_maturity": "HEURISTIC",
+     "t_frost_damage_c": "HEURISTIC",
+     "t_heat_stress_c": "HEURISTIC"
+    },
+    "sources": {
+     "t_base_c": "Team estimate",
+     "gdd_maturity": "n/a",
+     "t_frost_damage_c": "Team estimate",
+     "t_heat_stress_c": "n/a"
+    }
+   },
+   "nitrogen_balance": {
+    "n_removal_kg_per_t": 0,
+    "provenance": {
+     "n_removal_kg_per_t": "HEURISTIC"
+    },
+    "sources": {
+     "n_removal_kg_per_t": "Not harvested"
+    }
+   },
+   "carbon_residue": {
+    "dry_matter_fraction": 1.0,
+    "ag_slope": 0.0,
+    "ag_intercept": 0.0,
+    "r_bg": 0.3,
+    "carbon_fraction": 0.45,
+    "provenance": {
+     "dry_matter_fraction": "HEURISTIC",
+     "ag_slope": "HEURISTIC",
+     "ag_intercept": "HEURISTIC",
+     "r_bg": "HEURISTIC",
+     "carbon_fraction": "LITERATURE"
+    },
+    "sources": {
+     "dry_matter_fraction": "Biomass given as dry matter",
+     "ag_slope": "n/a",
+     "ag_intercept": "n/a",
+     "r_bg": "Team estimate",
+     "carbon_fraction": "Common default 0.45 g C per g dry matter (e.g. Bolinder et al., 2007)"
+    }
+   },
+   "erosion_cover": {
+    "rusle_c": 0.2,
+    "cn_cover": "small_grain",
+    "provenance": {
+     "rusle_c": "HEURISTIC",
+     "cn_cover": "HEURISTIC"
+    },
+    "sources": {
+     "rusle_c": "Not used for covers",
+     "cn_cover": "SCS/NEH-630 cover class chosen by us"
+    }
+   },
+   "notes_en": "Brassica: avoid in rotations with rapeseed (clubroot, shared pests).",
+   "notes_uk": "Хрестоцвіта: уникати в сівозмінах із ріпаком (кила, спільні шкідники).",
+   "cover": {
+    "biomass_t_dm_ha": 3.0,
+    "frost_kill_c": -6.0,
+    "latest_sowing": [
+     9,
+     15
+    ],
+    "terminate_days_before_sowing": 7,
+    "provenance": {
+     "biomass_t_dm_ha": "HEURISTIC",
+     "frost_kill_c": "HEURISTIC",
+     "latest_sowing": "HEURISTIC",
+     "terminate_days_before_sowing": "HEURISTIC"
+    },
+    "sources": {
+     "biomass_t_dm_ha": "Team estimate",
+     "frost_kill_c": "Team estimate",
+     "latest_sowing": "Team estimate (month, day)",
+     "terminate_days_before_sowing": "Team estimate"
+    }
+   }
+  }
+ ]
+}

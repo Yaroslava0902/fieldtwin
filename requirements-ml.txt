@@ -1,0 +1,4 @@
+# ML-ядро HydroBrain і ML-лабораторія. Потрібен Python 3.11+ (scikit-learn 1.8).
+# Без цього файлу застосунок працює повністю: прогноз вологи рахується фізикою, ML-ядро вимкнене.
+-r requirements.txt
+scikit-learn==1.8.0   # модель hydrobrain/models/ml_core_v2.joblib навчено саме на цій версії

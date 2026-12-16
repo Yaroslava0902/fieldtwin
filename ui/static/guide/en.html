@@ -1,0 +1,67 @@
+<h2 id="intro">About FieldTwin</h2>
+<p>FieldTwin compares your current crop rotation with alternatives for your field. It helps assess income, water demand, crop-failure risk and effects on soil.</p>
+<div class="box"><b>Important:</b> the result supports a decision; it does not guarantee a harvest. Consider local conditions, prices, available equipment and advice from an agronomist.</div>
+<h3 id="prepare">What to prepare</h3>
+<p>For a useful comparison, have the field location, current crop sequence, irrigation and machinery information, and—if available—your own prices, costs and typical yields.</p>
+
+<h2 id="start">How to run an analysis</h2>
+<h3 id="field">1. Select your field</h3>
+<p>Place a point on the map or enter coordinates. You can outline the field for a better area estimate. Let the service identify the soil automatically or enter your own information.</p>
+<ul><li><b>Point</b> is sufficient for a quick assessment; place it near the field centre.</li><li><b>Outline</b> gives an area for economic comparisons.</li><li><b>Your soil test</b> is usually more accurate than automatic regional data.</li><li><b>Slope</b> affects erosion risk; enter a known measured value when available.</li></ul>
+<h3 id="rotation">2. Add your current rotation</h3>
+<p>Select crops in the order in which they follow each other. This is the baseline for every comparison.</p>
+<h3 id="objective">3. Choose a business objective</h3>
+<ul>
+  <li><b>Balanced performance</b> — income, risk, water and soil have similar importance.</li>
+  <li><b>Priority — higher margin</b> — favours higher modelled gross margin.</li>
+  <li><b>Water efficiency</b> — favours lower water demand and drought resilience.</li>
+  <li><b>Long-term soil fertility</b> — gives more importance to soil condition.</li>
+  <li><b>Stable harvest</b> — reduces risk in an adverse year.</li>
+</ul>
+<p>If needed, set a minimum income or enable <b>Protection against crop failure</b>.</p>
+<h3 id="conditions">4. Enter your constraints</h3>
+<p>Add irrigation, tillage, machinery, mulch and organic fertiliser. Exclude crops for which you lack a market or equipment.</p>
+<dl><dt>Irrigation</dt><dd>Choose rainfed, a limited annual quota or full irrigation as needed.</dd><dt>Irrigation method</dt><dd>Drip normally delivers water more efficiently than sprinklers or surface application.</dd><dt>Tillage and residues</dt><dd>Reduced tillage, no-till, retained residues and mulch may reduce water and soil loss.</dd><dt>Machinery</dt><dd>Accurate choices prevent suggestions that you cannot sow or harvest.</dd><dt>Prices, costs and yields</dt><dd>Built-in values are indicative. Your own figures make the comparison more relevant to your business.</dd></dl>
+
+<h2 id="results">How to read the result</h2>
+<p>Use “Download PDF” at the bottom of the results to create a report in your browser. The first page contains your inputs, followed by tables from every tab of each rotation card and charts. Form edits appear in the report after recalculation.</p>
+<ul>
+  <li><b>The first option</b> best matches your objective and limits.</li>
+  <li><b>Typical year</b> shows the expected result under ordinary conditions.</li>
+  <li><b>Adverse year</b> shows what may happen under drought, heat or other stress.</li>
+  <li><b>Change from the current rotation</b> shows what improves and what may become worse.</li>
+</ul>
+<p>Before deciding, verify that yields, prices, costs and equipment represent your farm.</p>
+<h3 id="metrics">What the indicators mean</h3>
+<dl><dt>Water</dt><dd>Water deficit and irrigation demand. Lower is generally better.</dd><dt>Income</dt><dd>Estimated gross margin, not an accounting forecast.</dd><dt>Soil carbon</dt><dd>Expected change in soil organic matter over time.</dd><dt>Erosion</dt><dd>Estimated annual soil loss; use it mainly to compare options.</dd><dt>Nitrogen</dt><dd>Balance of nitrogen inputs and crop removal; mineral fertiliser is not included.</dd><dt>Risk</dt><dd>Potential yield loss from drought, heat, frost and other weather stress. Lower is better.</dd></dl>
+<h3 id="scenario">Climate scenario</h3>
+<p>After an analysis, reduce rainfall or increase temperature to stress-test the options. This is not a forecast for a specific year. Check whether the leading option changes and which rotations remain stable.</p>
+<h3 id="observations">Your yields</h3>
+<p>Add crop, year and actual yield in “My yields”. The records stay in your browser. Several representative years are more useful than only exceptional seasons. Export the JSON file as a backup.</p>
+
+<h2 id="modes">Field, garden and Expert mode</h2>
+<p><b>Field</b> uses hectares and field machinery. <b>Garden</b> uses ares and garden crops.</p>
+<p><b>Beginner</b> mode is suitable for most users. <b>Expert</b> adds manual settings; change them only when you have reliable local data.</p>
+
+<h2 id="limits">Important limitations</h2>
+<ul>
+  <li>Prices, costs and typical yields may differ on your farm.</li>
+  <li>The service does not model specific varieties, pests, diseases or a detailed mineral-fertiliser programme.</li>
+  <li>Results should be checked against local field records and agronomic advice.</li>
+</ul>
+<h2 id="sources">Where the data comes from: APIs</h2>
+<p>FieldTwin retrieves data for the selected location from the services below. Responses may be cached for later calculations. The sources actually used appear in the results and page footer after analysis.</p>
+<table>
+  <thead><tr><th>API</th><th>Data and usage</th></tr></thead>
+  <tbody>
+    <tr><td><a href="https://power.larc.nasa.gov/docs/services/api/temporal/daily/" target="_blank" rel="noopener">NASA POWER Daily API</a><br><code>https://power.larc.nasa.gov/api/temporal/daily/point</code></td><td>Daily mean, minimum and maximum temperature, rainfall, solar radiation, relative humidity and wind. The main weather series runs from 1981 through the last complete year.</td></tr>
+    <tr><td><a href="https://rest.isric.org/soilgrids/v2.0/docs" target="_blank" rel="noopener">ISRIC SoilGrids 2.0 REST API</a><br><code>https://rest.isric.org/soilgrids/v2.0/properties/query</code></td><td>Soil properties in Auto mode, including sand, clay, organic carbon and bulk density, weighted over 0–60 cm. If the service and cache are unavailable, a labelled soil preset is used. Manual soil tests and selected presets do not come from this API.</td></tr>
+    <tr><td><a href="https://open-meteo.com/en/docs/elevation-api" target="_blank" rel="noopener">Open-Meteo Elevation API</a><br><code>https://api.open-meteo.com/v1/elevation</code></td><td>Copernicus DEM GLO-90 elevations around the field. The app derives slope from these points in automatic mode. If terrain data is unavailable, the result labels the default assumption.</td></tr>
+    <tr><td><a href="https://modis.ornl.gov/data/modis_webservice.html" target="_blank" rel="noopener">NASA ORNL DAAC TESViS REST API</a><br><code>https://modis.ornl.gov/rst/api/v1/</code></td><td>MODIS MOD13Q1 vegetation indices NDVI and EVI at 250 m for the last three years. Requested during the optional satellite cross-check.</td></tr>
+  </tbody>
+</table>
+<p>The map uses <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> tiles (<code>https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png</code>) and <a href="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer" target="_blank" rel="noopener">Esri World Imagery</a> (<code>https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}</code>). These are basemaps for selecting the field.</p>
+<p>Crop parameters, prices, costs and reference yields come from the built-in catalogue or your settings. FieldTwin computes rotation indicators; these APIs do not supply ready-made recommendations.</p>
+
+<h2 id="help">Common questions</h2>
+<dl><dt>Why will the analysis not start?</dt><dd>Check that a field and at least two crops are selected. Weather and soil loading also require network access.</dd><dt>Why is a crop missing?</dt><dd>It may be excluded by machinery, climate suitability or your exclusion list.</dd><dt>Why are there few alternatives?</dt><dd>Income floors, crop-failure protection, required crops and machinery constraints filter out unacceptable rotations. Relax one constraint and retry.</dd><dt>Why did the analysis disappear after a refresh?</dt><dd>Analysis state is temporary. After a server restart or expired session, run it again.</dd></dl>
