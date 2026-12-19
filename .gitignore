@@ -11,7 +11,11 @@ agrozone_data/
 agrozone_data/
 
 # Local Cloud Run deployment configuration
-/scripts/deploy_cloud_run.sh
+/backend/scripts/deploy_cloud_run.sh
 
 node_modules
 .wrangler
+
+# збирається командою npm run build
+frontend/dist
+.ruff_cache/

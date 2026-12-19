@@ -1,6 +1,6 @@
 # FieldTwin — протокол тестування (версія 2.1.0)
 
-> Протокол версії 2.1.0. Інтерфейс змінено у 2.2.0: сценарії `tests/ui/qa_scenarios.py` ще описують попередню навігацію.
+> Протокол версії 2.1.0. Інтерфейс змінено у 2.2.0: сценарії `frontend/tests/qa_scenarios.py` ще описують попередню навігацію.
 
 Тестування проходить на трьох рівнях: автотести коду, e2e сторінки даних і ручні сценарії користувача у справжньому браузері (Chrome через Playwright). Ручні сценарії автоматизовано, тож їх можна повторити.
 
@@ -10,7 +10,7 @@
 |---|---|---|
 | `pytest` | фізика HydroBrain, двійник, мережа, ML на полі, HTTP, сівозміна | **280 пройдено** |
 | `ruff check .` | стиль і типові помилки Python | без зауважень |
-| `tests/ui/data_page_e2e.js` | сторінка «Мої дані поливу» від порожньої бази | **15 / 15** |
+| `frontend/tests/data_page_e2e.cjs` | сторінка «Мої дані поливу» від порожньої бази | **15 / 15** |
 | Сценарії користувача (A–L) | 62 сценарії на чистих даних, офлайн, + перевірка консолі (Z1) після кожної групи | **62 / 62** |
 | Нові функції 2.1 | огляд, календар, мороз, сад/теплиця/господарство, мережа (ємність, власні блоки, карта), формули, PDF | усе пройдено |
 
@@ -105,7 +105,7 @@
 python -m pytest -q
 ruff check .
 AGROZONE_DATA=/tmp/empty AGROZONE_OFFLINE=1 python -m uvicorn app:app --port 8031 &
-node tests/ui/data_page_e2e.js http://localhost:8031
+node frontend/tests/data_page_e2e.cjs http://localhost:8031
 ```
 
-Сценарії A–K запускаються скриптом Playwright `python tests/ui/qa_scenarios.py URL [групи]` (потрібні playwright і Chrome), який пише `results.json` і знімки екрана.
+Сценарії A–K запускаються скриптом Playwright `python frontend/tests/qa_scenarios.py URL [групи]` (потрібні playwright і Chrome), який пише `results.json` і знімки екрана.
