@@ -3,7 +3,7 @@
 "use strict";
 (function () {
   const { $, el, t, api, post, fmt } = T;
-  let R = null;
+  let R = null, following = false;
   const FAM = { knn: ["k-найближчих сусідів (k=15)", "k-nearest neighbours (k=15)"], ridge: ["Гребенева регресія", "Ridge regression"], rf: ["Випадковий ліс (200 дерев)", "Random forest (200 trees)"],
     gb: ["Градієнтний бустинг", "Gradient boosting"], mlp: ["Нейромережа (64-32, ReLU)", "Neural network (64-32, ReLU)"] };
   for (const [k, [uk, en]] of Object.entries(FAM)) T.L({ ["fam." + k]: [uk, en], ["model." + k]: [uk + " — лише дані", en + " — data only"], ["model." + k + "_phys"]: [uk + " + фізика", en + " + physics"] });
@@ -24,7 +24,11 @@
     "ml.day": ["доба", "day"], "ml.title": ["Машинне навчання на тій самій фізиці: що прогнозує вологу краще?", "Machine learning on the same physics: what forecasts moisture better?"],
     "ml.task": ["Задача: передбачити зміну вологості кореневої зони (0–100 см) за наступну добу або дві. Дані: 14 агроточок України, сезони 2016–2025, ≈32 тис. діб (набір HydroBrain, реаналіз ERA5-Land). Фізика — той самий водний баланс HydroBrain, що й у двійнику: її прогноз — і окрема модель, і ознака для ML.",
       "Task: forecast the change of root-zone moisture (0–100 cm) over the next day or two. Data: 14 Ukrainian agro sites, seasons 2016–2025, ≈32 k days (HydroBrain set, ERA5-Land reanalysis). Physics is the same HydroBrain water balance as in the twin: its forecast is both a model and an ML feature."],
-    "ml.h": ["Горизонт", "Horizon"], "ml.h1": ["1 доба", "1 day"], "ml.h2": ["2 доби", "2 days"], "ml.quick": ["Швидкий перерахунок (~30 с)", "Quick rerun (~30 s)"], "ml.full": ["Повний перерахунок (кілька хвилин)", "Full rerun (a few minutes)"],
+    "ml.h": ["Горизонт", "Horizon"], "ml.h1": ["1 доба", "1 day"], "ml.h2": ["2 доби", "2 days"], "ml.quick": ["Швидкий перерахунок", "Quick rerun"], "ml.full": ["Повний перерахунок", "Full rerun"],
+    "ml.time": ["Швидкий — близько хвилини, повний — 3–7 хвилин. Можна піти в інший розділ: розрахунок не зупиниться.", "Quick takes about a minute, full takes 3–7 minutes. You can open another section: the run will continue."],
+    "ml.time_pub": ["Швидкий перерахунок на сайті триває кілька хвилин, можна піти в інший розділ. Повний тут вимкнено: він зайняв би спільний сервер приблизно на пів години. Його результати вже показано нижче, а перерахувати можна на своєму комп'ютері (python run.py).",
+      "The quick rerun takes a few minutes on the website; you can open another section. The full one is off here: it would occupy the shared server for about half an hour. Its results are already shown below, and you can rerun it on your own computer (python run.py)."],
+    "ml.reused": ["Швидкий перерахунок на цих даних уже зроблено, ось його результат.", "The quick rerun on this data has already been done; here is its result."],
     "ml.label": ["{n} діб, {s} точок.", "{n} days, {s} sites."], "ml.label_quick": [" ШВИДКИЙ прогін на підвибірці — цифри орієнтовні.", " QUICK run on a subsample — figures are indicative."], "ml.label_full": [" Повний прогін ({s} с).", " Full run ({s} s)."],
     "ml.k_pers": ["M0 «нічого не зміниться»", "M0 “nothing changes”"], "ml.k_phys": ["лише фізика", "physics only"], "ml.k_cal": ["фізика + калібрування", "physics + calibration"],
     "ml.k_best": ["найкраща: {m}", "best: {m}"], "ml.k_gain": ["менша похибка, ніж у фізики", "lower error than physics"],
@@ -69,8 +73,8 @@
     main.append(
       el("section", { class: "full" }, el("h2", {}, t("ml.title")), el("p", {}, t("ml.task")),
         el("div", { class: "ml-top" }, T.field("mlH", t("ml.h"), T.select("mlH", [["1", t("ml.h1")], ["2", t("ml.h2")]], "1")),
-          el("div", { class: "btns" }, el("button", { onclick: () => rerun(true) }, t("ml.quick")), el("button", { class: "primary", onclick: () => rerun(false) }, t("ml.full")))),
-        el("p", { class: "hb-warn", id: "mlNote", hidden: true }), el("p", { class: "source", id: "mlLabel", hidden: true }), el("div", { class: "cards", id: "mlCards" }), el("ul", { class: "concl", id: "mlConcl" })),
+          el("div", { class: "btns" }, el("button", { id: "mlQuick", onclick: () => rerun(true) }, t("ml.quick")), el("button", { id: "mlFull", onclick: () => rerun(false) }, t("ml.full")))),
+        el("p", { class: "hint", id: "mlTime" }), el("p", { class: "hb-warn", id: "mlNote", hidden: true }), el("p", { class: "source", id: "mlLabel", hidden: true }), el("div", { class: "cards", id: "mlCards" }), el("ul", { class: "concl", id: "mlConcl" })),
       el("section", {}, el("h2", {}, t("ml.s1")), el("div", { class: "chart-box tall" }, el("canvas", { id: "mlBar" })), el("div", { class: "tbl-wrap", id: "mlTable" })),
       el("section", {}, el("h2", {}, t("ml.s2")), el("p", { class: "hint" }, t("ml.s2_hint")), el("div", { class: "tbl-wrap", id: "mlSpatial" }),
         el("h2", { style: "margin-top:1rem" }, t("ml.s3")), el("div", { class: "chart-box" }, el("canvas", { id: "mlLC" })), el("p", { class: "hint" }, t("ml.s3_hint"))),
@@ -85,7 +89,10 @@
       const st = await api("/ml/status");
       const note = $("mlNote");
       note.hidden = st.available; note.textContent = st.available ? "" : t("ml.no_lab");
-      document.querySelectorAll("#tab-ml .ml-top button").forEach((b) => { b.disabled = !st.available; b.title = st.available ? "" : t("ml.no_lab_short"); });
+$("mlQuick").disabled = !st.available || st.running; $("mlFull").disabled = !st.full || st.running;
+      for (const id of ["mlQuick", "mlFull"]) $(id).title = st.available ? "" : t("ml.no_lab_short");
+      $("mlTime").textContent = t(st.full ? "ml.time" : "ml.time_pub"); $("mlTime").hidden = !st.available;
+      if (st.running && !following) follow(true).catch(T.fail);   // розрахунок почато раніше або в іншій вкладці
       [...$("mlH").options].forEach((o) => { o.disabled = !st.available && !st.saved.includes(+o.value); });
       if ($("mlH").selectedOptions[0] && $("mlH").selectedOptions[0].disabled && st.saved.length) $("mlH").value = String(st.saved[0]);
     } catch (_) { /* статус необов'язковий */ }
@@ -132,18 +139,26 @@
         options: { scales: { x: { ticks: { maxTicksLimit: 10 }, grid: { display: false } }, y: { title: { display: true, text: t("ml.ex_y", { h: r.h, s: t("site." + e.site), y: e.year }) } } } } });
     }
   }
-  async function rerun(quick) {
+  async function follow(quick) {
+    following = true;
     try {
-      await post("/ml/run", { h: +$("mlH").value, quick });
       await T.busy(quick ? "busy.mlq" : "busy.mlf", async () => {
         for (;;) {
+          const s = await api("/ml/status"); if (!s.running) { if (s.error) throw new Error(s.error); break; }
+          $("busyText").textContent = "ML: " + T.msg(s.log.slice(-1)[0] || { code: "ml_start" });
           await new Promise((ok) => setTimeout(ok, 2500));
-          const s = await api("/ml/status"); $("busyText").textContent = "ML: " + T.msg(s.log.slice(-1)[0] || "…");
-          if (!s.running) { if (s.error) throw new Error(s.error); break; }
         }
       });
-      await show(quick); T.say(t("ml.done"), true);
-    } catch (e) { T.fail(e); }
+    } finally { following = false; if ($("mlQuick")) { $("mlQuick").disabled = false; } }
+    if (T.state.tab === "ml") await show(quick);
+    T.say(t("ml.done"), true);
+  }
+  async function rerun(quick) {
+    $("mlQuick").disabled = $("mlFull").disabled = true;
+    try {
+      const r = await post("/ml/run", { h: +$("mlH").value, quick });
+      if (r.reused) { await show(true); T.say(t("ml.reused"), true); } else await follow(quick);
+    } catch (e) { T.fail(e); if ($("mlQuick")) await show(); }
   }
   T.tab("ml", { build, show: () => show(), needs: null });
 })();

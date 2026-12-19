@@ -1,10 +1,16 @@
-"""ML-лабораторія: збережені результати і запуск розрахунку у фоні (один за раз)."""
+"""ML-лабораторія: збережені результати і запуск розрахунку у фоні (один за раз).
+
+Навчання йде окремим процесом із найнижчим пріоритетом: сайт для інших відповідає й під час розрахунку. На спільному сервері
+(FIELDTWIN_PUBLIC=1) доступний лише швидкий прогін: повний на чверті ядра тривав би близько пів години."""
 
 from __future__ import annotations
 
 import json
 import os
+import subprocess
+import sys
 import threading
+from pathlib import Path
 
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
@@ -16,6 +22,11 @@ from ..engine import ml_lab
 router = APIRouter()
 _job = dict(running=False, log=[], error=None)
 _job_lock = threading.Lock()
+BACKEND = Path(__file__).resolve().parents[2]
+
+
+def _public() -> bool:
+    return os.environ.get("FIELDTWIN_PUBLIC") == "1"
 
 
 class RunIn(BaseModel):
@@ -41,28 +52,42 @@ def status():
     """Стан фонового розрахунку, а також чи можна рахувати тут (scikit-learn) і для яких горизонтів є збережені результати."""
     saved = [h for h in (1, 2) if _path(h, False).exists() or _path(h, True).exists()]
     available = not ml_lab.SKLEARN_ERROR
-    return dict(running=_job["running"], log=_job["log"][-8:], error=_job["error"], available=available, saved=saved)
+    return dict(running=_job["running"], log=_job["log"][-8:], error=_job["error"], available=available, saved=saved,
+                full=available and not _public())
 
 
 @router.post("/ml/run")
 def run(body: RunIn = RunIn()):
     if ml_lab.SKLEARN_ERROR:
         raise UserError("ml_unavailable")
-    if os.environ.get("FIELDTWIN_PUBLIC") == "1":  # навчання займає весь процесор кілька хвилин і спільне для всіх
+    if _public() and not body.quick:
         raise UserError("ml_public_off")
     with _job_lock:
         if _job["running"]:
             return status()
+        if _public() and _path(body.h, True).exists():  # дані й зерно ті самі, тож повтор дав би ті самі числа
+            return dict(status(), reused=True)
         _job.update(running=True, log=[dict(code="ml_start")], error=None)
-
-    def work():
-        try:
-            res = ml_lab.run(body.h, body.quick, progress=_job["log"].append)
-            _path(body.h, body.quick).write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
-        except Exception as e:  # noqa: BLE001 — будь-яку помилку фонового розрахунку показуємо в інтерфейсі
-            _job["error"] = str(e)[:300]
-        finally:
-            _job["running"] = False
-
-    threading.Thread(target=work, daemon=True).start()
+    threading.Thread(target=_work, args=(body.h, body.quick), daemon=True).start()
     return status()
+
+
+def _work(h: int, quick: bool) -> None:
+    cmd = [sys.executable, "-W", "ignore", "-m", "twin.engine.ml_lab", str(h), "--json", *(["--quick"] if quick else [])]
+    if os.name == "posix":
+        cmd = ["nice", "-n", "15", *cmd]
+    try:
+        pipe = dict(stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8")
+        with subprocess.Popen(cmd, cwd=BACKEND, **pipe) as p:
+            tail = ""
+            for line in p.stdout:
+                try:
+                    _job["log"].append(json.loads(line))
+                except ValueError:  # не крок, а повідомлення бібліотеки чи помилка
+                    tail = line.strip() or tail
+        if p.returncode:
+            _job["error"] = (tail or f"код {p.returncode}")[:300]
+    except OSError as e:
+        _job["error"] = str(e)[:300]
+    finally:
+        _job["running"] = False

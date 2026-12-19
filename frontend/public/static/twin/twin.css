@@ -639,3 +639,15 @@ main.tab .g-presets button.on, main.tab .g-presets button.on:hover:not(:disabled
   .ghv .ghv-chips { margin: 6px 0 2px; flex-wrap: nowrap; overflow-x: auto; }
   .ghv .ghv-chips span { white-space: nowrap; }
 }
+
+/* ---------- поле, сад, теплиця: перемикач над вибором ділянки ---------- */
+.kindbar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+.kindbar[hidden] { display: none; }
+.kindbar button { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 10px; align-items: center; text-align: left; border-radius: 14px; padding: 8px 14px; background: var(--surface); box-shadow: var(--shadow); }
+.kindbar button > span { grid-row: span 2; font-size: 1.5rem; line-height: 1; }
+.kindbar button b { line-height: 1.15; color: var(--heading); }
+.kindbar button small { color: var(--muted); font-weight: 500; line-height: 1.2; }
+.kindbar button.on { background: var(--accent); border-color: var(--accent); cursor: default; }
+.kindbar button.on b, .kindbar button.on small { color: var(--accent-ink); }
+.kindbar button:not(.on):hover { border-color: var(--accent); background: var(--accent-soft); }
+@media (max-width: 760px) { .kindbar { gap: 6px; } .kindbar button { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding: 8px 4px; gap: 2px; align-content: start; } .kindbar button > span { grid-row: auto; } .kindbar button b { font-size: .88rem; } }

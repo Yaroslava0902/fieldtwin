@@ -10,6 +10,7 @@
     "plot.kind": ["Тип об'єкта", "Object type"], "plot.kind.field": ["Поле / город", "Field / garden"],
     "plot.kind.orchard": ["Сад / виноградник", "Orchard / vineyard"], "plot.kind.greenhouse": ["Теплиця", "Greenhouse"],
     "plot.farm": ["Господарство", "Farm"], "plot.farm_none": ["— окремо —", "— on its own —"],
+    "plot.kind_n": ["ділянок: {n}", "plots: {n}"], "plot.kind_add": ["додати", "add"],
     "plot.new_title": ["Нова ділянка", "New plot"], "plot.def.field": ["Мій город", "My garden"], "plot.def.orchard": ["Мій сад", "My orchard"], "plot.def.greenhouse": ["Моя теплиця", "My greenhouse"],
     "plot.locate": ["Я зараз тут", "I am here now"], "plot.locate_no": ["Місце недоступне", "Location unavailable"],
     "plot.cal": ["Типове вікно сівби для вашої широти: {a} – {b}.", "Typical sowing window for your latitude: {a} – {b}."], "plot.cal_gh": ["У плівковій теплиці без обігріву висаджують приблизно {a} – {b}.", "In an unheated film greenhouse plant around {a} – {b}."],
@@ -76,7 +77,18 @@
     else { state.fid = null; state.plotId = state.tree.length ? state.tree[0].id : null; }
     renderSelector();
   }
+  /* Поле, сад чи теплиця — завжди під рукою: тип, який уже є, відкриває свою останню ділянку, якого немає — створює. */
+  function renderKinds() {
+    const bar = $("kindBar"), now = (T.currentPlot() || {}).kind; bar.hidden = !state.tree.length; bar.setAttribute("aria-label", t("plot.kind"));
+    T.fill(bar, T.PLOT_KINDS.map((k) => {
+      const mine = state.tree.filter((p) => p.kind === k), on = now === k;
+      return el("button", { type: "button", "data-kind": k, class: on ? "on" : "", "aria-pressed": String(on), onclick: () => (on ? null : mine.length ? openPlot(mine[mine.length - 1]) : T.newPlot(k)) },
+        el("span", { "aria-hidden": "true" }, T.KIND_ICON[k]), el("b", {}, t("plot.kind." + k)), el("small", {}, mine.length ? t("plot.kind_n", { n: String(mine.length) }) : t("plot.kind_add")));
+    }));
+  }
+  function openPlot(p) { const s = p.seasons[p.seasons.length - 1]; $("seasonSel").value = s ? s.field_id : "plot:" + p.id; $("seasonSel").dispatchEvent(new Event("change")); }
   function renderSelector() {
+    renderKinds();
     const sel = $("seasonSel");
     if (!state.tree.length) { T.fill(sel, el("option", { value: "" }, t("season.none"))); T.renderNav(); return; }
     T.fill(sel, state.tree.flatMap((p) => (p.seasons.length ? p.seasons.map((s) => el("option", { value: s.field_id, selected: s.field_id === state.fid }, `${p.name} · ${T.seasonLabel(s)}`))
