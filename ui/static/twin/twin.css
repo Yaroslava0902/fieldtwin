@@ -531,3 +531,48 @@ label.radio { display: inline-flex; gap: 6px; align-items: center; margin: 4px 0
 .nm-pin span { position: absolute; left: 38px; top: 6px; white-space: nowrap; font: 600 11px/1.2 var(--font, sans-serif); color: #fff; text-shadow: 0 1px 3px #000, 0 0 2px #000; }
 .nm-extra { display: grid; gap: 6px; margin: .4rem 0; }
 .map-toggle { font-weight: 700; }
+
+/* ---------- другий рядок вкладок ---------- */
+nav.subtabs { display: flex; gap: 2px; max-width: 1360px; margin: 0 auto; padding: 2px 1.1rem 0; overflow-x: auto; }
+nav.subtabs button { border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; padding: 6px 14px; color: var(--muted); font: 600 .95rem var(--font); white-space: nowrap; }
+nav.subtabs button[aria-selected=true] { color: var(--accent); border-color: var(--accent); }
+.seasonbar a.btn { color: var(--text); }
+/* ---------- початок ---------- */
+.start > p { max-width: 66ch; }
+.start-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 18px 0; }
+main.tab .start-card { display: grid; justify-items: start; gap: 6px; text-align: left; border-radius: var(--radius-sm); padding: 18px; font-weight: 400; align-content: start; }
+main.tab .start-card:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+.start-card b { font: 700 1.2rem var(--font-head); color: var(--heading); }
+.start-card span { color: var(--muted); line-height: 1.4; }
+.kind-art { width: 64px; height: 46px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.start-demo { display: flex; gap: 8px 14px; align-items: center; flex-wrap: wrap; }
+.btns.col { flex-direction: column; align-items: flex-start; }
+#ovQuick .btns { align-items: center; }
+.ov-alerts li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; justify-content: space-between; }
+.ov-alerts li button { white-space: nowrap; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: .6rem; margin: .5rem 0 .8rem; }
+.kpi small { display: block; color: var(--gold); font-size: .8rem; }
+dialog.mid { max-width: 620px; }
+.pick-map { height: 220px; border: 1px solid var(--line); border-radius: 10px; margin: 10px 0; }
+.cal-hint:empty { display: none; }
+/* ---------- теплиця ---------- */
+main.tab.gh { grid-template-columns: minmax(290px, 370px) minmax(0, 1fr); align-items: start; }
+@media (max-width: 1000px) { main.tab.gh { grid-template-columns: minmax(0, 1fr); } }
+.gh-form fieldset { border: 0; border-top: 1px solid var(--line); margin: 14px 0 0; padding: 10px 0 0; min-width: 0; }
+.gh-form legend { font: 700 1.05rem var(--font-head); color: var(--heading); padding: 0 8px 0 0; }
+.gh-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .2rem .7rem; align-items: end; }
+.gh-grid > div:has(select), .gh-check { grid-column: 1 / -1; }
+.gh-check { display: flex; gap: .5rem; align-items: center; color: var(--text); font-size: 1rem; min-height: 40px; }
+.gh-form label { line-height: 1.25; }
+.gh-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
+.gh-when { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+/* ---------- форма HydroBrain ---------- */
+.hq-form { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3rem 1rem; align-items: end; }
+.hq-form .btn { justify-content: center; margin-top: .6rem; }
+@media (max-width: 900px) { .hq-form { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.hq-out { margin-top: 1rem; padding: 16px 18px; border-radius: var(--radius-sm); background: var(--accent-soft); }
+.hq-out b { font: 700 1.4rem var(--font-head); color: var(--heading); }
+.hq-out p { margin: .4rem 0; }
+@media (max-width: 720px) { .start-grid { grid-template-columns: minmax(0, 1fr); } main.tab { padding: .6rem; } }
+.hq-form input, .hq-form select { height: 44px; }
+.exp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px 32px; }

@@ -105,6 +105,9 @@ def _jsonable(o):
     return o
 
 
+SEASON_SPINUP_D = 7  # стільки діб розгону, коли стан поля відомий із сезонного прогону
+
+
 class HydroBrain:
     def __init__(self, data_dir="hydro_data", offline=False, sources: DataSources | None = None, seed=42,
                  no_sensor_policy: str | None = None):
@@ -822,7 +825,10 @@ class HydroBrain:
 
     # ------------------------------------------------------------------ головне
     @_locked
-    def recommend(self, fid, now=None, weather=None, ensemble=None):
+    def recommend(self, fid, now=None, weather=None, ensemble=None, season_state=None):
+        """season_state — f(момент) → dict(dr=дефіцит, мм; dvs=стадія) або None: стан поля, який уже знає зовнішній
+        сезонний прогін. Тоді розрахунок стартує з нього за SEASON_SPINUP_D діб до «зараз». Без нього — як і раніше:
+        60 діб розгону від сезонного припущення."""
         f = self.load_field(fid)
         P = dict(f["params"])
         user = UserPreferenceLearner(self.fe)
@@ -848,6 +854,11 @@ class HydroBrain:
             start = max(sowing - timedelta(days=1), now - timedelta(days=60))
             if sowing > now:
                 start = now - timedelta(days=3)
+        known = None
+        if season_state is not None and not st and start < now - timedelta(days=SEASON_SPINUP_D):
+            known = season_state(now - timedelta(days=SEASON_SPINUP_D))
+            if known:
+                start = now - timedelta(days=SEASON_SPINUP_D)
         notes = []
         wx = self._weather(P, min(start, now - timedelta(days=18)), horizon, weather)
         wx_full = wx
@@ -885,7 +896,9 @@ class HydroBrain:
                                            dvs0=st["dvs"], t0=_utc(st["time"]))
         else:
             dvs0 = None
-            if sowing < times[0]:  # частина сезону поза рядом погоди — оцінка за календарем
+            if known:
+                dvs0 = known["dvs"]
+            elif sowing < times[0]:  # частина сезону поза рядом погоди — оцінка за календарем
                 dvs0 = (times[0] - sowing).total_seconds() / 86400.0 / float(sum(crop["stages"]))
             dvs = cropm.development_series(times, W["temperature_2m"], sowing, crop, mode,
                                            dvs0=dvs0, t0=times[0] if dvs0 is not None else None)
@@ -935,7 +948,10 @@ class HydroBrain:
         else:
             taw0 = eng.taw(S.zr[0])
             dr_prior, sig0, src0 = _initial_depletion(eng, S, W, start, taw0)
-            notes.append(src0)
+            if known:
+                dr_prior, sig0 = float(np.clip(known["dr"], 0.0, taw0)), 0.5 * sig0
+            else:
+                notes.append(src0)
             state = eng.init_state(1, dr_prior, zr0=S.zr[0])
             kal = SoilMoistureKalman(dr_prior, sig0, sigma_bias0=0.008 if P.get("sensor_calibrated") else 0.02,
                                      du0=float(state["du"][0]))

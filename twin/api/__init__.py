@@ -3,8 +3,8 @@
 
 from fastapi import APIRouter
 
-from . import insights, irrigation, journal, ml, network, plots, rotation, season
+from . import greenhouse, insights, irrigation, journal, ml, network, plots, rotation, season
 
 router = APIRouter()
-for module in (plots, journal, season, irrigation, network, rotation, ml, insights):
+for module in (plots, journal, season, irrigation, network, rotation, ml, insights, greenhouse):
     router.include_router(module.router)

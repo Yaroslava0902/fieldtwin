@@ -5,16 +5,19 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
 from hydrobrain import HydroBrain
 
-from .engine import crops
+from .engine import crops, phenology
+from .engine.weather_sources import ResilientSources
 from .services.calibration import CalibrationService
 from .services.data_import import ImportService
 from .services.farm import FarmService
 from .services.fields import FieldService
+from .services.greenhouse import GreenhouseService
 from .services.insights import InsightsService
 from .services.irrigation import IrrigationService
 from .services.journal import JournalService
@@ -24,6 +27,26 @@ from .services.rotation import RotationService
 from .services.scans import ScanService
 from .services.season import SeasonService
 from .storage import Store
+
+
+class TwinBrain(HydroBrain):
+    """HydroBrain, якому двійник підказує швидкість розвитку сорту, районованого для клімату ділянки."""
+
+    store = None
+
+    def load_field(self, fid):
+        f = super().load_field(fid)
+        # «Рельєф недоступний: https://… (Caused by …)» → лише зрозуміла частина
+        f["warnings"] = [re.split(r"\s*[:(]\s*(?:геологічні сервіси|SoilGrids недоступний|REST|https?://)", str(w))[0]
+                         for w in f.get("warnings") or []]
+        f["params"]["dvs_speed"] = phenology.field_speed(f["params"], self._is_greenhouse(fid))
+        return f
+
+    def _is_greenhouse(self, fid) -> bool:
+        try:
+            return self.store.plot(self.store.season(fid)["plot_id"]).get("kind") == "greenhouse"
+        except (AttributeError, KeyError):
+            return False
 
 
 @dataclass
@@ -42,6 +65,7 @@ class Twin:
     map: MapService
     insights: InsightsService
     farm: FarmService
+    greenhouse: GreenhouseService
 
     @property
     def offline(self) -> bool:
@@ -51,10 +75,11 @@ class Twin:
 def build(data_dir, offline=False) -> Twin:
     data_dir = Path(data_dir)
     data_dir.mkdir(parents=True, exist_ok=True)
-    brain = HydroBrain(str(data_dir), offline=offline)
+    brain = TwinBrain(str(data_dir), offline=offline, sources=ResilientSources(str(data_dir / "cache"), offline=offline))
     store = Store(data_dir / "twin.sqlite")
     crops.register_generic()
     crops.load_custom(store)
+    brain.store = store
     fields = FieldService(store, brain)
     journal = JournalService(store, brain, fields)
     seasons = SeasonService(store, brain)
@@ -75,4 +100,5 @@ def build(data_dir, offline=False) -> Twin:
         map=MapService(fields, seasons),
         insights=InsightsService(store, brain, seasons, networks, fields),
         farm=FarmService(store, fields, irrigation),
+        greenhouse=GreenhouseService(store, brain, fields, seasons),
     )

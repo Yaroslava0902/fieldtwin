@@ -30,17 +30,16 @@
   })();
 </script>
 </head>
-<body>
+<body data-project="twin">
 <header class="topbar">
   <a class="brand" href="/" aria-label="FieldTwin">
     <img src="/static/img/logo.svg" alt="" aria-hidden="true">
     <span><b>FieldTwin</b><small data-t="data.title"></small></span>
   </a>
   <nav class="topnav" aria-label="FieldTwin">
-    <a href="/" data-t="nav.twin"></a>
-    <a href="/fields" data-t="nav.fields"></a>
-    <a href="/data" class="on" data-t="nav.data"></a>
-    <a href="/rotation" data-t="nav.rotation"></a>
+    <a href="/twin" class="on" data-t="nav.twin"></a>
+    <a href="/agrozone" data-t="nav.agrozone"></a>
+    <a href="/hydrobrain">HydroBrain</a>
   </nav>
   <div class="top-actions">
     <div class="seg seg-sm" role="group" aria-label="Language" id="langSeg">
@@ -76,34 +75,12 @@
 <footer class="footer">
   <div class="footer-inner">
     <div class="footer-main">
-      <div class="footer-brand">
-        <a class="footer-logo" href="#top" aria-label="FieldTwin">
-          <img src="/static/img/logo.svg" alt="" aria-hidden="true">
-          <span>FieldTwin</span>
-        </a>
-        <p data-t="f.tagline"></p>
-        <span class="footer-challenge" data-t="f.badge"></span>
-      </div>
-      <div class="footer-section">
-        <h2 data-t="f.project"></h2>
-        <p><span data-t="f.author"></span> <b>Yaroslava Stetsenko / Стеценко Ярослава</b></p>
-        <p data-t="f.disclaimer"></p>
-      </div>
-      <div class="footer-section footer-hb">
-        <h2><a href="/hydrobrain">HydroBrain →</a></h2>
-        <p data-t="f.hb"></p>
-        <p class="team">Alina Shevchenko · Yaroslava Stetsenko · Maksym Klymenko · Yaroslav Dzuibenko · Ruslan Korytich · Maryna Bondarenko</p>
-      </div>
-      <div class="footer-section">
-        <h2 data-t="f.sources"></h2>
-        <p>Open-Meteo <span data-t="f.src_weather"></span></p>
-        <p>ERA5-Land <span data-t="f.src_era5"></span></p>
-        <p>ISRIC SoilGrids <span data-t="f.src_soil"></span></p>
-        <p>NASA MODIS <span data-t="f.src_modis"></span></p>
-      </div>
+      <div class="footer-section"><h2 data-t="f.project"></h2><p><span data-t="f.author"></span> <b>Yaroslava Stetsenko</b></p></div>
+      <div class="footer-section"><h2 data-t="f.projects"></h2><p><a href="/twin" data-t="nav.twin"></a></p><p><a href="/agrozone" data-t="nav.agrozone"></a></p><p><a href="/hydrobrain">HydroBrain</a></p></div>
+      <div class="footer-section"><h2 data-t="f.sources"></h2><p>Open-Meteo · MET Norway · NASA POWER</p><p>ERA5-Land · ISRIC SoilGrids · NASA MODIS</p></div>
     </div>
     <div class="footer-meta">
-      <p data-t="footer"></p>
+      <p data-t="f.disclaimer"></p>
       <p class="credits">Leaflet · Chart.js · three.js · © OpenStreetMap · <a href="https://bootstrapmade.com/" rel="noopener" target="_blank">BootstrapMade</a></p>
     </div>
   </div>

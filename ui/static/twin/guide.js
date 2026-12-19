@@ -12,7 +12,7 @@
     "g.n.sensor": ["Є свіжий датчик?", "Fresh sensor?"], "g.n.yes": ["так", "yes"], "g.n.no": ["ні", "no"], "g.n.assim": ["Стан поправляється вимірами", "State corrected by readings"],
     "g.n.orient": ["Орієнтовна порада (реаналіз + ML)", "Indicative advice (reanalysis + ML)"], "g.n.advice": ["Порада на 72 год", "72-hour advice"],
     "g.n.plan": ["План на тиждень", "Weekly plan"], "g.n.net": ["Схема мережі з блоків → зони", "Block flowsheet → zones"], "g.n.zones": ["Хвилини, м³, кВт·год по зонах", "Minutes, m³, kWh per zone"],
-    "g.n.rot": ["Сезони ділянки → сівозміна FieldTwin", "Plot seasons → FieldTwin rotation"], "g.n.next": ["План → наступний сезон", "Plan → next season"],
+    "g.n.rot": ["Сезони ділянки → сівозміна AgroZone", "Plot seasons → AgroZone rotation"], "g.n.next": ["План → наступний сезон", "Plan → next season"],
     "g.s1": ["Журнал — джерело правди", "The journal is the source of truth"],
     "g.p1": ["Кожна зміна журналу (додати, змінити, видалити, відновити) перебудовує події HydroBrain із нуля, а стан води рахується від сівби. Тому видалений запис зникає з розрахунку повністю — так само, як ніколи не існував.",
       "Every journal change (add, edit, delete, restore) rebuilds the HydroBrain events from scratch, and the water state is recomputed from sowing. A deleted entry therefore disappears from the computation completely."],

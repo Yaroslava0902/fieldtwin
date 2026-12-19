@@ -12,12 +12,12 @@
   // ------------------------------------------------------------------ i18n
   const T = {
     uk: {
-      "doc.title": "FieldTwin — сівозміни, що адаптуються",
+      "doc.title": "AgroZone — сівозміни, що адаптуються",
       "pdf.download": "Завантажити PDF", "pdf.loading": "Готую PDF…", "pdf.done": "PDF готовий до завантаження.", "pdf.error": "Не вдалося створити PDF. Спробуйте ще раз.",
       "s4.manure": "Органічні добрива (гній, компост)", "s4.man0": "Не вношу", "s4.man10": "≈10 т/га на рік (1 ц на сотку)",
       "s4.man20": "≈20 т/га на рік (2 ц на сотку)", "s4.man40": "≈40 т/га на рік (4 ц на сотку)",
       "s4.manureHint": "Гній і компост перетворюються на гумус приблизно у 2,5 раза ефективніше за солому (ICBM: 0,31 проти 0,125) і додають азот (~5 кг N на тонну). Мінеральні добрива модель не враховує.",
-      "nav.app": "Аналіз", "nav.guide": "Довідка", "nav.twin": "Двійник поля", "nav.data": "Мої дані поливу", "nav.fields": "Мої поля", "brand.rotation": "Аналіз сівозміни", "ux.novice": "Простий", "ux.expert": "Розширений", "g.loading": "Завантажую довідку…",
+      "nav.app": "Аналіз", "nav.guide": "Довідка", "nav.twin": "Цифровий двійник", "nav.agrozone": "Сівозміна · AgroZone", "f.projects": "Три проєкти", "az.team": "Команда:", "nav.data": "Мої дані поливу", "nav.fields": "Мої поля", "brand.rotation": "AgroZone", "ux.novice": "Простий", "ux.expert": "Розширений", "g.loading": "Завантажую довідку…",
       "s1.scale": "Що у вас?", "s1.scaleField": "Поле — гектари, техніка", "s1.scaleGarden": "Город / дача — сотки, ручна праця",
       "s1.scaleHint": "Культури однакові для обох варіантів (кавун можна і на полі, і на городі). Перемикач змінює лише одиниці (га чи сотки), техніку, обробіток і полив за замовчуванням.",
       "s1.areaGarden": "Площа, соток",
@@ -89,7 +89,7 @@
       "cat.vegetable": "Овочі", "cat.melon": "Баштанні",
       "w.preset.garden": "Стабільний урожай",
 
-      "hero.eyebrow": "NASA Space Apps 2026 · Field Shift", "hero.title": "Сівозміни, що адаптуються",
+      "hero.eyebrow": "AgroZone · NASA Space Apps Challenge 2026 · Field Shift", "hero.title": "Сівозміни, що адаптуються",
       "hero.lead": "Оберіть своє поле — інструмент прожене поточну сівозміну й три альтернативи через 40+ років погоди NASA і покаже, що вони дають воді, ґрунту, азоту й доходу в типовий і поганий рік.",
       "hero.cta": "Почати з поля",
       "s1.tab": "Поле", "s2.tab": "Сівозміна", "s3.tab": "Пріоритети", "s4.tab": "Умови",
@@ -106,7 +106,7 @@
       "s2.title": "Що ви сієте зараз?", "s2.hint": "Вкажіть поточну сівозміну по роках (2–5 культур). Вона стане точкою відліку для порівняння.",
       "s2.add": "+ Додати рік", "s2.year": "Рік", "s2.crop": "Основна культура", "s2.cover": "Після неї покривна",
       "s2.noCover": "— без покривної —",
-      "s3.title": "Яка ваша бізнес-ціль?", "s3.hint": "Оберіть, який результат має бути головним. FieldTwin автоматично врахує дохідність, ризики, воду та стан ґрунту.",
+      "s3.title": "Яка ваша бізнес-ціль?", "s3.hint": "Оберіть, який результат має бути головним. AgroZone автоматично врахує дохідність, ризики, воду та стан ґрунту.",
       "s4.title": "Ваші умови", "s4.irr": "Полив", "s4.rainfed": "Без поливу", "s4.limited": "Обмежений", "s4.full": "Повний",
       "s4.quota": "Ліміт води, мм на рік", "s4.till": "Обробіток ґрунту", "s4.conv": "Оранка", "s4.reduced": "Мінімальний", "s4.notill": "No-till",
       "s4.residues": "Солома й рештки лишаються на полі", "s4.equip": "Техніка, яка у вас є",
@@ -179,12 +179,12 @@
       "ch.trendLine": "тренд",
     },
     en: {
-      "doc.title": "FieldTwin — crop rotations that adapt",
+      "doc.title": "AgroZone — crop rotations that adapt",
       "pdf.download": "Download PDF", "pdf.loading": "Preparing PDF…", "pdf.done": "PDF ready to download.", "pdf.error": "Could not create the PDF. Please try again.",
       "s4.manure": "Organic fertiliser (manure, compost)", "s4.man0": "None", "s4.man10": "≈10 t/ha per year (100 kg per are)",
       "s4.man20": "≈20 t/ha per year (200 kg per are)", "s4.man40": "≈40 t/ha per year (400 kg per are)",
       "s4.manureHint": "Manure and compost turn into humus about 2.5× more efficiently than straw (ICBM: 0.31 vs 0.125) and add nitrogen (~5 kg N per tonne). Mineral fertiliser is not modelled.",
-      "nav.app": "Analysis", "nav.guide": "Guide", "nav.twin": "Field twin", "nav.data": "My irrigation data", "nav.fields": "My fields", "brand.rotation": "Crop-rotation analysis", "ux.novice": "Simple", "ux.expert": "Advanced", "g.loading": "Loading the guide…",
+      "nav.app": "Analysis", "nav.guide": "Guide", "nav.twin": "Digital twin", "nav.agrozone": "Crop rotation · AgroZone", "f.projects": "Three projects", "az.team": "Team:", "nav.data": "My irrigation data", "nav.fields": "My fields", "brand.rotation": "AgroZone", "ux.novice": "Simple", "ux.expert": "Advanced", "g.loading": "Loading the guide…",
       "s1.scale": "What do you have?", "s1.scaleField": "A field — hectares, machinery", "s1.scaleGarden": "A garden plot — ares (sotky), hand work",
       "s1.scaleHint": "Crops are the same in both (watermelon can be a field crop or a garden crop). The switch only changes units (ha or ares), default equipment, tillage and watering.",
       "s1.areaGarden": "Area, ares (sotky)",
@@ -256,7 +256,7 @@
       "cat.vegetable": "Vegetables", "cat.melon": "Melons & gourds",
       "w.preset.garden": "Stable harvest",
 
-      "hero.eyebrow": "NASA Space Apps 2026 · Field Shift", "hero.title": "Crop rotations that adapt",
+      "hero.eyebrow": "AgroZone · NASA Space Apps Challenge 2026 · Field Shift", "hero.title": "Crop rotations that adapt",
       "hero.lead": "Pick your field — the tool runs your current rotation and three alternatives through 40+ years of NASA weather and shows what they mean for water, soil, nitrogen and income in a typical and a bad year.",
       "hero.cta": "Start with your field",
       "s1.tab": "Field", "s2.tab": "Rotation", "s3.tab": "Priorities", "s4.tab": "Constraints",
@@ -272,7 +272,7 @@
       "s1.polyHint": "Tap the field corners, then “Finish outline”.",
       "s2.title": "What do you grow now?", "s2.hint": "Enter your current rotation year by year (2–5 crops). It is the reference for the comparison.",
       "s2.add": "+ Add a year", "s2.year": "Year", "s2.crop": "Main crop", "s2.cover": "Cover crop after it", "s2.noCover": "— no cover crop —",
-      "s3.title": "What is your business objective?", "s3.hint": "Choose the outcome that matters most. FieldTwin will automatically account for profitability, risk, water use and soil condition.",
+      "s3.title": "What is your business objective?", "s3.hint": "Choose the outcome that matters most. AgroZone will automatically account for profitability, risk, water use and soil condition.",
       "s4.title": "Your constraints", "s4.irr": "Irrigation", "s4.rainfed": "Rainfed", "s4.limited": "Limited quota", "s4.full": "Full",
       "s4.quota": "Water quota, mm per year", "s4.till": "Tillage", "s4.conv": "Ploughing", "s4.reduced": "Reduced", "s4.notill": "No-till",
       "s4.residues": "Straw and residues stay on the field", "s4.equip": "Equipment you have",
@@ -854,7 +854,7 @@
     const status = $("#pdfStatus"); status.classList.remove("error");
     try {
       await new Promise((resolve) => setTimeout(resolve, 50));
-      const locale = lang, filename = `FieldTwin-${S.reportInput.createdAt.slice(0, 10)}-${locale}.pdf`;
+      const locale = lang, filename = `AgroZone-${S.reportInput.createdAt.slice(0, 10)}-${locale}.pdf`;
       const charts = window.AgroReport.captureCharts(Object.entries(S.charts).filter(([id]) => {
         if (id === "chNdvi") return Boolean(S.result.satellite?.series?.ndvi);
         return true;
@@ -1312,11 +1312,6 @@
 
   // ------------------------------------------------------------------ events
   function bind() {
-    $$(".brand, .footer-logo").forEach((logo) => logo.addEventListener("click", (event) => {
-      event.preventDefault();
-      setView("app");
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-    }));
     $$("[data-lang]").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.lang; store.set("agz-lang", lang); applyI18n(); }));
     $("#themeBtn").addEventListener("click", () => {
       const nt = theme() === "dark" ? "light" : "dark";
@@ -1438,7 +1433,7 @@
       box.innerHTML = `<div><b>${esc(t("tw.title"))}:</b> «${esc(cur.name)}» · ${cur.lat.toFixed(4)}, ${cur.lon.toFixed(4)}${area ? " · " + area : ""}<br>
         <small>${esc(t("tw.seasons"))}: ${seq.length ? seq.map((x) => `${x.year} ${esc(cname(x.crop))}`).join(" → ") : esc(t("tw.none"))}</small></div>
         <div class="twin-actions">${plots.length > 1 ? `<select aria-label="${esc(t("tw.other"))}">${plots.map((p) => `<option value="${esc(p.id)}"${p.id === cur.id ? " selected" : ""}>${esc(p.name)}</option>`).join("")}</select>` : ""}
-        <button type="button" class="btn btn-primary">${esc(t("tw.use"))}</button><a class="btn btn-ghost" href="/">${esc(t("tw.back"))}</a></div>`;
+        <button type="button" class="btn btn-primary">${esc(t("tw.use"))}</button><a class="btn btn-ghost" href="/twin">${esc(t("tw.back"))}</a></div>`;
       const sel = box.querySelector("select"); if (sel) sel.onchange = () => { cur = plots.find((p) => p.id === sel.value); render(); };
       box.querySelector("button").onclick = () => use(seq);
     };

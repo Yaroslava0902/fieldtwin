@@ -156,12 +156,13 @@ def simulate(d: dict, crop: dict, pp: dict, extras: dict, calib: dict | None = N
     r = math.log(max((max(ccx, 1e-3) / cc0 - 1.0) / (1 / 0.98 - 1.0), 1.0001))  # та сама швидкість, що в cc_potential
     cc = np.zeros(n)
     nudged, cc_b3 = 0, None
-    # мороз: добовий мінімум сезону + заморозки, записані в журналі; теплиця — без морозу (свій мікроклімат)
+    # мороз: добовий мінімум сезону + заморозки, записані в журналі; у теплиці — температура всередині
     crop_key = extras.get("crop_key")
     kind = cal.info(crop_key)["kind"] if crop_key else None
-    frost_on = bool(crop_key) and extras.get("env") != "greenhouse"
+    indoor = extras.get("env") == "greenhouse"  # tmin уже зсередини (двійник мікроклімату)
+    frost_on = bool(crop_key)
     tmin = np.asarray(d.get("tmin") or np.asarray(d["tmean"], float) - 6.0, float)
-    fobs = extras.get("frost_obs") or {}
+    fobs = {} if indoor else (extras.get("frost_obs") or {})  # записи про заморозок стосуються повітря надворі
     dates = d.get("date") or [None] * n
     tmin = np.array([min(float(tmin[i]), float(fobs.get(dates[i], 99.0))) for i in range(n)])
     frost_events, killed, spring_loss, leaf_fall = [], None, 0.0, None

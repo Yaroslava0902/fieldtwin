@@ -49,6 +49,7 @@ T.el = function el(tag, attrs = {}, ...kids) {
 };
 T.fill = (node, ...kids) => { node.replaceChildren(...kids.flat(Infinity).filter((k) => k != null && k !== false)); return node; };
 T.css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+T.days = (n) => { if (T.lang() === "en") return `${n} ${+n === 1 ? "day" : "days"}`; const a = Math.abs(n) % 100, b = a % 10; return `${n} ${a > 10 && a < 20 ? "днів" : b === 1 ? "день" : b > 1 && b < 5 ? "дні" : "днів"}`; };
 T.kpi = (value, label) => T.el("div", { class: "kpi" }, T.el("b", {}, value), T.el("span", {}, label));
 T.field = (id, label, input) => T.el("div", {}, T.el("label", { for: id }, label), input);
 /* вибір файлу мовою застосунку (рідний <input type=file> показує мову браузера, напр. російську) */
@@ -190,10 +191,10 @@ T.season = async function (force = false) {
   T.state.season = await T.busy("busy.season", () => T.api(`/seasons/${T.state.fid}/simulation`));
   return T.state.season;
 };
-T.invalidate = () => { T.state.season = null; T.state.insights = null; clearTimeout(T._pathTimer); T._pathTimer = setTimeout(() => T.refreshPath && T.refreshPath(), 600); };
+T.invalidate = () => { T.state.season = null; T.state.insights = null; };
 T.sourceText = function (src) {
   if (!src) return "";
-  if (src.kind === "live") return T.t("src.live");
+  if (src.kind === "live") return T.t(String(src.provider || "").startsWith("met-norway") ? "src.met" : src.provider === "nasa-power" ? "src.power" : "src.live");
   if (src.kind === "climate_members") return T.t("src.members", { years: src.years.join(", ") });
   return T.t("src.demo", { site: T.t("site." + src.site), km: Math.round(src.distance_km), years: (src.years || []).join(", ") });
 };
@@ -214,28 +215,45 @@ T.dialog = function (title, body, okKey = "ok") {
 };
 
 /* ---------------------------------------------------------------- вкладки */
-/* головні вкладки — завжди видно; решта — у меню «Ще» (щоб не перевантажувати) */
-const ORDER = ["overview", "journal", "irrigation", "plant", "water", "network", "params"];
-const MORE = ["rotation", "map", "twin3d", "calib", "ml", "guide"];
-T.L({ "tab.more": ["Ще ▾", "More ▾"], "tab.overview": ["Огляд", "Overview"],
-  "lead.overview": ["Головне про поле сьогодні: вода, порада, рослина і швидкий запис.", "The essentials for today: water, advice, plant and quick records."] });
+/* П'ять розділів, кожен відповідає на одне питання; споріднені вкладки — другим рядком. Мікроклімат — лише для теплиці. */
+const GROUPS = [["overview"], ["climate"], ["irrigation", "water", "network"], ["plant", "twin3d"], ["journal", "rotation"], ["params", "map", "calib", "ml"], ["guide"]];
+const GROUP_KEY = { overview: "now", climate: "climate", irrigation: "water", plant: "plant", journal: "journal", params: "setup", guide: "guide" };
+T.L({
+  "grp.now": ["Сьогодні", "Today"], "grp.climate": ["Мікроклімат", "Microclimate"], "grp.water": ["Полив", "Irrigation"], "grp.plant": ["Рослина", "Plant"],
+  "grp.journal": ["Журнал і план", "Journal & plan"], "grp.setup": ["Налаштування", "Settings"], "grp.guide": ["Довідка", "Guide"],
+  "tab.overview": ["Сьогодні", "Today"], "lead.overview": ["Що робити на полі зараз і чи все гаразд?", "What should I do now, and is everything fine?"],
+  "tab.climate": ["Мікроклімат теплиці", "Greenhouse microclimate"], "lead.climate": ["Чи добре рослинам усередині і що змінити в теплиці?", "Are the plants comfortable inside, and what should change?"],
+});
 T.tabs = {};
 /* needs: "season" — потрібен обраний сезон (типово), "plot" — досить ділянки, null — нічого */
 T.tab = (name, spec) => { T.tabs[name] = Object.assign({ layout: "", built: false, needs: "season" }, spec); if (T._ready) T.renderNav(); };
+T.currentPlot = () => T.state.tree.find((p) => p.id === T.state.plotId) || null;
+T.isGreenhouse = () => (T.currentPlot() || {}).kind === "greenhouse";
 T.renderNav = function () {
-  const btn = (n) => T.el("button", { role: "tab", "aria-selected": String(n === T.state.tab), onclick: () => T.openTab(n) }, T.t("tab." + n));
-  const more = MORE.filter((n) => T.tabs[n]);
-  const inMore = more.includes(T.state.tab);
-  const menu = T.el("div", { class: "tab-more-menu", hidden: true }, more.map(btn));
-  const toggle = T.el("button", { type: "button", class: "tab-more" + (inMore ? " on" : ""), "aria-haspopup": "true",
-    onclick: (e) => { e.stopPropagation(); menu.hidden = !menu.hidden; } }, inMore ? T.t("tab." + T.state.tab) + " ▾" : T.t("tab.more"));
-  T.fill(T.$("tabNav"), ORDER.filter((n) => T.tabs[n]).map(btn), T.el("div", { class: "tab-more-wrap" }, toggle, menu));
+  const group = GROUPS.find((g) => g.includes(T.state.tab)) || GROUPS[0];
+  const btn = (n, label, on) => T.el("button", { role: "tab", "aria-selected": String(on), onclick: () => T.openTab(n) }, label);
+  const any = T.state.tree.length > 0;
+  const shown = GROUPS.filter((g) => (g[0] === "climate" ? T.isGreenhouse() : true) && (any || ["overview", "guide"].includes(g[0])));
+  T.fill(T.$("tabNav"), shown.map((g) => btn(g[0], T.t("grp." + GROUP_KEY[g[0]]), g === group)));
+  const sub = T.$("subNav"); if (!sub) return;
+  const items = group.filter((n) => T.tabs[n]);
+  sub.hidden = items.length < 2 || !any;
+  T.fill(sub, items.map((n) => btn(n, T.t("sub." + n), n === T.state.tab)));
+  const pdf = T.$("pdfBtn");
+  if (pdf) { pdf.hidden = T.state.tab !== "guide" && !T.state.fid; pdf.textContent = T.t("pdf.btn." + (["network", "guide"].includes(T.state.tab) ? T.state.tab : "report")); }
+  if (T.$("newSeasonBtn")) T.$("newSeasonBtn").hidden = T.$("fieldsLink").hidden = !any;
+  document.querySelector(".seasonbar label").hidden = T.$("seasonSel").hidden = !any;
 };
-if (document.addEventListener) document.addEventListener("click", () => document.querySelectorAll(".tab-more-menu").forEach((m) => { m.hidden = true; }));
+T.L({
+  "sub.irrigation": ["Порада і план", "Advice & plan"], "sub.water": ["Вода за сезон, сценарії", "Season water, scenarios"], "sub.network": ["Схема поливу", "Irrigation network"],
+  "sub.plant": ["Ріст і врожай", "Growth & yield"], "sub.twin3d": ["3D-модель", "3D model"], "sub.journal": ["Журнал", "Journal"], "sub.rotation": ["Наступна культура", "Next crop"],
+  "sub.params": ["Параметри", "Parameters"], "sub.map": ["Контур на карті", "Outline on the map"], "sub.calib": ["Перевірка моделі", "Model check"], "sub.ml": ["Машинне навчання", "Machine learning"],
+  "pdf.btn.report": ["⤓ Звіт (PDF)", "⤓ Report (PDF)"], "pdf.btn.network": ["⤓ Схема (PDF)", "⤓ Network (PDF)"], "pdf.btn.guide": ["⤓ Довідка (PDF)", "⤓ Guide (PDF)"],
+});
 T.afterShow = {};   // додаткові блоки інших модулів у вкладці (напр. ML поряд із фізикою)
 T.onShow = (name, fn) => { (T.afterShow[name] = T.afterShow[name] || []).push(fn); };
 T.openTab = async function (name) {
-  if (!T.tabs[name]) name = "overview";
+  if (!T.tabs[name] || (name === "climate" && !T.isGreenhouse()) || (!T.state.tree.length && name !== "guide")) name = "overview";
   T.state.tab = name; T.renderNav();
   try { localStorage.setItem("twin-tab", name); } catch (_) { /* без сховища */ }
   const tab = T.tabs[name];
@@ -246,48 +264,46 @@ T.openTab = async function (name) {
     T.fill(tab.main);
     try { await tab.build(tab.main); tab.built = true; } catch (e) { return T.fail(e); }
   }
-  if ((tab.needs === "season" && !T.state.fid) || (tab.needs === "plot" && !T.state.plotId)) { T.fill(tab.main, T.el("section", { class: "full empty-state" }, T.el("img", { src: "/static/img/logo.svg", alt: "" }), T.el("h2", {}, T.t("empty.title")), T.el("p", { class: "hint" }, T.t("empty.hint")))); tab.built = false; return; }
+  if ((tab.needs === "season" && !T.state.fid) || (tab.needs === "plot" && !T.state.plotId)) { T.fill(tab.main, T.emptyState ? T.emptyState() : null); tab.built = false; return; }
   if (tab.show) await tab.show().catch(T.fail);
   for (const fn of T.afterShow[name] || []) { try { await fn(tab.main); } catch (e) { console.warn(e); } }
-  T.nextCard(name, tab.main);
-  T.refreshPath();
+  T.relayIfNeeded();
 };
 
-/* ---------------------------------------------------------------- цілісність: «Шлях поля» і «Що далі»
-   П'ять кроків сезону, які зв'язують вкладки в один процес: параметри → журнал → порада поливу → мережа → аналіз.
-   Галочки рахує сервер (/seasons/{id}/progress); клік відкриває потрібну вкладку. */
-const PATH = [["params", "params"], ["journal", "journal"], ["irrigation", "irrigation"], ["network", "network"], ["analysis", "rotation"]];
-T.refreshPath = async function () {
-  const box = T.$("fieldPath"); if (!box) return;
-  if (!T.state.fid) { box.hidden = true; return; }
-  let pr;
-  try { pr = await T.api(`/seasons/${T.state.fid}/progress`); } catch (_) { box.hidden = true; return; }
-  T.state.progress = pr;
-  const step = (s, i) => {
-    const tabName = PATH.find((x) => x[0] === s.key)[1];
-    const extra = s.key === "params" && s.ask ? T.t("path.ask", { n: String(s.ask) }) : s.key === "journal" && s.entries ? T.t("path.entries", { n: String(s.entries) }) : "";
-    return T.el("button", { type: "button", class: "path-step" + (s.done ? " done" : "") + (pr.next === s.key ? " next" : "") + (T.state.tab === tabName ? " here" : ""),
-      onclick: () => T.openTab(tabName), title: T.t("path.hint." + s.key) },
-      T.el("span", { class: "path-dot" }, s.done ? "✓" : String(i + 1)), T.el("span", {}, T.t("path." + s.key)), extra ? T.el("small", {}, extra) : null);
-  };
-  const nxt = pr.next ? PATH.find((x) => x[0] === pr.next) : null;
-  T.fill(box, T.el("span", { class: "path-title" }, T.t("path.title", { d: String(pr.done), n: String(pr.total) })),
-    T.el("div", { class: "path-steps" }, pr.steps.map(step)),
-    nxt ? T.el("button", { type: "button", class: "btn btn-primary path-go", onclick: () => T.openTab(nxt[1]) }, T.t("path.go." + pr.next)) : T.el("span", { class: "path-done" }, T.t("path.all")));
-  box.hidden = false;
+/* ---------------------------------------------------------------- погода через браузер
+   Open-Meteo обмежує запити за IP-адресою, а в хмарі вона спільна з чужими застосунками. Якщо серверу відмовлено, він
+   віддає сюди точні запити; сторінка виконує їх зі своєї адреси й повертає відповідь — сервер її перевіряє. */
+T.relay = async function () {
+  let got = 0;
+  for (let round = 0; round < 3; round++) {
+    const { requests } = await T.api("/weather/pending");
+    if (!requests.length) break;
+    let ok = 0;
+    for (const r of requests) {
+      if (!/^https:\/\/(api|archive-api)\.open-meteo\.com\//.test(r.url)) continue;
+      try {
+        const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000);
+        const reply = await fetch(r.url, { signal: ctl.signal, credentials: "omit", referrerPolicy: "no-referrer" }); clearTimeout(timer);
+        if (!reply.ok) continue;
+        if ((await T.post("/weather/relay", { id: r.id, data: await reply.json() })).accepted) ok++;
+      } catch (_) { /* і браузеру не відповіли — лишається резервне джерело */ }
+    }
+    got += ok; if (!ok) break;
+  }
+  return got;
 };
-/* внизу кожної вкладки — куди йти далі і навіщо */
-const NEXT = { journal: "irrigation", params: "irrigation", irrigation: "network", network: "irrigation", water: "plant", plant: "rotation",
-  rotation: "ml", twin3d: "map", map: "calib", calib: "ml", ml: "journal", guide: "journal" };
-T.nextCard = function (name, main) {
-  if (!main || !T.state.fid) return;
-  const old = main.querySelector(":scope > .next-card"); if (old) old.remove();
-  const to = NEXT[name]; if (!to) return;
-  main.append(T.el("section", { class: "full next-card" },
-    T.el("div", {}, T.el("b", {}, T.t("next.title")), " ", T.t("next." + name)),
-    T.el("div", { class: "btns" },
-      T.el("button", { type: "button", onclick: () => T.pdf && T.pdf.tab(name) }, T.t("pdf.tab")),
-      T.el("button", { type: "button", class: "primary", onclick: () => { T.openTab(to); window.scrollTo({ top: T.$("tabNav").offsetTop - 80, behavior: "smooth" }); } }, T.t("next.go", { tab: T.t("tab." + to) })))));
+let relayAt = 0;
+T.relayIfNeeded = async function () {
+  const src = (T.state.season && T.state.season.weather_source) || {};
+  const weak = T.state.season && !src.projection && (src.kind !== "live" || src.provider !== "open-meteo");
+  if (!(weak || (T.state.advice && T.state.advice.demo_weather)) || Date.now() - relayAt < 10 * 60e3) return;
+  relayAt = Date.now();
+  try {
+    if (!(await T.relay())) return;
+    T.invalidate(); T.state.advice = null;
+    for (const tab of Object.values(T.tabs)) tab.built = false;
+    await T.openTab(T.state.tab);
+  } catch (_) { /* фонова дія: помилка нічого не ламає */ }
 };
 
 /* банер шаблону: заголовок і короткий опис поточної вкладки */
@@ -299,49 +315,24 @@ T.heroFor = function (name) {
 
 /* ---------------------------------------------------------------- спільні рядки */
 T.L({
-  "brand.twin": ["Цифровий двійник поля", "Digital field twin"], "nav.twin": ["Двійник поля", "Field twin"],
+  "brand.twin": ["Цифровий двійник поля", "Digital field twin"], "nav.twin": ["Цифровий двійник", "Digital twin"], "nav.agrozone": ["Сівозміна · AgroZone", "Crop rotation · AgroZone"], "f.projects": ["Три проєкти", "Three projects"],
   "nav.rotation": ["Аналіз сівозміни", "Crop-rotation analysis"], theme: ["Тема", "Theme"],
   ok: ["Гаразд", "OK"], cancel: ["Скасувати", "Cancel"], save: ["Зберегти", "Save"], delete: ["Видалити", "Delete"], create: ["Створити", "Create"],
   "tab.journal": ["Журнал", "Journal"], "tab.irrigation": ["Полив", "Irrigation"], "tab.water": ["Вода і сценарії", "Water & scenarios"],
   "tab.plant": ["Рослина", "Plant"], "tab.rotation": ["Сівозміна", "Rotation"], "tab.twin3d": ["3D-двійник", "3D twin"],
   "tab.network": ["Креслення мережі", "Network drawing"], "tab.map": ["Карта", "Map"], "tab.calib": ["Калібрування", "Calibration"],
   "tab.ml": ["ML", "ML"], "tab.guide": ["Довідка", "Guide"], "tab.params": ["Параметри", "Parameters"],
-  "path.title": ["Шлях поля · {d}/{n}", "Field path · {d}/{n}"], "path.all": ["Усі кроки зроблено ✓", "All steps done ✓"],
-  "path.params": ["Параметри", "Parameters"], "path.journal": ["Журнал", "Journal"], "path.irrigation": ["Порада поливу", "Irrigation advice"],
-  "path.network": ["Мережа", "Network"], "path.analysis": ["Аналіз сівозміни", "Rotation analysis"],
-  "path.ask": ["уточніть {n}", "specify {n}"], "path.entries": ["{n} записів", "{n} entries"],
-  "path.hint.params": ["Уточніть ґрунт, датчик, техніку — модель стане точнішою", "Specify soil, sensor, equipment — the model gets more accurate"],
-  "path.hint.journal": ["Записуйте поливи, покази датчика, дощ — двійник звіряється з ними", "Record irrigation, sensor readings, rain — the twin checks itself against them"],
-  "path.hint.irrigation": ["Отримайте пораду: чи поливати, скільки і чому", "Get advice: whether to irrigate, how much and why"],
-  "path.hint.network": ["Зберіть мережу з блоків і прив'яжіть зону до сезону — порада рахуватиме хвилини й кубометри", "Build the network from blocks and link a zone to the season — advice will count minutes and m³"],
-  "path.hint.analysis": ["Підберіть і збережіть сівозміну для ділянки", "Find and save a crop rotation for the plot"],
-  "path.go.params": ["Далі: уточнити параметри →", "Next: specify parameters →"], "path.go.journal": ["Далі: перший запис у журнал →", "Next: first journal entry →"],
-  "path.go.irrigation": ["Далі: отримати пораду поливу →", "Next: get irrigation advice →"], "path.go.network": ["Далі: зібрати мережу поливу →", "Next: build the irrigation network →"],
-  "path.go.analysis": ["Далі: підібрати сівозміну →", "Next: find a crop rotation →"],
-  "next.title": ["Що далі?", "What next?"], "next.go": ["Перейти: {tab} →", "Go to: {tab} →"], "pdf.tab": ["⤓ PDF цієї вкладки", "⤓ PDF of this tab"],
-  "next.journal": ["Записи журналу вже враховано — подивіться, що порадить HydroBrain.", "Your entries are already taken into account — see what HydroBrain advises."],
-  "next.params": ["Параметри збережено — порада поливу рахує вже з ними.", "Parameters saved — irrigation advice now uses them."],
-  "next.irrigation": ["Щоб порада рахувала хвилини поливу й кубометри по зонах, зберіть мережу і прив'яжіть зону до сезону.", "For advice in minutes and m³ per zone, build the network and link a zone to the season."],
-  "next.network": ["Мережу прив'язано? Тоді план поливу на тиждень уже рахується по зонах.", "Network linked? The weekly plan is then computed per zone."],
-  "next.water": ["Як вода вплинула на рослину і врожай — у вкладці «Рослина».", "How water affected the plant and yield — on the Plant tab."],
-  "next.plant": ["Наступний рік: підберіть сівозміну з урахуванням цього сезону.", "Next year: find a rotation that takes this season into account."],
-  "next.rotation": ["Подивіться, що ML бачить у даних вашого поля поряд із фізикою.", "See what ML finds in your field's data next to the physics."],
-  "next.twin3d": ["Ділянки на карті — показник стану по кожній.", "Plots on the map — a state indicator for each."],
-  "next.map": ["Перевірте, чи модель збігається з вашими вимірами.", "Check whether the model matches your measurements."],
-  "next.calib": ["ML-поправка і пошук аномалій — у вкладці ML.", "ML correction and anomaly detection — on the ML tab."],
-  "next.ml": ["Нові записи в журналі покращують і фізику, і ML.", "New journal entries improve both physics and ML."],
-  "next.guide": ["Почніть з журналу: поливи, покази датчика, дощ.", "Start with the journal: irrigation, sensor readings, rain."],
   "season.pick": ["Ділянка і сезон", "Plot and season"], "plot.new": ["+ Ділянка", "+ Plot"], "season.new": ["+ Сезон", "+ Season"],
   "season.none": ["Ділянок ще немає — створіть першу", "No plots yet — create the first one"], "season.no_seasons": ["немає сезонів", "no seasons"],
   "empty.title": ["Оберіть або створіть сезон", "Pick or create a season"],
   "empty.hint": ["Ділянка — місце (координати, площа); сезон — одна культура в одному році. Кнопки «+ Ділянка» і «+ Сезон» — угорі.", "A plot is a place (coordinates, area); a season is one crop in one year. Use “+ Plot” and “+ Season” above."],
   footer: ["FieldTwin · фізика поливу HydroBrain (FAO-56) · сівозміна FieldTwin · некомерційний університетський проєкт", "FieldTwin · HydroBrain irrigation physics (FAO-56) · FieldTwin crop rotation · non-commercial university project"],
   "busy.season": ["Прокручую сезон: вода + рослина…", "Replaying the season: water + plant…"],
-  "src.live": ["Погода: Open-Meteo (прогноз) + архів ERA5 (CC BY 4.0).", "Weather: Open-Meteo forecast + ERA5 archive (CC BY 4.0)."],
-  "src.demo": ["ДЕМО-КЛІМАТ: справжня погода ERA5-Land ({years}) точки «{site}» за {km} км, розкладена на години. Не прогноз для вашого поля.",
-    "DEMO CLIMATE: real ERA5-Land weather ({years}) of the “{site}” point {km} km away, disaggregated to hours. Not a forecast for your field."],
-  "src.members": ["Погода на майбутні дні — роки клімату ERA5-Land ({years}): розкид показує невизначеність, це не прогноз.",
-    "Weather for the coming days — ERA5-Land climate years ({years}): the spread shows uncertainty, it is not a forecast."],
+  "src.live": ["Погода: Open-Meteo (прогноз та архів ERA5).", "Weather: Open-Meteo (forecast and ERA5 archive)."],
+  "src.met": ["Погода: прогноз MET Norway та історія NASA POWER (резерв: Open-Meteo не відповів). Сонце оцінено за хмарністю.", "Weather: MET Norway forecast and NASA POWER history (backup: Open-Meteo did not respond). Sunshine is estimated from cloud cover."],
+  "src.power": ["Погода: NASA POWER (резерв: Open-Meteo не відповів).", "Weather: NASA POWER (backup: Open-Meteo did not respond)."],
+  "src.demo": ["Типовий клімат, не погода вашого поля: ERA5-Land за {years}, «{site}», {km} км звідси.", "Typical climate, not your field's weather: ERA5-Land {years}, “{site}”, {km} km away."],
+  "src.members": ["Майбутні дні — за минулими роками клімату ({years}). Розкид показує невизначеність.", "Coming days are based on past climate years ({years}). The spread shows uncertainty."],
   "unit.mm": ["мм", "mm"], "unit.m3": ["м³", "m³"], "unit.kwh": ["кВт·год", "kWh"], "unit.uah": ["грн", "UAH"], "unit.min": ["хв", "min"], "unit.h": ["год", "h"],
   "unit.days": ["діб", "days"], "unit.tha": ["т/га", "t/ha"], "unit.m": ["м", "m"], "unit.bar": ["бар", "bar"], "unit.m3h": ["м³/год", "m³/h"],
   "unit.lh": ["л/год", "l/h"], "unit.cm": ["см", "cm"], "unit.kgha": ["кг/га", "kg/ha"], "unit.l": ["л", "l"], "unit.pcs": ["шт", "pcs"], "unit.mmh": ["мм/год", "mm/h"], "unit.kw": ["кВт", "kW"],
@@ -357,18 +348,18 @@ T.L({
     "Cannot reach the server. Check that it is running (python run.py) and that the page is opened at http://127.0.0.1:8000/, not as a file. If that does not help: python scripts/check_env.py.",
   ],
   "hero.eyebrow": ["FieldTwin · цифровий двійник поля", "FieldTwin · digital field twin"],
-  "lead.journal": ["Записуйте поливи, покази датчиків, дощ, фази й урожай — модель одразу перераховує сезон.", "Record irrigation, sensor readings, rain, growth stages and yield — the model replays the season at once."],
-  "lead.params": ["Усі 71 параметр моделі: ґрунт, рельєф, рослина, полив, датчик. Задайте свої значення або залиште автоматичні.", "All 71 model parameters: soil, terrain, plant, irrigation, sensor. Enter your own values or keep the automatic ones."],
-  "lead.irrigation": ["Порада HydroBrain на 72 години, план поливів на тиждень по зонах мережі та історія витрати води.", "HydroBrain advice for 72 hours, a weekly plan per network zone and the water-use history."],
-  "lead.water": ["Вологість ґрунту, водний баланс і сценарії «що буде, якщо» для вашого сезону.", "Soil moisture, water balance and what-if scenarios for your season."],
-  "lead.plant": ["Ріст рослини як в AquaCrop: фази, покрив листям, біомаса й очікуваний урожай.", "AquaCrop-style plant growth: stages, canopy cover, biomass and expected yield."],
-  "lead.rotation": ["Історія сезонів ділянки як сівозміна і план наступних культур.", "The plot's season history as a rotation and a plan for the next crops."],
-  "lead.twin3d": ["Тривимірна модель ділянки: вологість, рослини і мережа поливу.", "A 3D model of the plot: moisture, plants and the irrigation network."],
-  "lead.network": ["Схема мережі з готових блоків: джерело, насос, фільтр, крани, крапельні лінії, дощувачі й зони — перетягніть і з'єднайте трубами.", "A network flowsheet from ready-made blocks: source, pump, filter, valves, drip lines, sprinklers and zones — drag them in and connect with pipes."],
-  "lead.map": ["Контур ділянки на карті та площа, з якої рахуються обсяги води.", "The plot outline on the map and the area used for water volumes."],
-  "lead.calib": ["Наскільки модель збігається з вашими вимірами і які параметри варто уточнити.", "How well the model matches your measurements and which parameters to refine."],
-  "lead.ml": ["ML-ядро HydroBrain: точність прогнозу вологи та порівняння з фізикою.", "The HydroBrain ML core: moisture-forecast accuracy and comparison with physics."],
-  "lead.guide": ["Як користуватися двійником: від першої ділянки до плану поливу.", "How to use the twin: from the first plot to an irrigation plan."],
+  "lead.journal": ["Що відбувалося на полі? Кожен запис одразу уточнює модель.", "What happened on the field? Every record refines the model at once."],
+  "lead.params": ["Що модель знає про ваше поле? Уточніть позначене, решту визначено автоматично.", "What does the model know about your field? Refine what is flagged; the rest is automatic."],
+  "lead.irrigation": ["Чи поливати, коли і скільки?", "Should I irrigate, when and how much?"],
+  "lead.water": ["Куди пішла вода за сезон і що дав би інший режим поливу?", "Where did the water go, and what would another irrigation regime give?"],
+  "lead.plant": ["На якій фазі культура, що їй заважає і якого врожаю чекати?", "What stage is the crop at, what limits it and what yield to expect?"],
+  "lead.rotation": ["Що посіяти на цій ділянці після цієї культури?", "What to plant here after this crop?"],
+  "lead.twin3d": ["Як виглядає ділянка за даними моделі сьогодні?", "What does the plot look like according to the model?"],
+  "lead.network": ["Чи вистачить тиску й води на всі зони?", "Is there enough pressure and water for every zone?"],
+  "lead.map": ["Де ділянка і яка її площа?", "Where is the plot and how large is it?"],
+  "lead.calib": ["Наскільки модель збігається з вашими вимірами?", "How well does the model match your measurements?"],
+  "lead.ml": ["Чи точніше машинне навчання за фізику?", "Is machine learning more accurate than physics?"],
+  "lead.guide": ["Як користуватися і як це рахується?", "How to use it and how it is computed?"],
   "f.tagline": ["Цифровий двійник поля: полив, рослина і сівозміна в одному місці.", "A digital field twin: irrigation, plant and crop rotation in one place."],
   "f.badge": ["Некомерційний університетський проєкт", "Non-commercial university project"],
   "f.hb": ["Ядро поливу HydroBrain створено на Lviv Data Science Summer School 2026.", "The HydroBrain irrigation core was built at the Lviv Data Science Summer School 2026."],

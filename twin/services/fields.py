@@ -7,7 +7,7 @@
 from __future__ import annotations
 
 import math
-from datetime import date
+from datetime import date, timedelta
 
 from agrozone.errors import NotFound, UserError
 from hydrobrain import GROUP_NAMES, HydroBrain, input_schema
@@ -143,6 +143,23 @@ class FieldService:
             raise UserError("date_invalid", value=sowing_date) from None
         env = "greenhouse" if plot.get("kind") == "greenhouse" else "field"
         return cal.check_sowing(self._crop_key(crop), d, plot["lat"], 150.0, env)
+
+    def suggest_sowing(self, crop, lat, kind="field", today=None) -> dict:
+        today = today or date.today()
+        key = self._crop_key(crop)
+        if cal.is_perennial(key):
+            year = today.year if today.month < 10 else today.year + 1
+            return dict(perennial=True, year=year, sowing_date=cal.budbreak(key, year, lat).isoformat(), window=None)
+        year = today.year
+        while True:
+            a, b = cal.window(key, year, lat)
+            if kind == "greenhouse" and cal.info(key)["kind"] == "warm":  # під плівкою висаджують на місяць раніше
+                a, b = a - timedelta(days=30), b
+            if b >= today:
+                break
+            year += 1
+        return dict(perennial=False, year=year, sowing_date=max(a + (b - a) / 3, today).isoformat(),
+                    window=[a.isoformat(), b.isoformat()])
 
     def calendar(self, plot_id, crop, year) -> dict:
         plot = self.plot(plot_id)

@@ -121,12 +121,9 @@ class NetworkService:
         pts = [(float(a), float(b)) for a, b in points][:100]
         if not pts or any(not (-90 <= a <= 90 and -180 <= b <= 180) for a, b in pts):
             raise UserError("points_invalid")
-        data = self.brain.sources._get(  # SourceError → 503 «джерело недоступне» (офлайн без кешу)
-            "https://api.open-meteo.com/v1/elevation",
-            dict(latitude=",".join(f"{a:.6f}" for a, _ in pts), longitude=",".join(f"{b:.6f}" for _, b in pts)),
-            ttl_s=365 * 86400,
-        )
-        return dict(elevation=[float(z) for z in data["elevation"]], source="copernicus_dem_glo90", resolution_m=90)
+        # SourceError → 503 «джерело недоступне» (офлайн без кешу)
+        z = self.brain.sources.elevations([f"{a:.6f}" for a, _ in pts], [f"{b:.6f}" for _, b in pts])
+        return dict(elevation=z, source="copernicus_dem_glo90", resolution_m=90)
 
     @staticmethod
     def _storage(d: dict, res: dict) -> None:

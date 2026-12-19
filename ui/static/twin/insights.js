@@ -43,8 +43,7 @@
     "a.irrigation_unusual_many": ["{n} незвичних норм поливу ({first} – {last}), разом {mm} мм. Перевірте записи.", "{n} unusual irrigation depths ({first} – {last}), {mm} mm in total. Check the entries."],
     "in.sev.warn": ["увага", "warning"], "in.sev.info": ["до відома", "note"],
     "in.yield": ["Прогноз урожаю: фізика + ваші врожаї", "Yield forecast: physics + your harvests"],
-    "in.yield.how": ["Дві фізичні оцінки (біомаса × індекс урожаю і FAO-33 через Ky) і поправка поля з ваших минулих урожаїв (емпірично-байєсове стиснення до 1: мало сезонів — поправка обережна). Інтервал ≈ 90 %.",
-      "Two physics estimates (biomass × harvest index and FAO-33 via Ky) and a field factor from your past harvests (empirical-Bayes shrinkage towards 1: few seasons — a cautious factor). Interval ≈ 90%."],
+    "in.yield.how": ["Нижня межа: звичайний для України догляд за такої кількості води (FAO-33). Верхня: якби врожай обмежували лише вода й погода. Записані врожаї звужують діапазон.", "Lower bound: typical Ukrainian practice with this much water (FAO-33). Upper bound: if only water and weather limited the yield. Recorded yields narrow the range."],
     "in.y.phys": ["фізика (суха маса)", "physics (dry matter)"], "in.y.hyb": ["з поправкою поля", "with field factor"], "in.y.fresh": ["товарний (сирий)", "marketable (fresh)"],
     "in.y.factor": ["поправка поля ×{k} з {n} сезонів", "field factor ×{k} from {n} seasons"], "in.y.no_hist": ["Минулих урожаїв ще немає — поправка поля = 1. Записуйте урожай у журнал (запис «Урожай»).", "No past harvests yet — field factor = 1. Record yields in the journal (“Yield” entry)."],
     "in.y.obs": ["Фактичний урожай цього сезону: {v} т/га ({b}).", "Actual yield this season: {v} t/ha ({b})."], "in.y.basis.fresh": ["сира маса", "fresh"], "in.y.basis.dry": ["суха маса", "dry"],
@@ -113,16 +112,19 @@
   }
 
   /* ------------------------------------------------------------ урожай */
+  T.L({ "in.y.range": ["ймовірний діапазон", "likely range"], "in.y.dry": ["у сухій масі", "as dry mass"],
+    "in.y.gh": ["Оцінка за культурою відкритого ґрунту. Довгоплідні тепличні сорти дають у кілька разів більше, тож для теплиці порівнюйте лише режими між собою.", "Estimated with an open-field crop. Long-season greenhouse varieties yield several times more, so for a greenhouse only compare regimes with each other."] });
   function yieldBlock(y, full) {
     if (!y || y.status !== "ok") return el("p", { class: "hint" }, t("in.y.no_model"));
-    const h = y.hybrid, p = y.physics;
+    const h = y.hybrid;
+    const fresh = h.fresh_t_ha != null, v = fresh ? [h.fresh_t_ha, h.fresh_low, h.fresh_high] : [h.dry_t_ha, h.low, h.high];
     const tiles = el("div", { class: "tiles" },
-      el("div", { class: "tile" }, el("b", {}, `${fmt(p.dry_t_ha, 2)} т/га`), el("span", {}, t("in.y.phys"))),
-      el("div", { class: "tile lead" }, el("b", {}, `${fmt(h.dry_t_ha, 2)} т/га`), el("span", {}, `${t("in.y.hyb")} · ${fmt(h.low, 1)}–${fmt(h.high, 1)}`)),
-      h.fresh_t_ha != null ? el("div", { class: "tile" }, el("b", {}, `${fmt(h.fresh_t_ha, 1)} т/га`), el("span", {}, `${t("in.y.fresh")} · ${fmt(h.fresh_low, 0)}–${fmt(h.fresh_high, 0)}`)) : null,
-      el("div", { class: "tile" }, el("b", {}, `×${fmt(y.field_factor, 2)}`), el("span", {}, t("in.y.factor", { k: fmt(y.field_factor, 2), n: String(y.n_seasons) }))));
+      el("div", { class: "tile lead" }, el("b", {}, `${fmt(v[0], fresh ? 0 : 1)} ${t("unit.tha")}`), el("span", {}, t(fresh ? "in.y.fresh" : "in.y.hyb"))),
+      el("div", { class: "tile" }, el("b", {}, `${fmt(v[1], fresh ? 0 : 1)}–${fmt(v[2], fresh ? 0 : 1)} ${t("unit.tha")}`), el("span", {}, t("in.y.range"))),
+      fresh ? el("div", { class: "tile" }, el("b", {}, `${fmt(h.dry_t_ha, 1)} ${t("unit.tha")}`), el("span", {}, t("in.y.dry"))) : null,
+      y.n_seasons ? el("div", { class: "tile" }, el("b", {}, `×${fmt(y.field_factor, 2)}`), el("span", {}, t("in.y.factor", { k: fmt(y.field_factor, 2), n: String(y.n_seasons) }))) : null);
     if (!full) return tiles;
-    return el("div", {}, tiles,
+    return el("div", {}, tiles, T.isGreenhouse() ? el("p", { class: "source demo" }, t("in.y.gh")) : null,
       y.observed ? el("p", { class: "ok-note" }, t("in.y.obs", { v: fmt(y.observed.t_ha, 1), b: t("in.y.basis." + y.observed.basis) })) : null,
       y.history.length ? [el("h3", {}, t("in.y.hist")), el("div", { class: "tbl-wrap" }, el("table", {},
         el("tr", {}, el("th", {}, "#"), el("th", {}, t("season.crop")), el("th", { class: "num" }, t("in.y.actual")), el("th", { class: "num" }, t("in.y.model")), el("th", { class: "num" }, "×")),
@@ -151,11 +153,11 @@
   });
   T.onShow("irrigation", async (main) => {
     const d = await get().catch(() => null); if (!d) return;
-    const n = (d.anomalies || []).length, y = d.yield && d.yield.status === "ok" ? d.yield.hybrid : null;
+    const n = (d.anomalies || []).length;
+    if (!n && !(d.correction && d.correction.enabled)) return place(main, "inIrr", null);
     place(main, "inIrr", card("full insights short",
       el("h3", {}, t("in.short")), corrBlock(d.correction, false),
       n ? el("p", { class: "hb-warn" }, t("in.anom.n", { n: String(n) }), " ", el("button", { class: "link", onclick: () => T.openTab("ml") }, t("in.anom.go"))) : null,
-      y ? el("p", {}, t("in.short.yield", { v: fmt(y.dry_t_ha, 2), lo: fmt(y.low, 1), hi: fmt(y.high, 1) })) : null,
       el("p", { class: "hint" }, t("in.principle"))), { after: $("recPanel") });
   });
   T.onShow("journal", async (main) => {

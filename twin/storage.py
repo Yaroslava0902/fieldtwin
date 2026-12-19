@@ -64,7 +64,7 @@ CREATE TABLE IF NOT EXISTS farms(
 """
 # нові колонки старих таблиць (бази попередніх версій оновлюються на місці)
 _MIGRATIONS = {
-    "plots": [("kind", "TEXT NOT NULL DEFAULT 'field'"), ("farm_id", "TEXT")],
+    "plots": [("kind", "TEXT NOT NULL DEFAULT 'field'"), ("farm_id", "TEXT"), ("greenhouse", "TEXT")],
     "seasons": [("meta", "TEXT NOT NULL DEFAULT '{}'")],
 }
 PLOT_KINDS = ("field", "orchard", "greenhouse")
@@ -197,6 +197,7 @@ class Store:
     def _plot(row) -> dict:
         d = dict(row)
         d["polygon"] = json.loads(d["polygon"]) if d["polygon"] else None
+        d["greenhouse"] = json.loads(d["greenhouse"]) if d.get("greenhouse") else None
         return d
 
     def add_plot(self, name, lat, lon, area_m2=None, polygon=None, kind="field", farm_id=None) -> dict:
@@ -255,7 +256,7 @@ class Store:
         return [self._plot(r) for r in self._all("SELECT * FROM plots ORDER BY created_at")]
 
     def update_plot(self, pid, **fields) -> dict:
-        allowed = {"name", "lat", "lon", "polygon", "area_m2", "kind", "farm_id"}
+        allowed = {"name", "lat", "lon", "polygon", "area_m2", "kind", "farm_id", "greenhouse"}
         for key, value in fields.items():
             if key not in allowed:
                 raise ValueError(f"Поле ділянки {key!r} не змінюється")

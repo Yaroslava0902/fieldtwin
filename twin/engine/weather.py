@@ -156,15 +156,20 @@ def demo_hourly(lat, lon, start_utc: datetime, end_utc: datetime, alt=150.0, yea
 
 
 def season_weather(brain, P, start_utc: datetime, end_utc: datetime, prefer_demo=False):
-    """(погодинний ряд, джерело) для [start, end]. Онлайн — справжня погода (джерело kind="live");
-    інакше демо-клімат ERA5-Land (kind="demo" з точкою, відстанню й роками) — інтерфейс завжди це показує."""
+    """(погодинний ряд, джерело) для [start, end]. Онлайн — справжня погода (kind="live", provider — хто саме відповів);
+    інакше демо-клімат ERA5-Land (kind="demo" з точкою, відстанню й роками) — інтерфейс завжди це показує.
+
+    Завершеному сезону прогноз не потрібен: береться лише архів, тож збій прогнозу його не зачіпає."""
     if not prefer_demo and not getattr(brain.sources, "offline", False):
         try:
             now = datetime.now(timezone.utc)
-            fc_h = max(24.0, (end_utc - now).total_seconds() / 3600.0)
-            wx = brain._weather(P, start_utc, fc_h)
-            if wx["times"] and wx["times"][0] <= start_utc + timedelta(hours=2):
-                return wx, dict(kind="live")
+            if end_utc < now - timedelta(days=6):
+                wx = brain.sources.archive(P["lat"], P["lon"], start_utc.date(), end_utc.date() + timedelta(days=1))
+            else:
+                wx = brain._weather(P, start_utc, max(24.0, (end_utc - now).total_seconds() / 3600.0))
+            t = wx["times"]
+            if t and t[0] <= start_utc + timedelta(hours=2) and t[-1] >= end_utc - timedelta(hours=3):
+                return wx, dict(kind="live", provider=wx.get("provider") or getattr(brain.sources, "last_provider", "open-meteo"))
         except (SourceError, OSError, ValueError, KeyError):
             pass
     wx = demo_hourly(float(P["lat"]), float(P["lon"]), start_utc, end_utc, float(P.get("alt") or 150.0))
@@ -173,37 +178,3 @@ def season_weather(brain, P, start_utc: datetime, end_utc: datetime, prefer_demo
 
 def climate_years():
     return _table()[1]
-
-
-# ---------------------------------------------------------------------- теплиця (HEURISTIC)
-GREENHOUSE = dict(transmission=0.70, wind_max=0.4, day_warming=4.0, night_warming=1.5, rh_add=10.0)
-
-
-def greenhouse(wx: dict) -> dict:
-    """Погода всередині плівкової теплиці з погоди надворі (наближено, без обігріву):
-    дощу немає, плівка пропускає ≈70 % сонячної радіації, вітер ≤0,4 м/с, удень тепліше на ~4 °C (вночі ~1,5 °C),
-    вологість повітря вища. Справжній мікроклімат залежить від вентиляції — параметри можна уточнити датчиком."""
-    import numpy as np
-
-    g = GREENHOUSE
-    out = dict(wx)
-    sw = np.asarray(wx["shortwave_radiation"], float)
-    out["precipitation"] = np.zeros_like(np.asarray(wx["precipitation"], float))
-    if "precipitation_probability" in wx and wx["precipitation_probability"] is not None:
-        out["precipitation_probability"] = np.zeros_like(np.asarray(wx["precipitation_probability"], float))
-    out["shortwave_radiation"] = sw * g["transmission"]
-    out["wind_speed_10m"] = np.minimum(np.asarray(wx["wind_speed_10m"], float), g["wind_max"])
-    day = np.clip(sw / 300.0, 0.0, 1.0)
-    warm = g["night_warming"] + (g["day_warming"] - g["night_warming"]) * day
-    out["temperature_2m"] = np.asarray(wx["temperature_2m"], float) + warm
-    out["relative_humidity_2m"] = np.minimum(np.asarray(wx["relative_humidity_2m"], float) + g["rh_add"], 98.0)
-    for k, v in wx.items():  # решта (час, тиск, джерело) без змін; списки лишаються списками
-        if k not in out:
-            out[k] = v
-    if isinstance(wx.get("precipitation"), list):
-        keys = ("precipitation", "shortwave_radiation", "wind_speed_10m", "temperature_2m", "relative_humidity_2m",
-                "precipitation_probability")
-        for k in keys:
-            if k in out and out[k] is not None and not isinstance(out[k], list):
-                out[k] = out[k].tolist()
-    return out

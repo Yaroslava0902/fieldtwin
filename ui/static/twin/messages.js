@@ -128,7 +128,7 @@
     "msg.rain_gauge_used": ["Дощомір: {n} запис(и) замінили модельні опади.", "Rain gauge: {n} reading(s) replaced the modelled rain."],
     "msg.greenhouse_weather": ["Теплиця: порада рахується на погоді всередині — без дощу, ≈70 % сонця, майже без вітру, вдень тепліше на ~4 °C (наближено; уточнюється датчиком).",
       "Greenhouse: the advice uses the weather inside — no rain, ≈70 % of sunlight, almost no wind, ~4 °C warmer by day (approximate; refined by a sensor)."],
-    "msg.demo_weather": [(p) => `ДЕМО: офлайн без кешу погоди — порада на кліматі ERA5-Land точки «${T.t("site." + p.site)}».`, (p) => `DEMO: offline without cached weather — advice on ERA5-Land climate of “${T.t("site." + p.site)}”.`],
+    "msg.demo_weather": [(p) => `Сервіси погоди не відповіли, тож порада спирається на типовий клімат точки «${T.t("site." + p.site)}», а не на прогноз.`, (p) => `Weather services did not respond, so the advice uses the typical climate of “${T.t("site." + p.site)}”, not a forecast.`],
   });
 })();
 

@@ -42,14 +42,19 @@ def create_app() -> FastAPI:
     app.mount("/manual", StaticFiles(directory=UI_DIR.parent / "docs"), name="manual")
 
     @app.get("/", include_in_schema=False)
-    def index():
+    def home():
+        return FileResponse(UI_DIR / "home.html")
+
+    @app.get("/twin", include_in_schema=False)
+    def twin_page():
         return FileResponse(UI_DIR / "index.html")
 
     @app.get("/data", include_in_schema=False)
     def data_page():
         return FileResponse(UI_DIR / "data.html")
 
-    @app.get("/rotation", include_in_schema=False)
+    @app.get("/agrozone", include_in_schema=False)
+    @app.get("/rotation", include_in_schema=False)  # адреса з попередніх версій
     def rotation_page():
         return FileResponse(UI_DIR / "rotation.html")
 

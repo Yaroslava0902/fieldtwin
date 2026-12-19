@@ -12,7 +12,6 @@ from hydrobrain.sources import SourceError
 
 from ..engine import irrigation_plan as plan
 from ..engine import season as se
-from ..engine import weather as wxm
 from ..engine.weather import demo_hourly
 from .season import utcnow
 
@@ -33,6 +32,7 @@ class IrrigationService:
         ]
         offline = getattr(self.brain.sources, "offline", False)
         weather, notes = None, []
+        start = self._season_state(field_id)
         if self._greenhouse(field_id):
             return self._greenhouse_advice(field_id, now, offline)
         if rain and not offline:
@@ -46,13 +46,12 @@ class IrrigationService:
             except SourceError:
                 weather = None
         try:
-            out = self.brain.recommend(field_id, now=now, weather=weather)
+            out = self.brain.recommend(field_id, now=now, weather=weather, season_state=start)
             out["note_codes"] = notes
             return out
         except SourceError:
-            if weather is not None or not offline:
-                raise
-        # офлайн без кешу погоди: та сама порада на демо-кліматі ERA5-Land — і інтерфейс про це попереджає.
+            pass
+        # жодне джерело погоди не відповіло: та сама порада на демо-кліматі ERA5-Land — і інтерфейс про це попереджає.
         # «Зараз» округлюється вгору до години, як у HydroBrain для живої поради: інакше показ датчика, доданий
         # у поточну годину, опинявся б «у майбутньому» і порада його не бачила.
         if now is None:
@@ -65,12 +64,24 @@ class IrrigationService:
         )
         source = wx.pop("_demo")
         n = se.apply_rain_gauge(wx, wx["times"], rain)
-        out = self.brain.recommend(field_id, now=now, weather=wx)
+        out = self.brain.recommend(field_id, now=now, weather=wx, season_state=start)
         out["note_codes"] = [dict(code="demo_weather", **{k: source[k] for k in ("site", "distance_km")})] + (
             [dict(code="rain_gauge_used", n=n)] if n else []
         )
         out["demo_weather"] = True
         return out
+
+    def _season_state(self, field_id):
+        """Порада має стартувати з того самого запасу води й фази, які показує двійник, а не з припущення:
+        інакше «Сьогодні» і порада суперечили б одне одному."""
+
+        def at(moment):
+            water = self.seasons.simulate(field_id)["water"]
+            day = moment.date().isoformat()
+            before = [i for i, d in enumerate(water["date"]) if d <= day]
+            return dict(dr=water["dr"][before[-1]], dvs=water["dvs"][before[-1]]) if before and before[-1] > 0 else None
+
+        return at
 
     def _greenhouse(self, field_id) -> bool:
         try:
@@ -96,7 +107,8 @@ class IrrigationService:
             wx = demo_hourly(float(P["lat"]), float(P["lon"]), t_now - timedelta(days=60), t_now + timedelta(hours=96),
                              float(P.get("alt") or 150.0))
             demo = wx.pop("_demo")
-        out = self.brain.recommend(field_id, now=t_now, weather=wxm.greenhouse(wx))
+        out = self.brain.recommend(field_id, now=t_now, season_state=self._season_state(field_id),
+                                   weather=self.seasons.indoor(self.seasons.context(field_id), wx))
         out["note_codes"] = [dict(code="greenhouse_weather")] + (
             [dict(code="demo_weather", **{k: demo[k] for k in ("site", "distance_km")})] if demo else [])
         if demo:

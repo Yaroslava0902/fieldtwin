@@ -20,7 +20,9 @@ from hydrobrain import crop as cropm
 from hydrobrain.balance import WaterBalanceEngine
 from hydrobrain.brain import _concat_weather
 
+from ..engine import calendar as cal
 from ..engine import crops as crop_catalog
+from ..engine import greenhouse as gh
 from ..engine import plant as pl
 from ..engine import season as se
 from ..engine import weather as wxm
@@ -53,6 +55,7 @@ class SeasonContext:
     events: se.Events
     entries: list
     plant_cal: dict  # дані активного калібрування рослини (порожньо — типові параметри)
+    greenhouse: dict | None = None  # конструкція і керування теплиці
 
     @property
     def speed(self) -> float:
@@ -87,10 +90,13 @@ class SeasonService:
         P = dict(f["params"])
         row = self.store.season(field_id) if self._has_season(field_id) else dict(meta={}, plot_id=None)
         meta = row.get("meta") or {}
-        plot_kind = "field"
+        plot_kind, gh_cfg = "field", None
         if row.get("plot_id"):
             with contextlib.suppress(KeyError):
-                plot_kind = self.store.plot(row["plot_id"]).get("kind") or "field"
+                plot = self.store.plot(row["plot_id"])
+                plot_kind = plot.get("kind") or "field"
+                if plot_kind == "greenhouse":
+                    gh_cfg = gh.normalize(plot.get("greenhouse"), plot.get("area_m2"))
         crop = WaterBalanceEngine(P).crop
         crop_id = (f.get("inputs") or {}).get("crop") or P.get("crop")
         base = self.base_crop(crop_id)
@@ -130,6 +136,7 @@ class SeasonService:
             events,
             entries,
             (calibration or {}).get("data") or {},
+            gh_cfg,
         )
 
     def _has_season(self, field_id) -> bool:
@@ -161,9 +168,13 @@ class SeasonService:
 
     def weather(self, ctx: SeasonContext, end, prefer_demo=False):
         wx, src = wxm.season_weather(self.brain, ctx.params, ctx.sowing - timedelta(days=2), end, prefer_demo=prefer_demo)
-        if ctx.extras.get("env") == "greenhouse":
-            wx, src = wxm.greenhouse(wx), dict(src, greenhouse=True)
+        if ctx.greenhouse:
+            wx, src = self.indoor(ctx, wx), dict(src, greenhouse=True)
         return wx, src
+
+    @staticmethod
+    def indoor(ctx, wx):
+        return gh.inside_weather(wx, ctx.greenhouse, gh.kc_series(wx["times"], ctx.sowing, ctx.crop))
 
     # ------------------------------------------------------------------ кеш
     def _cached(self, key_parts, compute):
@@ -186,6 +197,7 @@ class SeasonService:
             self.store.fingerprint(field_id),
             utcnow().isoformat()[:13],
             getattr(self.brain.sources, "offline", False),
+            getattr(self.brain.sources, "epoch", 0),
             self._meta_key(field_id),
             *extra,
         ]
@@ -194,7 +206,8 @@ class SeasonService:
         """Метадані сезону й тип ділянки теж впливають на прогін (вік насаджень, теплиця)."""
         try:
             row = self.store.season(field_id)
-            return [row.get("meta"), self.store.plot(row["plot_id"]).get("kind")]
+            plot = self.store.plot(row["plot_id"])
+            return [row.get("meta"), plot.get("kind"), plot.get("greenhouse")]
         except KeyError:
             return None
 
@@ -218,6 +231,7 @@ class SeasonService:
         end = ctx.season_end if projection else min(now, ctx.season_end)
         wx, source = self.weather(ctx, end, prefer_demo=prefer_demo or projection)
         run, daily = self.coupled_run(ctx, wx, end)
+        daily, harvest = self._trim(ctx, daily)
         observations = self._plant_observations(ctx, daily, run["tz"])
         plant = pl.simulate(
             daily,
@@ -227,7 +241,8 @@ class SeasonService:
             ctx.plant_multipliers,
             obs_cc={o["i"]: (o["cc"], o["sigma"]) for o in observations["cc"]},
         )
-        status = "projection" if projection else ("finished" if now >= ctx.season_end else "running")
+        over = now >= ctx.season_end or (harvest is not None and not projection)
+        status = "projection" if projection else ("finished" if over else "running")
         return dict(
             field_id=field_id,
             crop=ctx.crop_id,
@@ -236,6 +251,8 @@ class SeasonService:
             status=status,
             sowing=ctx.sowing.isoformat(),
             season_end=ctx.season_end.isoformat(),
+            harvest_date=harvest,
+            greenhouse=ctx.greenhouse,
             weather_source=dict(source, projection=projection),
             water=self._water_series(daily),
             totals=self._totals(daily),
@@ -257,6 +274,22 @@ class SeasonService:
                 pheno_codes=list(pl.PHENO),
             ),
         )
+
+    @staticmethod
+    def _trim(ctx, d):
+        """Сезон від дня сівби до збирання: без доби перед сівбою, без неповної останньої доби й без «росту» після
+        дозрівання. Повертає (ряди, дата збирання за моделлю або None)."""
+        dates = d["date"]
+        first = str(ctx.params["sowing_date"])[:10]
+        a = next((i for i, x in enumerate(dates) if x >= first), 0)
+        b, harvest = len(dates), None
+        if not ctx.plant.get("perennial") and not cal.is_perennial(ctx.extras.get("crop_key") or ctx.crop_id):
+            ripe = next((i for i, v in enumerate(d["dvs"]) if v >= 1.0), None)
+            if ripe is not None:
+                b, harvest = ripe + 1, dates[ripe]
+        if b - a > 2 and harvest is None and d["eto"][b - 1] < 0.02 * max(d["eto"][a:b]):
+            b -= 1  # остання доба щойно почалась: показувати її нулі як добу не можна
+        return {k: v[a:b] for k, v in d.items()}, harvest
 
     @staticmethod
     def _water_series(d):
@@ -398,6 +431,8 @@ class SeasonService:
                 year=year,
             )
             future.pop("_demo", None)
+            if ctx.greenhouse:
+                future = self.indoor(ctx, future)
             out.append((str(year), _concat_weather(history, future) if history else future))
         return out, dict(kind="climate_members", years=list(years))
 
@@ -445,7 +480,7 @@ class SeasonService:
             controller = advice_controller(t0, t1, tz, efficiency, max_mm, applied)
         events = se.Events(irrigation=irrigations, sensors=sensors, fertilizer=ctx.events.fertilizer, rain=ctx.events.rain)
         run = se.replay(ctx.params, wx, ctx.sowing, t1, events, dvs_speed=ctx.speed, controller=controller)
-        d = se.daily(run)
+        d, _ = self._trim(ctx, se.daily(run))
         plant = pl.simulate(d, ctx.crop, ctx.plant, ctx.extras, ctx.plant_multipliers)
         first_day = (t0 + timedelta(hours=tz)).date().isoformat()
         win = [i for i, x in enumerate(d["date"]) if x >= first_day]

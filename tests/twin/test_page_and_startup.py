@@ -14,9 +14,18 @@ def test_data_page_is_served(client):
     assert client.get("/static/twin/data.js").status_code == 200
 
 
-def test_navigation_links_to_data_page(client):
-    assert 'href="/data"' in client.get("/").text
-    assert 'href="/data"' in client.get("/rotation").text
+def test_journal_links_to_data_page(client):
+    assert '"/data"' in client.get("/static/twin/journal.js").text
+
+
+def test_three_projects_are_separate_and_credited(client):
+    for page in ("/", "/twin", "/agrozone", "/hydrobrain", "/fields", "/data"):
+        html = client.get(page).text
+        assert all(f'href="{u}"' in html for u in ("/twin", "/agrozone", "/hydrobrain")), page
+    agrozone = client.get("/agrozone").text
+    assert "Mykhailo Ivantsov" in agrozone and "NASA Space Apps" in agrozone
+    assert "Mykhailo Ivantsov" not in client.get("/hydrobrain").text
+    assert client.get("/rotation").text == agrozone  # старі посилання працюють
 
 
 def test_app_starts_without_scikit_learn():
@@ -65,7 +74,7 @@ def test_rotation_page_calls_mounted_api(client):
 
 def test_all_pages_share_template(client):
     """Шаблон (банер із фото, спільний підвал) — на всіх сторінках, а його стилі — у спільному base.css."""
-    for page in ("/", "/data", "/rotation"):
+    for page in ("/", "/twin", "/data", "/agrozone"):
         html = client.get(page).text
         assert 'class="hero' in html and 'class="footer"' in html, page
         assert "/static/css/base.css" in html, page

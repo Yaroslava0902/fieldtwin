@@ -6,8 +6,10 @@
 app.py → agrozone.app.create_app()
           ├── /api/rotation  → rotation/api.py → rotation/service.py → rotation/engine.py, physics.py, calibration.py
           ├── /api/twin      → twin/api/*.py   → twin/container.py (Twin) → twin/services/* → twin/engine/*
-          ├── /              → ui/index.html    (двійник, ui/static/twin/*.js)
-          └── /rotation      → ui/rotation.html (майстер FieldTwin, ui/static/app.js)
+          ├── /              → ui/home.html       (три проєкти)
+          ├── /twin          → ui/index.html      (двійник, ui/static/twin/*.js)
+          ├── /agrozone      → ui/rotation.html   (AgroZone, ui/static/app.js; /rotation — стара адреса)
+          └── /hydrobrain    → ui/hydrobrain.html (HydroBrain і швидка порада)
 ```
 
 * **engine** — чисті обчислення без сховища і HTTP: `season` (прогін сезону), `plant`, `weather`, `hydraulics`,
@@ -70,7 +72,7 @@ engine.hydraulics.solve ── scipy.root по витратах груп ──�
 * `twin/engine/field_ml.py` — ML поряд із фізикою (numpy): поправка до фізики (гребенева регресія на залишках, перевірка за часом,
   вмикається лише з виграшем ≥ 5 %), аномалії (робастний z + межі водного балансу), прогноз урожаю (фізика + емпірично-байєсова
   поправка поля). Сервіс `twin/services/insights.py`, маршрути `GET /seasons/{id}/insights` і `/progress`.
-* Інтерфейс: «Шлях поля» і «Що далі» (`core.js`), ML-блоки на вкладках (`insights.js`), PDF (`pdf.js`, pdfmake),
+* Інтерфейс: розділи (`GROUPS` у `core.js`), ML-блоки на вкладках (`insights.js`), PDF (`pdf.js`, pdfmake),
   «Довідка» рендерить markdown із `docs/` (змонтовано як `/manual`). Детально — `docs/TECHNICAL_UA.md`.
 
 ## Тести
