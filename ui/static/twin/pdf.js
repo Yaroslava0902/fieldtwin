@@ -9,9 +9,9 @@
   T.L({
     "pdf.tab": ["⤓ PDF цієї вкладки", "⤓ PDF of this tab"], "pdf.page": ["⤓ PDF сторінки", "⤓ PDF of the page"], "pdf.report": ["⤓ Звіт по полю (PDF)", "⤓ Field report (PDF)"],
     "pdf.busy": ["Готую PDF…", "Preparing the PDF…"], "pdf.busy_tab": ["Звіт: {tab} ({i} з {n})…", "Report: {tab} ({i} of {n})…"],
-    "pdf.done": ["PDF збережено: {file}", "PDF saved: {file}"], "pdf.fail": ["Не вдалося зібрати PDF: {e}", "Could not build the PDF: {e}"],
+    "pdf.done": ["PDF збережено: {file}", "PDF saved: {file}"], "pdf.fail": ["PDF не зібрався: {e}", "Could not build the PDF: {e}"],
     "pdf.field": ["Поле", "Field"], "pdf.season": ["Сезон", "Season"], "pdf.made": ["Сформовано", "Generated"],
-    "pdf.footer": ["FieldTwin · цифровий двійник поля · рішення — за фізикою (FAO-56), ML уточнює", "FieldTwin · digital field twin · decisions follow physics (FAO-56), ML refines"],
+    "pdf.footer": ["FieldTwin · цифровий двійник поля", "FieldTwin · digital field twin"],
     "pdf.map_note": ["Карта з підкладкою OpenStreetMap — у застосунку (у PDF не вбудовується).", "The map with the OpenStreetMap base layer is in the app (not embedded in the PDF)."],
     "pdf.report_title": ["Звіт по полю", "Field report"], "pdf.summary": ["Підсумок", "Summary"],
     "pdf.path": ["Шлях поля", "Field path"], "pdf.param": ["Параметр", "Parameter"], "pdf.value": ["Значення", "Value"], "pdf.source": ["Джерело", "Source"],
@@ -237,6 +237,78 @@
     return out;
   }
 
+  T.L({
+    "rp.main": ["Головне", "Summary"], "rp.water": ["Вода", "Water"], "rp.plant": ["Рослина і врожай", "Plant and yield"], "rp.gh": ["Теплиця", "Greenhouse"], "rp.journal": ["Журнал", "Journal"], "rp.limits": ["Наскільки цьому вірити", "How far to trust this"],
+    "rp.crop": ["Культура", "Crop"], "rp.place": ["Місце", "Place"], "rp.area": ["Площа", "Area"], "rp.sow": ["Сівба / висадка", "Sowing / planting"], "rp.method": ["Полив", "Irrigation"], "rp.weather": ["Погода", "Weather"],
+    "rp.harvest": ["Збирання за моделлю", "Modelled harvest"], "rp.yield": ["Урожай, ймовірний діапазон", "Yield, likely range"], "rp.yield_fact": ["Записаний урожай", "Recorded yield"], "rp.stage": ["Фаза", "Stage"], "rp.stress": ["Днів браку води", "Days short of water"], "rp.tr": ["Отримано води від потреби", "Water received of the need"], "rp.frost": ["Мороз", "Frost"], "rp.frost_no": ["шкідливих заморозків не було", "no damaging frosts"],
+    "rp.rain": ["Дощ", "Rain"], "rp.irr": ["Полив за журналом", "Irrigation from the journal"], "rp.et": ["Випарувалося", "Evaporated"], "rp.loss": ["Стік і дренаж", "Runoff and drainage"], "rp.aw": ["Доступна вода, %", "Available water, %"], "rp.thr": ["межа стресу, %", "stress limit, %"], "rp.mm": ["мм за добу", "mm per day"], "rp.cover": ["Землі вкрито листям, %", "Ground covered by leaves, %"], "rp.cover0": ["без браку води, %", "without water shortage, %"],
+    "rp.no_entries": ["Записів немає: усе в звіті пораховано без вимірів із поля.", "No records: everything here is computed without field measurements."], "rp.more": ["Показано останні {n} із {m}.", "Showing the last {n} of {m}."], "rp.when": ["Коли", "When"], "rp.what": ["Що", "What"], "rp.val": ["Значення", "Value"],
+    "rp.lim.sensor": ["Вологість ґрунту не вимірювали, тому запас води — розрахунок, а не факт.", "Soil moisture was not measured, so the water store is calculated, not observed."], "rp.lim.ask": ["Типові значення замість ваших: {list}.", "Typical values instead of yours: {list}."],
+    "rp.lim.demo": ["Погода: типовий клімат найближчої точки, а не погода цього поля. Дати й суми орієнтовні.", "Weather: typical climate of the nearest point, not this field. Dates and totals are indicative."], "rp.lim.yield": ["Урожай — модельна оцінка. Вона враховує воду, тепло й мороз, але не хвороби, бур'яни та живлення.", "Yield is a model estimate. It accounts for water, warmth and frost, but not for disease, weeds or nutrition."],
+    "rp.lim.agro": ["Звіт допомагає вирішити, але не замінює огляд поля.", "The report supports a decision but does not replace looking at the field."], "rp.gh.week": ["Тиждень від {d}", "Week from {d}"],
+  });
+  /* графік поза екраном: світлі кольори незалежно від теми, розмір — під аркуш */
+  function offChart(config, w = 1030, h = 340) {
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    const o = config.options = Object.assign({ responsive: false, animation: false, devicePixelRatio: 2 }, config.options);
+    o.plugins = { legend: { position: "bottom", labels: { color: "#1f2a24", boxWidth: 16, font: { size: 15 } } } };
+    for (const ax of Object.values(o.scales)) { ax.ticks = { color: "#445", font: { size: 14 }, maxRotation: 0, ...(ax.ticks || {}) }; ax.grid = { color: "#e3e6e1", ...(ax.grid || {}) }; if (ax.title) ax.title = { font: { size: 14 }, color: "#445", ...ax.title }; }
+    config.plugins = [{ id: "white", beforeDraw: (ch) => { const g = ch.ctx; g.save(); g.fillStyle = "#fff"; g.fillRect(0, 0, ch.width, ch.height); g.restore(); } }];
+    const ch = new window.Chart(c, config), url = c.toDataURL("image/png"); ch.destroy();
+    return { image: url, width: PAGE_W, margin: [0, 4, 0, 8] };
+  }
+  const facts = (rows) => ({ table: { headerRows: 0, widths: [150, "*"], body: rows.filter((r) => r && r[1] != null && r[1] !== "").map(([k, v]) => [{ text: k.charAt(0).toUpperCase() + k.slice(1), style: "note" }, { text: clean(String(v)), style: "td" }]) }, layout: { hLineWidth: (i, n) => (i === 0 || i === n.table.body.length ? 0 : 0.5), vLineWidth: () => 0, hLineColor: () => "#dde3da", paddingLeft: () => 0, paddingRight: () => 6, paddingTop: () => 3, paddingBottom: () => 3 }, margin: [0, 2, 0, 8] });
+  const keep = (...stack) => ({ stack, unbreakable: true });
+  const h2 = (key) => ({ text: t(key), style: "h2" });
+
+  async function reportContent() {
+    const { api, post, fmt } = T, fid = state.fid;
+    const [S, info, entries, par] = await Promise.all([T.season(), api(`/seasons/${fid}`), api(`/seasons/${fid}/journal`), api(`/seasons/${fid}/params`)]);
+    const ins = await api(`/seasons/${fid}/insights`).catch(() => null);
+    const w = S.water, sm = S.plant.summary, tot = S.totals, plot = info.plot, mm = (v) => `${fmt(v, 0)} ${t("unit.mm")}`, active = entries.filter((e) => e.status === "active");
+    const y = ins && ins.yield && ins.yield.status === "ok" && !sm.perennial ? ins.yield.hybrid : null, fact = active.filter((e) => e.kind === "yield").slice(-1)[0];
+    const range = y ? (y.fresh_t_ha != null ? `${fmt(y.fresh_low, 0)}–${fmt(y.fresh_high, 0)} ${t("unit.tha")}` : `${fmt(y.low, 1)}–${fmt(y.high, 1)} ${t("unit.tha")}`) : null;
+    const out = [{ text: `${T.cropName(info.crop)}, ${plot.name}`, style: "h1" }, { text: `${info.year} · ${t("ov.st." + S.status)} · ${t("pdf.made")} ${stamp()}`, style: "meta" }];
+    // головне
+    out.push(h2("rp.main"));
+    if (S.status === "running") {
+      try { state.advice = state.advice && state.advice.field_id === fid ? state.advice : await post(`/seasons/${fid}/advice`, {}); } catch (_) { /* без поради */ }
+      const r = state.advice;
+      if (r) { const am = r.amount || {}; out.push({ text: t("ov.act." + r.action) + (am.gross_mm ? ": " + t("ov.mm", { mm: fmt(am.gross_mm, 0), l: T.litres(am.gross_mm, info.area_m2 || 0) }) : ""), style: "verdict" }, { ul: (r.reasons || []).slice(0, 3).map((x) => clean(T.reasonText(x))), style: "p" }); }
+    } else if (S.status === "finished") out.push({ text: sm.frost && sm.frost.killed_on ? t("ov.les.frost", { d: T.dateFull(sm.frost.killed_on) }) : t(sm.t_ratio < 0.85 ? "ov.les.dry" : "ov.les.ok", { p: fmt(100 * sm.t_ratio, 0) }), style: "p" });
+    else out.push({ text: t("ov.pro.p"), style: "p" });
+    out.push(facts([[t("rp.crop"), T.cropName(info.crop)], [t("rp.place"), `${plot.lat.toFixed(3)}, ${plot.lon.toFixed(3)}`], [t("rp.area"), info.area_m2 ? `${fmt(info.area_m2, 0)} м²` : null], [t("rp.sow"), T.dateFull(info.sowing_date)], [t("rp.method"), t("method." + info.method)], [t("rp.weather"), T.sourceText(S.weather_source)]]));
+    // вода
+    const labels = w.date.map(T.date), line = (label, data, color, extra = {}) => ({ type: "line", label, data, borderColor: color, backgroundColor: color, borderWidth: 2.2, pointRadius: 0, ...extra });
+    out.push(keep(h2("rp.water"), offChart({ type: "bar", data: { labels, datasets: [line(t("rp.aw"), w.aw_pct.map((v) => Math.min(100, v)), "#2c6e8f"), line(t("rp.thr"), w.taw.map((v, i) => 100 * (1 - w.raw[i] / Math.max(v, 1e-6))), "#b5412f", { borderDash: [6, 5], borderWidth: 1.4 }),
+      { label: t("rp.rain") + ", " + t("unit.mm"), data: w.rain, backgroundColor: "#9fc3d4", yAxisID: "y2" }, { label: t("kind.irrigation") + ", " + t("unit.mm"), data: w.irr, backgroundColor: "#3d8b4a", yAxisID: "y2" }] },
+      options: { scales: { x: { ticks: { maxTicksLimit: 10 }, grid: { display: false } }, y: { min: 0, max: 100 }, y2: { position: "right", min: 0, grid: { display: false }, title: { display: true, text: t("rp.mm") } } } } })),
+      facts([[t("rp.rain"), mm(tot.rain)], [t("rp.irr"), mm(tot.irr) + (tot.irr && info.area_m2 ? ` (${T.litres(tot.irr, info.area_m2)})` : "")], [t("rp.et"), mm(tot.et)], [t("rp.loss"), mm(tot.dp + tot.ro)], [t("rp.stress"), String(sm.stress_days)], [t("rp.tr"), fmt(100 * sm.t_ratio, 0) + "%"]]));
+    // рослина
+    const fr = sm.frost || {};
+    out.push(keep(h2("rp.plant"), offChart({ type: "line", data: { labels, datasets: [line(t("rp.cover"), S.plant.daily.cc.map((v) => 100 * v), "#3d8b4a"), line(t("rp.cover0"), S.plant.daily.cc_pot.map((v) => 100 * v), "#3d8b4a", { borderDash: [6, 5], borderWidth: 1.3 })] },
+      options: { scales: { x: { ticks: { maxTicksLimit: 10 }, grid: { display: false } }, y: { min: 0, max: 100 } } } }, 1030, 280)),
+      facts([[t("rp.stage"), t("stage." + sm.stage)], [t("rp.harvest"), S.harvest_date ? T.dateFull(S.harvest_date) : null], [t("rp.yield"), range], [t("rp.yield_fact"), fact ? `${fmt(fact.payload.t_ha, 1)} ${t("unit.tha")}` : null],
+        [t("rp.frost"), fr.killed_on ? t("ov.al.frost_killed", { d: T.dateFull(fr.killed_on) }) : fr.days ? t("ov.al.frost", { n: String(fr.days) }) : t("rp.frost_no")]]));
+    // теплиця
+    if (S.greenhouse) {
+      const mid = S.status === "running" ? null : w.date[Math.floor(w.date.length / 2)];
+      const g = await post(`/plots/${plot.id}/greenhouse/simulate`, { start: mid, days: 7, field_id: fid }), q = g.summary, c = g.config;
+      out.push(h2("rp.gh"), { text: t("rp.gh.week", { d: T.dateFull(g.start) }), style: "note" },
+        offChart({ type: "line", data: { labels: g.hourly.time.map((x) => T.dateTime(x).slice(0, 5)), datasets: [line(t("gh.ch.in") + ", °C", g.hourly.t, "#b5412f"), line(t("gh.ch.out") + ", °C", g.hourly.t_out, "#8a938f", { borderDash: [6, 5], borderWidth: 1.4 })] }, options: { scales: { x: { ticks: { maxTicksLimit: 8 }, grid: { display: false } }, y: {} } } }, 1030, 280),
+        facts([[t("gh.g.size"), `${fmt(c.length_m, 1)} × ${fmt(c.width_m, 1)} м, ${t("gh.c." + c.cover)}`], [t("gh.ch.t"), `${fmt(q.t_min, 0)}…${fmt(q.t_max, 0)} (${t("gh.k.day")} ${fmt(q.t_day, 0)}, ${t("gh.k.night")} ${fmt(q.t_night, 0)})`], [t("gh.k.rh"), fmt(q.rh_mean, 0) + "%"], [t("gh.k.water"), `${fmt(q.water_l_day, 0)} ${t("unit.l")}`], [t("gh.k.heat"), c.heating ? `${fmt(q.heat_kwh, 0)} ${t("unit.kwh")}` : null]]),
+        g.advice.length ? { ul: g.advice.map((a) => t("gh.a." + a.code, Object.fromEntries(Object.entries(a).map(([k, v]) => [k, typeof v === "number" ? fmt(v, 1) : v])))), style: "p" } : { text: t("gh.a.none"), style: "p" });
+    }
+    // журнал
+    const last = active.slice().sort((a, b) => (a.time < b.time ? 1 : -1)).slice(0, 40);
+    out.push(h2("rp.journal"), last.length ? { table: { headerRows: 1, widths: [90, 110, "*"], body: [["rp.when", "rp.what", "rp.val"].map((k) => ({ text: t(k), style: "th" })), ...last.map((e) => [T.dateTime(e.time), t("kind." + e.kind), clean(T.describeEntry ? T.describeEntry(e) : "")].map((x) => ({ text: x, style: "td" })))] }, layout: "lightHorizontalLines", margin: [0, 2, 0, 6] } : { text: t("rp.no_entries"), style: "p" });
+    if (active.length > last.length) out.push({ text: t("rp.more", { n: String(last.length), m: String(active.length) }), style: "note" });
+    // межі
+    const ask = par.params.filter((p) => p.category === "ask" && (par.mode === "expert" || p.beginner)).map((p) => (T.lang() === "en" ? p.label_en || p.name_en || p.name_uk || p.key : p.name_uk || p.label_uk || p.key)).slice(0, 8);
+    out.push(h2("rp.limits"), { ul: [S.weather_source.kind !== "live" ? t("rp.lim.demo") : null, active.some((e) => e.kind === "sensor") ? null : t("rp.lim.sensor"), ask.length ? t("rp.lim.ask", { list: ask.map((x) => x.charAt(0).toLowerCase() + x.slice(1)).join(", ") }) : null, t("rp.lim.yield"), t("rp.lim.agro")].filter(Boolean), style: "p" });
+    return out;
+  }
+
   T.pdf = {
     async tab(name) {
       name = name || state.tab;
@@ -264,31 +336,17 @@
         });
       } catch (e) { T.say(t("pdf.fail", { e: e.message || e })); }
     },
-    /* повний звіт: підсумок, потім вкладка за вкладкою */
+    /* Звіт по полю складається з даних сезону, а не з копії екрана: висновок, вода, рослина, теплиця, журнал, межі моделі. */
     async report() {
       if (!state.fid) return T.say(t("empty.title"));
-      const order = ["overview", "params", "journal", "irrigation", "water", "plant", "rotation", "network", "calib", "ml"];
-      const back = state.tab;
       try {
-        await load();
-        const title = t("pdf.report_title");
-        const content = await withLight(async () => {
-          const out = [{ text: title, style: "h1" }, { text: `${t("pdf.field")}: ${fieldLine()}   ·   ${t("pdf.made")}: ${stamp()}`, style: "meta" }];
-          const pr = state.progress;
-          if (pr) out.push({ text: t("pdf.path"), style: "h3" }, { ul: pr.steps.map((s) => `${t("path." + s.key)} — ${t(s.done ? "pdf.done_step" : "pdf.todo_step")}`), margin: [0, 0, 0, 6] });
-          out.push({ text: t("pdf.contents"), style: "h3" }, { ol: order.map((n) => t("tab." + n)), margin: [0, 0, 0, 6] });
-          for (const [i, n] of order.entries()) {
-            $("busyText").textContent = t("pdf.busy_tab", { tab: t("tab." + n), i: String(i + 1), n: String(order.length) }); $("busy").hidden = false;
-            await T.openTab(n); await new Promise((r) => setTimeout(r, n === "network" ? 1800 : 800));   // мережа рахується з затримкою
-            out.push({ text: `${i + 1}. ${t("tab." + n)}`, style: "h1", pageBreak: "before" }, { text: t("lead." + n), style: "lead" }, ...(await capture(n)));
-          }
-          return out;
+        await T.busy("pdf.busy", async () => {
+          await load();
+          const content = await reportContent(), sel = $("seasonSel").selectedOptions[0], file = safe(`FieldTwin звіт ${sel ? fieldLine() : ""}`) + ".pdf";
+          window.pdfMake.createPdf(doc(t("pdf.report_title"), content)).download(file);
+          T.say(t("pdf.done", { file }), true);
         });
-        const file = safe(`FieldTwin ${title} ${fieldLine()}`) + ".pdf";
-        window.pdfMake.createPdf(doc(title, content)).download(file);
-        T.say(t("pdf.done", { file }), true);
-      } catch (e) { T.say(t("pdf.fail", { e: e.message || e })); }
-      finally { $("busy").hidden = true; await T.openTab(back); }
+      } catch (e) { T.say(t("pdf.fail", { e: T.errText(e) })); }
     },
   };
 })();

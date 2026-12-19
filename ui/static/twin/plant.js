@@ -5,10 +5,11 @@
   const { $, el, t, api, post, state, fmt } = T;
   let S = null;
   T.L({
+    "p.expert": ["Для фахівців: параметри культури та калібрування", "For specialists: crop parameters and calibration"],
     "p.title": ["Рослина за сезон", "The plant over the season"], "p.cal_on": ["Діє калібрування від {d}.", "Calibration from {d} is active."],
     "p.cal_off": ["Параметри типові (без калібрування).", "Default parameters (no calibration)."],
     "stage.pre": ["до сходів", "before emergence"], "stage.ini": ["початкова", "initial"], "stage.dev": ["розвиток", "development"],
-    "stage.mid": ["середина", "mid-season"], "stage.late": ["пізня", "late"], "stage.post": ["після збирання", "after harvest"],
+    "stage.mid": ["середина", "mid-season"], "stage.late": ["пізня", "late"], "stage.post": ["достигла", "mature"],
     "p.stage": ["фаза (DVS {d})", "stage (DVS {d})"], "p.cc": ["покриття листям", "leaf cover"], "p.lai": ["LAI, м²/м²", "LAI, m²/m²"], "p.bio": ["суха біомаса", "dry biomass"],
     "p.yield_fresh": ["урожай, сира маса (модель)", "yield, fresh mass (model)"], "p.yield_dry": ["урожай, суха маса", "yield, dry mass"],
     "p.perennial": ["урожаю немає (багаторічна)", "no yield (perennial)"], "p.ky": ["FAO-33 через Ky (референт {r} т/га)", "FAO-33 via Ky (reference {r} t/ha)"],
@@ -18,7 +19,7 @@
     "p.ks_exp": ["Стрес розтягнення листя (1 = нема)", "Leaf expansion stress (1 = none)"], "p.cc_axis": ["частка ґрунту під листям", "ground share under leaves"],
     "p.bio_line": ["Суха біомаса, т/га", "Dry biomass, t/ha"], "p.yield_line": ["Урожай (суха маса), т/га", "Yield (dry mass), t/ha"],
     "p.profile": ["Профіль ґрунту і рослина на обраний день", "Soil profile and plant on the chosen day"], "p.day": ["День сезону", "Season day"],
-    "p.before": ["ще до сходів", "before emergence"], "p.top": ["верх {v}%", "top {v}%"], "p.bottom": ["низ {v}%", "bottom {v}%"], "p.roots": ["корені {v} м", "roots {v} m"],
+    "p.before": ["ще до сходів", "before emergence"], "p.top": ["вологість {v}%", "moisture {v}%"], "p.bottom": ["вологість {v}%", "moisture {v}%"], "p.roots": ["корені {v} м", "roots {v} m"],
     "p.line1": ["Доступна вода {aw}% · Ks {ks} · LAI {lai} · висота {h} см", "Available water {aw}% · Ks {ks} · LAI {lai} · height {h} cm"],
     "p.line2": ["опади {r} мм, полив {i} мм, ETo {e} мм за добу", "rain {r} mm, irrigation {i} mm, ETo {e} mm per day"],
     "p.cal": ["Калібрування рослини", "Plant calibration"], "p.cal_btn": ["Калібрувати за журналом", "Calibrate from the journal"],
@@ -53,14 +54,13 @@
       el("div", { class: "stack" },
         el("section", {}, el("h2", {}, t("p.title")), el("p", { class: "source", id: "pSrc", hidden: true }), el("div", { class: "cards", id: "pCards" }), el("div", { id: "phenoBar" }),
           el("div", { id: "pFrost" }),
-          el("div", { class: "chart-box" }, el("canvas", { id: "ccChart" })), el("div", { class: "chart-box" }, el("canvas", { id: "bioChart" }))),
-        el("section", {}, el("h2", {}, t("p.cal")), el("p", { class: "hint" }, t("p.cal_hint")), el("button", { class: "primary", onclick: calibrate }, t("p.cal_btn")),
-          el("div", { id: "pCalOut" }), el("div", { id: "pCalHist" }))),
+          el("div", { class: "chart-box" }, el("canvas", { id: "ccChart" })), el("div", { class: "chart-box" }, el("canvas", { id: "bioChart" })))),
       el("div", { class: "stack" },
         el("section", {}, el("h2", {}, t("p.profile")), T.field("daySlider", t("p.day"), el("input", { id: "daySlider", type: "range", min: 0, max: 0, value: 0, oninput: (e) => { e.target.dataset.touched = "1"; profile(+e.target.value); } })),
-          el("p", { class: "hint", id: "dayLabel" }), el("div", { class: "profile-wrap" }, el("svg", { id: "profileSvg", viewBox: "0 0 360 380", role: "img", "aria-label": t("p.profile") }))),
-        el("section", {}, el("h2", {}, t("p.params")), el("div", { id: "pParams" })),
-        el("section", {}, el("h2", {}, t("p.crop")), el("div", { id: "cropInfo" }))));
+          el("p", { class: "hint", id: "dayLabel" }), el("div", { class: "profile-wrap" }, el("svg", { id: "profileSvg", viewBox: "0 0 360 380", role: "img", "aria-label": t("p.profile") })))),
+      el("section", { class: "full" }, el("details", {}, el("summary", {}, t("p.expert")), el("div", { class: "exp-grid" },
+        el("div", {}, el("h3", {}, t("p.cal")), el("p", { class: "hint" }, t("p.cal_hint")), el("button", { onclick: calibrate }, t("p.cal_btn")), el("div", { id: "pCalOut" }), el("div", { id: "pCalHist" })),
+        el("div", {}, el("h3", {}, t("p.params")), el("div", { id: "pParams" })), el("div", {}, el("h3", {}, t("p.crop")), el("div", { id: "cropInfo" }))))));
   }
 
   async function show() {
@@ -69,10 +69,9 @@
     T.sourceBox($("pSrc"), S.weather_source, p.calibration ? t("p.cal_on", { d: T.date(p.calibration.created_at) }) : t("p.cal_off"));
     T.fill($("pCards"), T.kpi(t("stage." + sm.stage), t("p.stage", { d: fmt(sm.dvs, 2) })), T.kpi(fmt(100 * sm.cc, 0) + "%", t("p.cc")), T.kpi(fmt(sm.lai, 1), t("p.lai")),
       T.kpi(`${fmt(sm.biomass_t_ha, 1)} ${t("unit.tha")}`, t("p.bio")),
-      sm.perennial ? T.kpi("—", t("p.perennial")) : T.kpi(`${fmt(sm.yield_fresh_t_ha ?? sm.yield_dry_t_ha, 1)} ${t("unit.tha")}`, t(sm.yield_fresh_t_ha != null ? "p.yield_fresh" : "p.yield_dry")),
-      sm.ky_yield_t_ha != null ? T.kpi(`${fmt(sm.ky_yield_t_ha, 1)} ${t("unit.tha")}`, t("p.ky", { r: sm.ref_yield_t_ha })) : null,
-      T.kpi(fmt(100 * sm.t_ratio, 0) + "%", t("p.tratio")), T.kpi(`${sm.stress_days} ${t("unit.days")}`, t("p.stress")),
-      sm.heat_days_flowering ? T.kpi(`${sm.heat_days_flowering} ${t("unit.days")}`, t("p.heat")) : null);
+      T.kpi(fmt(100 * sm.t_ratio, 0) + "%", t("p.tratio")), T.kpi(T.days(sm.stress_days), t("p.stress")),
+      S.harvest_date ? T.kpi(T.dateFull(S.harvest_date), t("ov.harvest")) : null,
+      sm.heat_days_flowering ? T.kpi(T.days(sm.heat_days_flowering), t("p.heat")) : null);
     phenoBar(); frostBox(sm);
     const obs = new Array(d.length).fill(null), idx = new Map(d.map((x, i) => [x, i]));
     for (const o of p.obs.cc) { const i = idx.get(o.date); if (i != null) obs[i] = o.cc; }
@@ -109,7 +108,7 @@
   T.L({
     "p.fr.title": ["Мороз", "Frost"], "p.fr.title_multi": ["Мороз, зима і вік насаджень", "Frost, winter and plantation age"],
     "p.fr.thr": ["Листя пошкоджується нижче {a} °C, рослина гине нижче {b} °C.", "Leaves are damaged below {a} °C, the plant dies below {b} °C."],
-    "p.fr.greenhouse": ["Теплиця: зовнішні заморозки на рослини не діють.", "Greenhouse: outdoor frosts do not reach the plants."],
+    "p.fr.greenhouse": ["Ураховано температуру всередині теплиці, а не надворі.", "Based on the temperature inside the greenhouse, not outdoors."],
     "p.fr.none": ["Заморозків, що шкодять культурі, у сезоні не було.", "No damaging frosts in this season."],
     "p.fr.days": ["Діб із пошкодженням морозом: {n}.", "Days with frost damage: {n}."],
     "p.fr.killed": ["Рослини загинули від морозу {d} — далі сезон без росту й урожаю.", "The plants were killed by frost on {d} — no further growth or yield."],

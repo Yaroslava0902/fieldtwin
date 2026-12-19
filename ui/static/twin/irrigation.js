@@ -59,13 +59,13 @@
     "ir.why": ["Чому так", "Why"], "ir.hb_notes": ["Нотатки HydroBrain (українською)", "HydroBrain notes (in Ukrainian)"],
     "ir.traj": ["Дефіцит води на 72 год (медіана і розкид сценаріїв)", "Water deficit over 72 h (median and scenario spread)"],
     "ir.dr": ["Дефіцит, мм", "Deficit, mm"], "ir.raw": ["Поріг стресу", "Stress threshold"], "ir.best": ["Найкращий сценарій", "Best case"], "ir.worst": ["Найгірший сценарій", "Worst case"],
-    "ir.plan": ["План поливів на тиждень", "Irrigation plan for the week"], "ir.start": ["Початок поливу", "Start time"], "ir.members": ["Років клімату (офлайн)", "Climate years (offline)"],
+    "ir.plan": ["План поливів на тиждень", "Irrigation plan for the week"], "ir.start": ["Початок поливу", "Start time"], "ir.members": ["Скільки минулих років узяти", "Past years to use"],
     "ir.plan_hint": ["Правило як у сценарії «за порадою»: щоранку, коли дефіцит дійшов до порогу, — полив до польової вологоємності. Зони вмикаються по черзі.", "Same rule as the “follow advice” scenario: each morning, once the deficit reaches the threshold, refill to field capacity. Zones run one after another."],
     "ir.planned": ["полив", "irrigate"], "ir.possible": ["можливо ({p} років)", "maybe ({p} of years)"], "ir.none": ["без поливу", "no irrigation"],
     "ir.zone_run": ["{zone}: {start}, {min} хв, {m3} м³", "{zone}: {start}, {min} min, {m3} m³"], "ir.field": ["усе поле", "whole field"],
     "ir.totals": ["За тиждень: поливів {n}, {mm} мм, {m3} м³", "This week: {n} irrigations, {mm} mm, {m3} m³"], "ir.energy": [", {kwh} кВт·год ≈ {cost} грн", ", {kwh} kWh ≈ {cost} UAH"],
-    "ir.no_zones": ["Мережу ще не прив'язано: у вкладці «Креслення мережі» прив'яжіть зону до цього сезону — тоді план покаже хвилини, м³ і енергію по зонах.",
-      "No network is linked yet: on the Network drawing tab link a zone to this season — then the plan shows minutes, m³ and energy per zone."],
+    "ir.no_zones": ["Мережу ще не прив'язано: у вкладці «Схема поливу» прив'яжіть зону до цього сезону — тоді план покаже хвилини, м³ і енергію по зонах.",
+      "No network is linked yet: on the Irrigation network tab link a zone to this season — then the plan shows minutes, m³ and energy per zone."],
     "ir.zones": ["Зони: {list}", "Zones: {list}"], "ir.from_params": ["(за витратою з параметрів поля)", "(from the field’s flow rate)"],
     "ir.history": ["Історія поливів і витрата води", "Irrigation history and water use"], "ir.hist_empty": ["Поливів у журналі ще немає.", "No irrigation in the journal yet."],
     "ir.h_date": ["Дата", "Date"], "ir.h_mm": ["Норма, мм", "Depth, mm"], "ir.h_rec": ["Порада, мм", "Advised, mm"], "ir.h_m3": ["Обсяг, м³", "Volume, m³"],
@@ -78,8 +78,8 @@
   /* ---- як у HydroBrain 1.11.2: картка поля, рекомендація, датчик, полив, журнал; плюс план на тиждень та історія ---- */
   T.L({
     "hb.get": ["Отримати рекомендацію", "Get a recommendation"], "hb.computing": ["Рахую…", "Computing…"],
-    "hb.hint": ["Натисніть «Отримати рекомендацію»: HydroBrain порахує, чи поливати зараз, скільки і чому — з погодою на 72 год, станом ґрунту і вашими записами.",
-      "Press “Get a recommendation”: HydroBrain works out whether to irrigate now, how much and why — from the 72-hour weather, the soil state and your entries."],
+    "ir.notyet": ["Сезон ще не почався. Порада з'явиться після сівби; план нижче показує типовий перший тиждень.", "The season has not started. Advice appears after sowing; the plan below shows a typical first week."],
+    "hb.hint": ["Рахую пораду за погодою на 72 години…", "Working out the advice from the 72-hour weather…"],
     "hb.f.sowing": ["сівба", "sowing"], "hb.f.method": ["полив", "irrigation"], "hb.f.soil": ["ґрунт", "soil"], "hb.f.geo": ["порода", "rock"], "hb.f.slope": ["ухил", "slope"],
     "hb.f.area": ["площа", "area"], "hb.f.mmm": ["мм/м", "mm/m"], "hb.warn": ["Зауваження до параметрів поля ({n})", "Notes on the field parameters ({n})"],
     "hb.when.now": ["зараз", "now"], "hb.when.at": ["полити ≈ {t}", "irrigate ≈ {t}"], "hb.when.check": ["перевірити знову через ~{h} год", "check again in ~{h} h"],
@@ -180,8 +180,8 @@
             const a = state.advice && state.advice.field_id === state.fid && state.advice.amount;
             const mm = a && (state.adviceMm ?? a.gross_mm);
             return T.quickEntry("irrigation", mm ? { amount_mm: Math.round(mm * 2) / 2 } : {}, a && a.gross_mm ? { recommended_mm: a.gross_mm } : {});
-          } }, "💧 " + t("hb.i.rec")),
-          el("button", { onclick: () => T.quickEntry("sensor", { depth_cm: 20 }) }, "📏 " + t("hb.s.add")),
+          } }, t("hb.i.rec")),
+          el("button", { onclick: () => T.quickEntry("sensor", { depth_cm: 20 }) }, t("hb.s.add")),
           el("button", { class: "link", onclick: () => T.openTab("journal") }, t("hb.j.all"))),
         el("details", { class: "more" }, el("summary", {}, t("hb.tools")),
           el("p", { class: "hint" }, t("hb.s.hint")),
@@ -202,7 +202,8 @@
     $("hbAsOfBox").hidden = !finished; $("irFinished").hidden = !finished;
     if (!$("irAsOf").value) $("irAsOf").value = defaultAsOf(season);
     await Promise.all([fieldCard(), history().catch(T.fail), plan()]);
-    if (state.advice && state.advice.field_id === state.fid) renderRec(state.advice);
+    if (state.advice && state.advice.field_id === state.fid && !finished) renderRec(state.advice); else if (season.status !== "projection") recommend();
+    else T.fill($("recPanel"), el("p", { class: "hint" }, t("ir.notyet")));
   }
 
   /* ------------------------------------------------------------------ картка поля */
@@ -234,6 +235,7 @@
   }
 
   const reasonText = (x) => { const s = T.t("r." + x.code, x); return s === "r." + x.code ? x.code : s; };
+  T.reasonText = reasonText;
   function headlineText(r) { return en() ? headline(r) : r.headline || headline(r); }
   function headline(r) {
     const a = r.amount || {}, orient = r.orientative;
@@ -375,7 +377,7 @@
             el("div", { class: "hint" }, d.status === "planned" ? t("ir.planned") : t("ir.possible", { p: P(d.share) })),
             el("ul", {}, d.runs.map((x) => el("li", {}, x.error ? `${zoneName(x)}: —` : t("ir.zone_run", { zone: zoneName({ name: x.name }), start: T.hhmm(x.start_h), min: x.minutes, m3: fmt(x.volume_m3, 2) })
               + (x.kwh != null ? `, ${fmt(x.kwh, 2)} ${t("unit.kwh")}` : ""))))]))),
-        tot && tot.events ? el("p", {}, el("b", {}, t("ir.totals", { n: tot.events, mm: fmt(tot.gross_mm, 0), m3: fmt(tot.volume_m3, 2) }) + (tot.kwh != null ? t("ir.energy", { kwh: fmt(tot.kwh, 2), cost: fmt(tot.cost, 2) }) : ""))) : null);
+        tot && tot.events ? el("p", {}, el("b", {}, t("ir.totals", { n: tot.events, mm: fmt(tot.gross_mm, 0), m3: fmt(tot.volume_m3 || tot.gross_mm * ((S.info && S.info.info.area_m2) || 0) / 1000, 1) }) + (tot.kwh != null ? t("ir.energy", { kwh: fmt(tot.kwh, 2), cost: fmt(tot.cost, 2) }) : ""))) : null);
     } catch (e) { T.fill($("plan"), el("p", { class: "hint" }, T.errText(e))); }
   }
 

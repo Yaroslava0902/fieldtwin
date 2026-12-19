@@ -18,6 +18,7 @@
 
 from __future__ import annotations
 
+import math
 from datetime import timedelta
 
 import numpy as np
@@ -241,17 +242,24 @@ def yield_forecast(summary: dict, history: list[dict], crop_id: str) -> dict:
     to_fresh = (fresh / dry) if fresh and dry else None
     # FAO-33 рахує від довідкової товарної (сирої) врожайності — у суху масу через частку сухої речовини
     ky_dry = (ky / to_fresh) if (ky and to_fresh) else None
-    methods = [m for m in (dry, ky_dry) if m is not None and m > 0]
-    base = float(np.mean(methods))
-    spread = (max(methods) - min(methods)) / 2 + 0.10 * base  # розбіжність фізичних методів + 10 % похибки моделі
+    # Це не два вимірювання одного числа, а дві межі: FAO-33 від середньої врожайності — «як зазвичай у нас»,
+    # біомаса × HI — «якби заважали лише вода й погода». Тому середина — геометрична, а розбіжність методів і є діапазоном.
+    # Верхню межу обрізано на 2,5 довідкової врожайності (евристика): вище в полі без інтенсивної технології не буває.
+    ref = summary.get("ref_yield_t_ha")
+    cap = 2.5 * ref / to_fresh if ref and to_fresh else None
+    top = min(dry, cap) if cap else dry
+    methods = [m for m in (top, ky_dry) if m is not None and m > 0]
+    base = float(np.exp(np.mean(np.log(methods))))
     w = np.array([1.0 if h["crop"] == crop_id else 0.5 for h in history])
     rr = np.array([h["ratio"] for h in history], float)
     n0 = 2.0  # «уявні» сезони з відношенням 1: мало даних — поправка обережна
     k = float((np.sum(w * rr) + n0) / (np.sum(w) + n0)) if len(rr) else 1.0
     sd_r = float(np.std(rr, ddof=1)) if len(rr) >= 2 else 0.2
     se_k = sd_r / np.sqrt(np.sum(w) + n0)
-    hyb = base * k
-    half = 1.645 * float(np.sqrt((spread * k) ** 2 + (base * se_k) ** 2))
+    # розбіжність методів важить дедалі менше, що більше власних урожаїв записано; 10 % — похибка самої моделі
+    gap = (math.log(max(methods)) - math.log(min(methods))) / 2 * n0 / (n0 + float(np.sum(w)))
+    half = float(np.sqrt(gap**2 + 0.10**2 + (1.645 * se_k / max(k, 0.2)) ** 2 * (len(rr) > 0)))
+    hyb, low, high = base * k, base * k * math.exp(-half), base * k * math.exp(half)
     conv = (lambda v: round(v * to_fresh, 1)) if to_fresh else (lambda v: None)
     return dict(
         status="ok",
@@ -260,8 +268,8 @@ def yield_forecast(summary: dict, history: list[dict], crop_id: str) -> dict:
         field_factor=round(k, 3),
         n_seasons=len(history),
         history=history,
-        hybrid=dict(dry_t_ha=round(hyb, 2), low=round(max(0.0, hyb - half), 2), high=round(hyb + half, 2),
-                    fresh_t_ha=conv(hyb), fresh_low=conv(max(0.0, hyb - half)), fresh_high=conv(hyb + half)),
+        hybrid=dict(dry_t_ha=round(hyb, 2), low=round(low, 2), high=round(high, 2),
+                    fresh_t_ha=conv(hyb), fresh_low=conv(low), fresh_high=conv(high)),
         stress_days=summary.get("stress_days"),
         t_ratio=summary.get("t_ratio"),
     )

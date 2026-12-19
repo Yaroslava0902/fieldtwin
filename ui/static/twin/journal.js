@@ -21,6 +21,7 @@
   T.L({
     "j.add": ["Додати запис", "Add an entry"], "j.what": ["Що сталося", "What happened"], "j.when": ["Коли", "When"], "j.submit": ["Записати", "Record"],
     "j.group.water": ["Вода", "Water"], "j.group.plant": ["Рослина", "Plant"],
+    "j.data_page": ["Ввести багато записів таблицею", "Enter many records as a table"],
     "kind.irrigation": ["Полив", "Irrigation"], "kind.sensor": ["Датчик вологості", "Moisture sensor"], "kind.rain": ["Дощомір", "Rain gauge"],
     "kind.fertilizer": ["Добрива", "Fertiliser"], "kind.phenology": ["Фаза розвитку", "Growth stage"], "kind.cover": ["Покрив листям", "Leaf cover"],
     "kind.ndvi": ["NDVI", "NDVI"], "kind.height": ["Висота рослин", "Plant height"], "kind.yield": ["Урожай", "Yield"], "kind.note": ["Нотатка", "Note"],
@@ -134,7 +135,7 @@
     main.append(
       el("div", { class: "stack" },
         el("section", {}, el("h2", {}, t("j.add")), form),
-        el("section", {}, el("h2", {}, t("j.import")), T.csvHelp(),
+        el("section", {}, el("h2", {}, t("j.import")), el("p", {}, el("a", { href: "/data" }, t("j.data_page"))), T.csvHelp(),
           T.fileInput("jCsvFile", ".csv,.txt,text/csv", async (f) => { csvText.value = await f.text(); }), csvText,
           el("div", { class: "btns" }, el("button", { onclick: () => csv(true) }, t("j.csv_check")), el("button", { class: "primary", onclick: () => csv(false) }, t("j.csv_import")),
             el("button", { onclick: modis }, t("j.modis"))),

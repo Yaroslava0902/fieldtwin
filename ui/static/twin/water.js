@@ -46,7 +46,7 @@
       T.kpi(`${fmt(tot.rain, 0)} ${t("unit.mm")}`, s.gauge_used ? t("w.gauge", { n: s.gauge_used }) : t("w.rain")),
       T.kpi(`${fmt(tot.irr, 0)} ${t("unit.mm")}`, t("w.irr")), T.kpi(`${fmt(tot.et, 0)} ${t("unit.mm")}`, t("w.et")),
       T.kpi(`${fmt(100 * tot.t / Math.max(tot.tpot, 1e-6), 0)}%`, t("w.tratio")),
-      T.kpi(`${w.ks.filter((k) => k < 0.8).length} ${t("unit.days")}`, t("w.stress")),
+      T.kpi(T.days(w.ks.filter((k) => k < 0.8).length), t("w.stress")),
       T.kpi(`${fmt(tot.dp + tot.ro, 0)} ${t("unit.mm")}`, t("w.losses")), T.kpi(`${fmt(w.aw_pct[w.aw_pct.length - 1], 0)}%`, t("w.aw_now")));
     const thr = w.raw.map((r, i) => 100 * (1 - r / Math.max(w.taw[i], 1e-6)));
     const idx = new Map(w.date.map((d, i) => [d, i])), pts = new Array(w.date.length).fill(null);
@@ -57,7 +57,7 @@
       { type: "line", label: t("w.sensor"), data: pts, showLine: false, pointRadius: 3.5, pointBackgroundColor: c("--soil"), borderColor: c("--soil"), yAxisID: "y" },
       { type: "bar", label: t("w.rain_mm"), data: w.rain, backgroundColor: c("--water") + "66", yAxisID: "y2" },
       { type: "bar", label: t("w.irr_mm"), data: w.irr, backgroundColor: c("--ok") + "aa", yAxisID: "y2" }] },
-      options: { scales: { x: { ticks: { maxTicksLimit: 12 }, grid: { display: false } }, y: { min: 0, max: 110, title: { display: true, text: t("w.aw_axis") } },
+      options: { scales: { x: { ticks: { maxTicksLimit: 12 }, grid: { display: false } }, y: { min: 0, suggestedMax: 100, title: { display: true, text: t("w.aw_axis") } },
         y2: { position: "right", min: 0, suggestedMax: 60, grid: { display: false }, title: { display: true, text: t("w.mm_day") } } } } });
     const sens = s.sensors.filter((x) => x.theta_obs != null);
     $("thetaBox").hidden = !sens.length;
@@ -90,7 +90,7 @@
         return [{ label: t("strat." + s.id), data: a.med, borderColor: col, borderWidth: 2, pointRadius: 0 },
           ...(a.lo.join() !== a.hi.join() ? [{ label: "_lo" + k, data: a.lo, borderWidth: 0, pointRadius: 0, fill: false },
             { label: "_hi" + k, data: a.hi, borderWidth: 0, pointRadius: 0, backgroundColor: col + "22", fill: "-1" }] : [])];
-      }) }, options: { scales: { x: { ticks: { maxTicksLimit: 10 }, grid: { display: false } }, y: { min: 0, max: 110, title: { display: true, text: t("w.aw_axis") } } },
+      }) }, options: { scales: { x: { ticks: { maxTicksLimit: 10 }, grid: { display: false } }, y: { min: 0, suggestedMax: 100, title: { display: true, text: t("w.aw_axis") } } },
         plugins: { legend: { labels: { color: c("--text"), filter: (i) => !i.text.startsWith("_") } } } } });
     } catch (e) { T.fail(e); }
   }

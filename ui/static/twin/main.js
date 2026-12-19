@@ -6,10 +6,14 @@
   T.L({
     "plot.name": ["Назва ділянки", "Plot name"], "plot.lat": ["Широта", "Latitude"], "plot.lon": ["Довгота", "Longitude"],
     "plot.area": ["Площа, м²", "Area, m²"], "plot.created": ["Ділянку створено. Тепер додайте сезон.", "Plot created. Now add a season."],
-    "plot.hint": ["Координати — центр ділянки (з карти). Контур можна намалювати пізніше у вкладці «Карта».", "Coordinates of the plot centre (from a map). You can draw the outline later on the Map tab."],
-    "plot.kind": ["Тип об'єкта", "Object type"], "plot.kind.field": ["🌾 Поле / город", "🌾 Field / garden"],
-    "plot.kind.orchard": ["🍇 Сад / виноградник", "🍇 Orchard / vineyard"], "plot.kind.greenhouse": ["🏠 Теплиця", "🏠 Greenhouse"],
+    "plot.hint": ["або торкніться карти", "or tap the map"],
+    "plot.kind": ["Тип об'єкта", "Object type"], "plot.kind.field": ["Поле / город", "Field / garden"],
+    "plot.kind.orchard": ["Сад / виноградник", "Orchard / vineyard"], "plot.kind.greenhouse": ["Теплиця", "Greenhouse"],
     "plot.farm": ["Господарство", "Farm"], "plot.farm_none": ["— окремо —", "— on its own —"],
+    "plot.new_title": ["Нова ділянка", "New plot"], "plot.def.field": ["Мій город", "My garden"], "plot.def.orchard": ["Мій сад", "My orchard"], "plot.def.greenhouse": ["Моя теплиця", "My greenhouse"],
+    "plot.locate": ["Я зараз тут", "I am here now"], "plot.locate_no": ["Місце недоступне", "Location unavailable"],
+    "plot.cal": ["Типове вікно сівби для вашої широти: {a} – {b}.", "Typical sowing window for your latitude: {a} – {b}."], "plot.cal_gh": ["У плівковій теплиці без обігріву висаджують приблизно {a} – {b}.", "In an unheated film greenhouse plant around {a} – {b}."],
+    "plot.cal_per": ["Багаторічна культура: розрахунок піде від розпускання бруньок у {y} році.", "Perennial crop: the calculation starts at bud break in {y}."],
     "season.year": ["Рік сезону", "Season year"], "season.planting_year": ["Рік посадки", "Planting year"], "season.planting_ph": ["напр. 2019", "e.g. 2019"],
     "cal.title.ok": ["Календар:", "Calendar:"], "cal.title.warn": ["Увага:", "Note:"], "cal.title.error": ["Так не вийде:", "This will not work:"],
     "cal.frost_dates": ["(середні заморозки: останній весняний {a}, перший осінній {b})", "(average frosts: last spring {a}, first autumn {b})"],
@@ -74,12 +78,10 @@
   }
   function renderSelector() {
     const sel = $("seasonSel");
-    if (!state.tree.length) { T.fill(sel, el("option", { value: "" }, t("season.none"))); $("seasonInfo").textContent = ""; return; }
-    T.fill(sel, state.tree.map((p) => el("optgroup", { label: p.name }, p.seasons.length
-      ? p.seasons.map((s) => el("option", { value: s.field_id, selected: s.field_id === state.fid }, T.seasonLabel(s)))
-      : el("option", { value: "plot:" + p.id, selected: !state.fid && state.plotId === p.id }, `(${t("season.no_seasons")})`))));
-    const plot = state.tree.find((p) => p.id === state.plotId);
-    $("seasonInfo").textContent = plot ? `${plot.lat.toFixed(3)}, ${plot.lon.toFixed(3)}` + (plot.area_m2 ? ` · ${T.fmt(plot.area_m2, 0)} м²` : "") : "";
+    if (!state.tree.length) { T.fill(sel, el("option", { value: "" }, t("season.none"))); T.renderNav(); return; }
+    T.fill(sel, state.tree.flatMap((p) => (p.seasons.length ? p.seasons.map((s) => el("option", { value: s.field_id, selected: s.field_id === state.fid }, `${p.name} · ${T.seasonLabel(s)}`))
+      : [el("option", { value: "plot:" + p.id, selected: !state.fid && state.plotId === p.id }, `${p.name} (${t("season.no_seasons")})`)])));
+    T.renderNav();
   }
   T.reloadTree = loadTree;
   $("seasonSel").addEventListener("change", () => {
@@ -92,26 +94,64 @@
     renderSelector(); T.openTab(state.tab);
   });
 
-  $("newPlotBtn").addEventListener("click", async () => {
-    let farms = []; try { farms = await api("/farms"); } catch (_) { /* без господарств */ }
-    const body = el("div", {}, T.field("pName", t("plot.name"), el("input", { id: "pName", required: true })),
-      el("div", { class: "row" }, T.field("pKind", t("plot.kind"), T.select("pKind", T.PLOT_KINDS.map((k) => [k, t("plot.kind." + k)]), "field")),
-        farms.length ? T.field("pFarm", t("plot.farm"), T.select("pFarm", [["", t("plot.farm_none")], ...farms.map((f) => [f.id, f.name])], "")) : null),
-      el("div", { class: "row" }, T.field("pLat", t("plot.lat"), el("input", { id: "pLat", type: "number", step: "any", min: -60, max: 75, value: 49.23, required: true })),
-        T.field("pLon", t("plot.lon"), el("input", { id: "pLon", type: "number", step: "any", min: -180, max: 180, value: 28.47, required: true })),
-        T.field("pArea", t("plot.area"), el("input", { id: "pArea", type: "number", step: "any", min: 1, value: 500 }))),
-      el("p", { class: "hint" }, t("plot.hint")));
-    if (!(await T.dialog(t("plot.new"), body, "create"))) return;
+  /* Нова ділянка разом із першим сезоном — одне вікно: де, що росте, коли посіяно. Дату підказує агрокалендар. */
+  const DEFAULT_CROP = { field: "tomato", orchard: "apple", greenhouse: "cucumber" }, DEFAULT_AREA = { field: 500, orchard: 1000, greenhouse: 72 };
+  T.newPlot = async function (kind = "field") {
+    const body = el("div", {},
+      el("div", { class: "row" }, T.field("pKind", t("plot.kind"), T.select("pKind", T.PLOT_KINDS.map((k) => [k, t("plot.kind." + k)]), kind)), T.field("pName", t("plot.name"), el("input", { id: "pName", required: true, value: t("plot.def." + kind) }))),
+      el("div", { class: "row" }, T.field("pLat", t("plot.lat"), el("input", { id: "pLat", type: "number", step: "any", min: -60, max: 75, value: 49.23, required: true })), T.field("pLon", t("plot.lon"), el("input", { id: "pLon", type: "number", step: "any", min: -180, max: 180, value: 28.47, required: true }))),
+      el("div", { class: "btns" }, el("button", { type: "button", id: "pGeo", onclick: locate }, t("plot.locate")), el("span", { class: "hint" }, t("plot.hint"))),
+      el("div", { id: "pMap", class: "pick-map" }),
+      el("div", { class: "row" }, T.field("pArea", t("plot.area"), el("input", { id: "pArea", type: "number", step: "any", min: 1, value: DEFAULT_AREA[kind], required: true })),
+        T.field("pCrop", t("season.crop"), el("select", { id: "pCrop" }, T.cropOptions(DEFAULT_CROP[kind]))),
+        el("div", { id: "pSowBox" }, T.field("pSow", t("season.sowing"), el("input", { id: "pSow", type: "date" })))),
+      el("p", { class: "cal-hint ok", id: "pCal", "aria-live": "polite" }));
+    const done = T.dialog(t("plot.new_title"), body, "create");
+    body.closest("dialog").classList.add("mid");
+    let map = null, pin = null, per = null, touched = false;
+    const suggest = async () => {
+      try {
+        const c = await api(`/calendar/suggest?crop=${encodeURIComponent($("pCrop").value)}&lat=${+$("pLat").value || 49}&kind=${$("pKind").value}`);
+        per = c.perennial ? c.year : null; $("pSowBox").hidden = c.perennial; $("pSow").required = !c.perennial;
+        if (!touched) $("pSow").value = c.sowing_date;
+        $("pCal").textContent = c.perennial ? t("plot.cal_per", { y: String(c.year) }) : t($("pKind").value === "greenhouse" ? "plot.cal_gh" : "plot.cal", { a: T.dateFull(c.window[0]), b: T.dateFull(c.window[1]) });
+      } catch (_) { $("pCal").textContent = ""; }
+    };
+    const move = () => { if (pin) { pin.setLatLng([+$("pLat").value, +$("pLon").value]); map.panTo(pin.getLatLng()); } };
+    function locate() {
+      if (!navigator.geolocation) return;
+      $("pGeo").disabled = true;
+      navigator.geolocation.getCurrentPosition((g) => { $("pLat").value = g.coords.latitude.toFixed(4); $("pLon").value = g.coords.longitude.toFixed(4); $("pGeo").disabled = false; move(); suggest(); },
+        () => { $("pGeo").disabled = false; $("pGeo").textContent = t("plot.locate_no"); }, { timeout: 10000 });
+    }
+    if (window.L) {
+      map = L.map("pMap").setView([49.23, 28.47], 6); L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
+      pin = L.circleMarker([49.23, 28.47], { radius: 8, color: T.css("--accent"), fillOpacity: .6 }).addTo(map);
+      map.on("click", (e) => { $("pLat").value = e.latlng.lat.toFixed(4); $("pLon").value = e.latlng.wrap().lng.toFixed(4); move(); suggest(); });
+      setTimeout(() => map && map.invalidateSize(), 150);
+    }
+    $("pSow").addEventListener("input", () => { touched = true; });
+    for (const id of ["pLat", "pLon"]) $(id).addEventListener("change", () => { move(); suggest(); });
+    $("pCrop").addEventListener("change", () => { touched = false; suggest(); });
+    $("pKind").addEventListener("change", () => { const k = $("pKind").value; $("pArea").value = DEFAULT_AREA[k]; $("pCrop").value = DEFAULT_CROP[k]; if (T.PLOT_KINDS.some((x) => $("pName").value === t("plot.def." + x))) $("pName").value = t("plot.def." + k); touched = false; suggest(); });
+    suggest();
+    const ok = await done; if (map) map.remove();
+    if (!ok) return;
+    let p = null;
     try {
-      const p = await post("/plots", { name: $("pName").value, lat: +$("pLat").value, lon: +$("pLon").value, area_m2: +$("pArea").value || null,
-        kind: $("pKind").value, farm_id: ($("pFarm") && $("pFarm").value) || null });
-      T.say(t("plot.created"), true); await loadTree("plot:" + p.id); for (const tab of Object.values(T.tabs)) tab.built = false; T.openTab(state.tab);
-    } catch (e) { T.fail(e); }
-  });
+      const season = { crop: $("pCrop").value, sowing_date: per ? null : $("pSow").value, year: per, irrigation_method: "drip", mode: "beginner", inputs: {} };
+      p = await post("/plots", { name: $("pName").value, lat: +$("pLat").value, lon: +$("pLon").value, area_m2: +$("pArea").value, kind: $("pKind").value });
+      const s = await T.busy("busy.new_season", () => post(`/plots/${p.id}/seasons`, season));
+      await loadTree(s.field_id);
+    } catch (e) { T.fail(e); if (p) await loadTree("plot:" + p.id); }
+    T.invalidate(); state.advice = null; for (const tab of Object.values(T.tabs)) tab.built = false;
+    T.openTab(T.isGreenhouse() && state.fid ? "climate" : "overview");
+  };
+  $("newPlotBtn").addEventListener("click", () => T.newPlot());
   /* Новий сезон — як «Нове поле» в HydroBrain: перемикач Новачок / Експерт і форма параметрів за схемою моделі.
      Новачок вводить кілька основних полів, Експерт може задати будь-який параметр; порожнє — автоматично. */
   let schema = null, seasonMode = "beginner";
-  $("newSeasonBtn").addEventListener("click", async () => {
+  T.newSeason = async () => {
     if (!state.tree.length) return T.say(t("season.need_plot"));
     try { schema = schema || await api("/param-schema"); } catch (e) { return T.fail(e); }
     let form = null;
@@ -130,7 +170,7 @@
       el("div", { class: "pf-head" }, T.field("sPlot", t("season.plot"), T.select("sPlot", state.tree.map((p) => [p.id, p.name]), state.plotId)), seg),
       hint,
       el("div", { class: "row" }, T.field("sCrop", t("season.crop"), el("select", { id: "sCrop" }, T.cropOptions("tomato"))),
-        el("div", { id: "sDateBox" }, T.field("sSow", t("season.sowing"), el("input", { id: "sSow", type: "date", value: new Date().getFullYear() + "-05-15", required: true }))),
+        el("div", { id: "sDateBox" }, T.field("sSow", t("season.sowing"), el("input", { id: "sSow", type: "date", required: true }))),
         el("div", { id: "sPerBox", hidden: true, class: "row" },
           T.field("sYear", t("season.year"), el("input", { id: "sYear", type: "number", min: 1990, max: 2100, value: new Date().getFullYear() })),
           T.field("sPlant", t("season.planting_year"), el("input", { id: "sPlant", type: "number", min: 1900, max: 2100, placeholder: t("season.planting_ph") }))),
@@ -140,6 +180,11 @@
     const done = T.dialog(t("season.new"), body, "create");
     setMode(seasonMode);
     // агрокалендар наживо: чи має сенс дата для цієї культури на цій ділянці
+    const suggest = async () => {       // дата за агрокалендарем: цього року, якщо вікно не минуло, інакше наступного
+      const p = state.tree.find((x) => x.id === $("sPlot").value) || {};
+      try { const c = await api(`/calendar/suggest?crop=${encodeURIComponent($("sCrop").value)}&lat=${p.lat}&kind=${p.kind || "field"}`); $("sSow").value = c.sowing_date; $("sYear").value = c.year; } catch (_) { /* дату вкаже користувач */ }
+      checkCal();
+    };
     const perennial = (id) => (T.state.crops.find((c) => c.id === id) || {}).perennial;
     let calTimer = null;
     const checkCal = () => {
@@ -160,8 +205,8 @@
       }, 250);
     };
     for (const id of ["sCrop", "sSow", "sPlot", "sYear"]) $(id).addEventListener("input", checkCal);
-    $("sCrop").addEventListener("change", checkCal); $("sPlot").addEventListener("change", checkCal);
-    checkCal();
+    $("sCrop").addEventListener("change", suggest); $("sPlot").addEventListener("change", suggest);
+    suggest();
     if (!(await done)) return;
     try {
       const per = perennial($("sCrop").value);
@@ -171,9 +216,9 @@
       const s = await T.busy("busy.new_season", () => post(`/plots/${plotId}/seasons`, req));
       T.say(t("season.created"), true); await loadTree(s.field_id); T.invalidate(); for (const tab of Object.values(T.tabs)) tab.built = false; T.openTab(state.tab);
     } catch (e) { T.fail(e); }
-  });
-  $("pdfTabBtn").addEventListener("click", () => T.pdf.tab(state.tab));
-  $("pdfReportBtn").addEventListener("click", () => T.pdf.report());
+  };
+  $("newSeasonBtn").addEventListener("click", T.newSeason);
+  $("pdfBtn").addEventListener("click", () => (["network", "guide"].includes(state.tab) ? T.pdf.tab(state.tab) : T.pdf.report()));
 
   window.addEventListener("DOMContentLoaded", async () => {
     translateShell();
@@ -184,7 +229,7 @@
       T.openTab(tab);
       // прийшли зі сторінки «Мої поля» з наміром створити ділянку / сезон
       let want = null; try { want = localStorage.getItem("twin-intent"); localStorage.removeItem("twin-intent"); } catch (_) { /* ok */ }
-      if (want === "plot") $("newPlotBtn").click(); else if (want === "season") $("newSeasonBtn").click();
+      if (want && want.startsWith("plot")) T.newPlot(want.split(":")[1] || "field"); else if (want === "season") T.newSeason();
     } catch (e) {
       T.fail(e);
       T.fill($("tabs"), el("main", { class: "tab" }, el("section", { class: "full empty-state" }, el("h2", {}, t("conn.title")),

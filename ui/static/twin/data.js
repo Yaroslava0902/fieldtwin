@@ -339,7 +339,7 @@
         T.select("fFilter", [["irrigation", t("data.rec.filter.irr")], ["all", t("data.rec.filter.all")]], S.filter),
         el("label", { style: "display:flex;gap:.4rem;align-items:center;margin:0" }, el("input", { id: "fVoided", type: "checkbox", style: "width:auto", checked: S.voided }), t("data.rec.voided"))),
       el("ul", { class: "entries", id: "entries" }),
-      el("p", { style: "margin-top:.8rem" }, el("button", { class: "primary", onclick: () => { try { localStorage.setItem("twin-tab", "irrigation"); } catch (_) { /* ok */ } location.href = "/"; } }, t("data.go"))));
+      el("p", { style: "margin-top:.8rem" }, el("button", { class: "primary", onclick: () => { try { localStorage.setItem("twin-tab", "irrigation"); } catch (_) { /* ok */ } location.href = "/twin"; } }, t("data.go"))));
     T.fill(page, el("div", { class: "col" }, irr, other, imp), el("div", { class: "col" }, records));
     irrFields(); otherFields(); renderRecords();
     $("oKind").addEventListener("change", () => { S.otherKind = $("oKind").value; otherFields(); });

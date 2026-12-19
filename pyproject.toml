@@ -1,6 +1,6 @@
 [project]
 name = "agrozone"
-version = "2.1.0"
+version = "2.2.0"
 description = "FieldTwin: цифровий двійник поля (полив HydroBrain, креслення мережі, сівозміна)"
 requires-python = ">=3.10"
 

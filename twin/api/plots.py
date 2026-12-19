@@ -109,6 +109,12 @@ def calendar_check(crop: str, sowing_date: str, plot_id: str):
     return twin().fields.check_sowing(plot_id, crop, sowing_date)
 
 
+@router.get("/calendar/suggest")
+def calendar_suggest(crop: str, lat: float, kind: str = "field"):
+    """Найближча слушна дата сівби: цього року, якщо вікно ще не минуло, інакше — наступного."""
+    return twin().fields.suggest_sowing(crop, lat, kind)
+
+
 @router.get("/calendar/{crop}")
 def calendar_info(crop: str, plot_id: str, year: int):
     return twin().fields.calendar(plot_id, crop, year)

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FieldTwin — сівозміни, що адаптуються</title>
-<meta name="description" content="FieldTwin: crop-rotation decision support with NASA Earth observations">
+<title>AgroZone — сівозміни, що адаптуються</title>
+<meta name="description" content="AgroZone: crop-rotation decision support with NASA Earth observations">
 <link rel="icon" type="image/svg+xml" href="/static/img/logo.svg">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="/static/css/base.css">
@@ -19,19 +19,17 @@
   })();
 </script>
 </head>
-<body>
+<body data-project="agrozone">
 
 <header class="topbar">
-  <a class="brand" href="/" aria-label="FieldTwin">
+  <a class="brand" href="/" aria-label="FieldTwin" data-home>
     <img src="/static/img/logo.svg" alt="" aria-hidden="true">
     <span><b>FieldTwin</b><small data-i18n="brand.rotation">Аналіз сівозміни</small></span>
   </a>
-  <nav class="topnav" aria-label="Sections">
-    <button type="button" data-view="app" class="on" data-i18n="nav.app">Аналіз</button>
-    <button type="button" data-view="guide" data-i18n="nav.guide">Довідка</button>
-    <a href="/" data-i18n="nav.twin">Двійник поля</a>
-    <a href="/fields" data-i18n="nav.fields">Мої поля</a>
-    <a href="/data" data-i18n="nav.data">Мої дані поливу</a>
+  <nav class="topnav" aria-label="FieldTwin">
+    <a href="/twin" data-i18n="nav.twin"></a>
+    <a href="/agrozone" class="on" data-i18n="nav.agrozone"></a>
+    <a href="/hydrobrain">HydroBrain</a>
   </nav>
   <div class="top-actions">
     <div class="seg seg-sm" role="group" aria-label="Mode" id="uxMode">
@@ -49,12 +47,15 @@
   </div>
 </header>
 
+<nav class="pagebar" aria-label="AgroZone"><button type="button" data-view="app" class="on" data-i18n="nav.app"></button><button type="button" data-view="guide" data-i18n="nav.guide"></button></nav>
+
 <section class="hero app-view" id="top">
   <div class="hero-inner">
     <p class="eyebrow" data-i18n="hero.eyebrow">NASA Space Apps 2026 · Field Shift</p>
     <h1 data-i18n="hero.title">Сівозміни, що адаптуються</h1>
     <p class="lead" data-i18n="hero.lead">Оберіть своє поле — інструмент прожене поточну сівозміну й три альтернативи через 40+ років погоди NASA і покаже, що вони дають воді, ґрунту, азоту й доходу в типовий і поганий рік.</p>
     <a href="#wizard" class="btn btn-primary btn-lg" data-i18n="hero.cta">Почати з поля</a>
+    <p class="hero-team"><b data-i18n="az.team"></b> Yaroslava Stetsenko · Mykhailo Ivantsov · Alina Shevchenko</p>
   </div>
 </section>
 
@@ -143,7 +144,7 @@
     <!-- STEP 3: business objective + hard limits -->
     <div class="step hidden" data-step="3">
       <h2 data-i18n="s3.title">Яка ваша бізнес-ціль?</h2>
-      <p class="hint" data-i18n="s3.hint">Оберіть, який резуль має бути головним. FieldTwin автоматично врахує дохідність, ризики, воду та стан ґрунту.</p>
+      <p class="hint" data-i18n="s3.hint">Оберіть, який результат має бути головним. AgroZone автоматично врахує дохідність, ризики, воду та стан ґрунту.</p>
       <div class="strategy-box">
         <label><span data-i18n="s3.strategy">Стратегія оцінювання</span>
           <select id="goalPreset">
@@ -404,46 +405,20 @@
 <footer class="footer">
   <div class="footer-inner">
     <div class="footer-main">
-      <div class="footer-brand">
-        <a class="footer-logo" href="#top" aria-label="FieldTwin">
-          <img src="/static/img/logo.svg" alt="" aria-hidden="true">
-          <span>FieldTwin</span>
-        </a>
-        <p data-i18n="f.tagline">Обґрунтовані рішення для стійких сівозмін.</p>
-        <span class="footer-challenge">NASA Space Apps Challenge 2026</span>
-      </div>
-      <div class="footer-section">
-        <h2 data-i18n="f.project">Про проєкт</h2>
-        <p><span data-i18n="f.created">Створено</span> <b>Team FieldTwin</b></p>
-        <p data-i18n="f.disclaimer">Інструмент підтримує, але не замінює рішення фермера, огляд поля чи консультацію агронома.</p>
-      </div>
-      <div class="footer-section footer-hb">
-        <h2><a href="/hydrobrain">HydroBrain →</a></h2>
-        <p data-i18n="f.hb">Ядро поливу HydroBrain створено на Lviv Data Science Summer School 2026.</p>
-        
-        <p class="team">Alina Shevchenko · Yaroslava Stetsenko · Maksym Klymenko · Yaroslav Dzuibenko · Ruslan Korytich · Maryna Bondarenko</p>
-      </div>
-      <div class="footer-section" id="footerSources">
-        <h2 data-i18n="f.sources">Джерела даних</h2>
-        <p>NASA POWER <span data-i18n="f.sourceWeather">щоденна погода</span></p>
-        <p>ISRIC SoilGrids <span data-i18n="f.sourceSoil">властивості ґрунту</span></p>
-        <p>Open-Meteo <span data-i18n="f.sourceTerrain">рельєф Copernicus DEM</span></p>
-        <p>NASA ORNL DAAC <span data-i18n="f.sourceModis">MODIS NDVI/EVI, додаткова перевірка</span></p>
-        <div id="footerUsedSources" class="hidden">
-          <p><b data-i18n="f.usedSources">У цьому розрахунку:</b></p>
-          <div id="footerSourcesList"></div>
-        </div>
-      </div>
+      <div class="footer-section"><h2 data-i18n="f.project"></h2><p><b>AgroZone</b> · NASA Space Apps Challenge 2026</p><p class="team">Yaroslava Stetsenko · Mykhailo Ivantsov · Alina Shevchenko</p></div>
+      <div class="footer-section"><h2 data-i18n="f.projects"></h2><p><a href="/twin" data-i18n="nav.twin"></a></p><p><a href="/agrozone" data-i18n="nav.agrozone"></a></p><p><a href="/hydrobrain">HydroBrain</a></p></div>
+      <div class="footer-section" id="footerSources"><h2 data-i18n="f.sources"></h2><p>NASA POWER · NASA ORNL DAAC MODIS</p><p>ISRIC SoilGrids · Copernicus DEM (Open-Meteo)</p><div id="footerUsedSources" class="hidden"><p><b data-i18n="f.usedSources"></b></p><div id="footerSourcesList"></div></div></div>
     </div>
     <div class="footer-meta">
-      <p class="credits">Leaflet · Chart.js · © OpenStreetMap · Esri World Imagery · <a href="https://bootstrapmade.com/" rel="noopener" target="_blank">BootstrapMade</a></p>
+      <p data-i18n="f.disclaimer"></p>
+      <p class="credits">Leaflet · Chart.js · three.js · © OpenStreetMap · <a href="https://bootstrapmade.com/" rel="noopener" target="_blank">BootstrapMade</a></p>
     </div>
   </div>
 </footer>
 
 <script src="/vendor/leaflet/leaflet.js"></script>
 <script src="/vendor/chartjs/chart.umd.min.js"></script>
-<script src="/static/report.js?v=2.1.0"></script>
-<script src="/static/app.js?v=2.1.0"></script>
+<script src="/static/report.js?v=2.2.0"></script>
+<script src="/static/app.js?v=2.2.0"></script>
 </body>
 </html>

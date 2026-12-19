@@ -37,7 +37,7 @@
 
   function openSeason(fid, tab) {
     try { localStorage.setItem("twin-season", fid); if (tab) localStorage.setItem("twin-tab", tab); } catch (_) { /* ok */ }
-    location.href = "/";
+    location.href = "/twin";
   }
   async function confirmText(title, text, ok = "fl.delete") { return T.dialog(title, el("p", {}, text), ok); }
   async function ask(title, label, value, type = "text") {
@@ -77,7 +77,7 @@
     try {
       const per = (T.state.crops.find((c) => c.id === last.crop) || {}).perennial;
       const body = per ? { crop: last.crop, year: last.year + 1, planting_year: last.meta && last.meta.planting_year }
-        : { crop: last.crop, sowing_date: `${last.year + 1}-05-10` };
+        : { crop: last.crop, sowing_date: (await api(`/calendar/suggest?crop=${encodeURIComponent(last.crop)}&lat=${p.lat}&kind=${p.kind || "field"}`)).sowing_date.replace(/^\d+/, String(last.year + 1)) };
       const s = await T.busy("busy.new_season", () => post(`/plots/${p.id}/seasons`, body));
       T.say(t("fl.saved"), true); S.cur = s.field_id; load();
     } catch (e) { T.fail(e); }
@@ -99,8 +99,8 @@
       el("div", { class: "row" }, T.field("kind_" + p.id, t("fl.kind"), kindSel), T.field("farm_" + p.id, t("fl.farm"), farmSel)),
       p.seasons.length ? el("ul", { class: "fl-seasons" }, p.seasons.slice().reverse().map((s) => seasonRow(p, s))) : el("p", { class: "hint" }, t("fl.no_seasons")),
       el("div", { class: "row-actions" },
-        p.seasons.length ? el("button", { onclick: () => nextYear(p) }, t("fl.next_year") + (per ? "" : " (10.05)")) : null,
-        el("button", { onclick: () => { try { localStorage.setItem("twin-season", "plot:" + p.id); localStorage.setItem("twin-intent", "season"); } catch (_) { /* ok */ } location.href = "/"; } }, t("fl.add_season")),
+        p.seasons.length ? el("button", { onclick: () => nextYear(p) }, t("fl.next_year")) : null,
+        el("button", { onclick: () => { try { localStorage.setItem("twin-season", "plot:" + p.id); localStorage.setItem("twin-intent", "season"); } catch (_) { /* ok */ } location.href = "/twin"; } }, t("fl.add_season")),
         el("button", { onclick: async () => {
           const v = await ask(t("fl.rename"), t("fl.plot_name"), p.name); if (!v) return;
           try { await api(`/plots/${p.id}`, { method: "PATCH", body: { name: v } }); T.say(t("fl.saved"), true); load(); } catch (e) { T.fail(e); }
@@ -156,7 +156,7 @@
   function render() {
     const page = $("page");
     const bar = el("div", { class: "fl-bar" },
-      el("a", { class: "btn btn-primary", href: "/", onclick: () => { try { localStorage.setItem("twin-intent", "plot"); } catch (_) { /* ok */ } } }, t("fl.new_plot")),
+      el("a", { class: "btn btn-primary", href: "/twin", onclick: () => { try { localStorage.setItem("twin-intent", "plot"); } catch (_) { /* ok */ } } }, t("fl.new_plot")),
       el("button", { onclick: async () => {
         const v = await ask(t("fl.new_farm"), t("fl.farm_name"), ""); if (v == null) return;
         try { await post("/farms", { name: v, data: { capacity_m3_h: 3, hours: "5-10, 18-22" } }); load(); } catch (e) { T.fail(e); }
@@ -189,10 +189,10 @@
   });
   // підписи, яких немає на цій сторінці (визначені в main.js / overview.js двійника)
   T.L({
-    "plot.kind.field": ["🌾 Поле / город", "🌾 Field / garden"], "plot.kind.orchard": ["🍇 Сад / виноградник", "🍇 Orchard / vineyard"],
-    "plot.kind.greenhouse": ["🏠 Теплиця", "🏠 Greenhouse"], "busy.new_season": ["Створюю сезон…", "Creating the season…"],
+    "plot.kind.field": ["Поле / город", "Field / garden"], "plot.kind.orchard": ["Сад / виноградник", "Orchard / vineyard"],
+    "plot.kind.greenhouse": ["Теплиця", "Greenhouse"], "busy.new_season": ["Створюю сезон…", "Creating the season…"],
     "busy.advice": ["Рахую…", "Computing…"],
     "ov.act.irrigate_now": ["Поливати зараз", "Irrigate now"], "ov.act.postpone": ["Відкласти", "Postpone"],
-    "ov.act.no_irrigation": ["Не поливати", "Do not irrigate"], "ov.act.measure": ["Спершу виміряйте", "Measure first"],
+    "ov.act.skip": ["Не поливати", "Do not irrigate"], "ov.act.measure": ["Спершу виміряйте", "Measure first"],
   });
 })();

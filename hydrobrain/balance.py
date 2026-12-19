@@ -88,7 +88,7 @@ class WaterBalanceEngine:
     def __init__(self, P: dict):
         """P — розв'язані параметри поля (див. params.resolve)."""
         self.P = P
-        self.crop = dict(CROPS[P["crop"]])
+        self.crop = dict(CROPS[P["crop"]], dvs_speed=float(P.get("dvs_speed") or 1.0))
         if P.get("kc_mid_override"):
             self.crop["kcb_mid"] = float(P["kc_mid_override"])
         if P.get("zr_max_override"):

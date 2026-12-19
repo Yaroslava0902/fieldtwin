@@ -63,7 +63,7 @@
       [tr("Кліматичний сценарій", "Climate scenario"), `${tr("Опади", "Rainfall")}: ${num(scenario.precip_delta_pct || 0)}%; ${tr("температура", "temperature")}: +${num(scenario.temp_delta_c || 0)} °C`],
     ];
     const content = [
-      { text: "FieldTwin", fontSize: 23, bold: true, color: "#17653a", margin: [0, 0, 0, 5] },
+      { text: "AgroZone", fontSize: 23, bold: true, color: "#17653a", margin: [0, 0, 0, 5] },
       { text: tr("Звіт про сівозміни", "Crop rotation report"), fontSize: 15, margin: [0, 0, 0, 5] },
       { text: new Date(snapshot.createdAt).toLocaleString(uk ? "uk-UA" : "en-GB"), style: "muted" },
       heading(tr("Введені дані", "Your inputs")), pair(inputRows),
@@ -128,10 +128,10 @@
     const safeText = (value) => typeof value === "string" ? value.replace(/→/g, "->").replace(/✓/g, "[+]")
       : Array.isArray(value) ? value.map(safeText)
       : value && typeof value === "object" ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, safeText(v)])) : value;
-    return { pageSize: "A4", pageMargins: [36, 36, 36, 38], info: { title: tr("FieldTwin · Звіт про сівозміни", "FieldTwin · Crop rotation report"), author: "FieldTwin" },
+    return { pageSize: "A4", pageMargins: [36, 36, 36, 38], info: { title: tr("AgroZone · Звіт про сівозміни", "AgroZone · Crop rotation report"), author: "AgroZone" },
       defaultStyle: { font: "Roboto", fontSize: 9, color: "#24352a", lineHeight: 1.15 },
       styles: { heading: { fontSize: 13, bold: true, color: "#17653a", margin: [0, 10, 0, 8] }, muted: { fontSize: 8, color: "#67746b" } },
-      footer: (page, pages) => ({ text: `FieldTwin  ·  ${page} / ${pages}`, alignment: "right", margin: [36, 10, 36, 0], fontSize: 8, color: "#67746b" }),
+      footer: (page, pages) => ({ text: `AgroZone  ·  ${page} / ${pages}`, alignment: "right", margin: [36, 10, 36, 0], fontSize: 8, color: "#67746b" }),
       pageBreakBefore: (node, following) => node.style === "heading" && !following.length,
       content: safeText(content) };
   }

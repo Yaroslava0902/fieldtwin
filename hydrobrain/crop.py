@@ -44,7 +44,8 @@ def development_series(times_utc, temps_c, sowing: datetime, crop: dict, mode="t
         return np.clip(dvs, 0.0, 1.2)
     tb, to, tc = crop["t_card"]
     f_typ = float(beta_rate(crop["t_typ"], tb, to, tc))
-    rate_h = beta_rate(temps_c, tb, to, tc) / (24.0 * total * max(f_typ, 1e-3))
+    # dvs_speed — поправка на сорт, районований для місцевого клімату (двійник; без неї — 1)
+    rate_h = beta_rate(temps_c, tb, to, tc) * float(crop.get("dvs_speed") or 1.0) / (24.0 * total * max(f_typ, 1e-3))
     cur = 0.0 if dvs0 is None else float(dvs0)
     for i, tt in enumerate(times_utc):
         if tt <= sowing:
