@@ -80,3 +80,11 @@ def test_all_pages_share_template(client):
         assert "/static/css/base.css" in html, page
     css = client.get("/static/css/base.css").text
     assert ".hero {" in css and ".footer {" in css
+
+
+def test_page_and_server_versions_match(client):
+    from agrozone import __version__
+
+    core = client.get("/static/twin/core.js").text
+    assert f'T.VERSION = "{__version__}"' in core  # інакше кожен відвідувач бачив би «Сайт оновився»
+    assert client.get("/api/twin/session").headers["X-FieldTwin"] == __version__

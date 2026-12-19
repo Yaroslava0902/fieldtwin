@@ -61,7 +61,10 @@ def register(app: FastAPI, unavailable: tuple[type[Exception], ...], need_browse
 
         @app.exception_handler(need_browser)
         async def weather_needed(_: Request, exc: Exception):
-            body = _body("Погоду має принести браузер: GET /api/twin/weather/pending", "weather_needed")
+            # нова сторінка цього тексту не показує: вона приносить погоду (GET /weather/pending) і повторює запит;
+            # побачить його лише той, у кого відкрито сторінку з попередньої версії
+            body = _body("Сайт оновився, а ця сторінка ще стара. Оновіть її (Ctrl+F5 або потягніть вниз на телефоні).",
+                         "weather_needed")
             return JSONResponse(body, status_code=425)
 
     for exc_type in unavailable:

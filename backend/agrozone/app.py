@@ -54,6 +54,7 @@ class SessionMiddleware:
             if message["type"] == "http.response.start":
                 headers = MutableHeaders(scope=message)
                 headers["Cache-Control"] = "no-store"
+                headers["X-FieldTwin"] = __version__  # сторінка звіряє зі своєю версією і пропонує оновитися
                 twin = deps._override or ctx["twin"]
                 if twin is not None and twin.brain.sources.pending():
                     headers["X-Weather-Needed"] = "1"
