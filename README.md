@@ -1,10 +1,11 @@
 # FieldTwin
 
-Версія **2.3.0**. Некомерційний університетський проєкт. Три окремі проєкти під одним дахом:
+Версія **2.4.0**. Некомерційний університетський проєкт. Три окремі проєкти під одним дахом:
 
 | Сторінка | Що це | Хто |
 |---|---|---|
 | `/twin` | **Цифровий двійник** поля, саду чи теплиці: вода, ріст, мікроклімат, порада на сьогодні | Yaroslava Stetsenko |
+| `/greenhouse` | **Теплиця наживо**, частина двійника: 3D-теплиця, повзунки, клімат усередині перераховується одразу | Yaroslava Stetsenko |
 | `/agrozone` | **AgroZone**: порівняння сівозмін на 40+ роках погоди NASA (NASA Space Apps Challenge 2026) | Yaroslava Stetsenko, Mykhailo Ivantsov, Alina Shevchenko |
 | `/hydrobrain` | **HydroBrain**: ядро поради поливу, порада однією формою (Lviv Data Science Summer School 2026) | Alina Shevchenko, Yaroslava Stetsenko, Maksym Klymenko, Yaroslav Dzuibenko, Ruslan Korytich, Maryna Bondarenko |
 

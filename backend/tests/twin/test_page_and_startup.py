@@ -19,9 +19,9 @@ def test_journal_links_to_data_page(client):
 
 
 def test_three_projects_are_separate_and_credited(client):
-    for page in ("/", "/twin", "/agrozone", "/hydrobrain", "/fields", "/data"):
+    for page in ("/", "/twin", "/agrozone", "/hydrobrain", "/fields", "/data", "/greenhouse"):
         html = client.get(page).text
-        assert all(f'href="{u}"' in html for u in ("/twin", "/agrozone", "/hydrobrain")), page
+        assert all(f'href="{u}"' in html for u in ("/twin", "/greenhouse", "/agrozone", "/hydrobrain")), page
     agrozone = client.get("/agrozone").text
     assert "Mykhailo Ivantsov" in agrozone and "NASA Space Apps" in agrozone
     assert "Mykhailo Ivantsov" not in client.get("/hydrobrain").text

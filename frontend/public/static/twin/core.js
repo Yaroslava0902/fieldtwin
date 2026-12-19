@@ -351,7 +351,7 @@ T.heroFor = function (name) {
 
 /* ---------------------------------------------------------------- спільні рядки */
 T.L({
-  "brand.twin": ["Цифровий двійник поля", "Digital field twin"], "nav.twin": ["Цифровий двійник", "Digital twin"], "nav.agrozone": ["Сівозміна · AgroZone", "Crop rotation · AgroZone"], "f.projects": ["Три проєкти", "Three projects"],
+  "brand.twin": ["Цифровий двійник поля", "Digital field twin"], "nav.twin": ["Цифровий двійник", "Digital twin"], "nav.greenhouse": ["Теплиця", "Greenhouse"], "nav.agrozone": ["Сівозміна · AgroZone", "Crop rotation · AgroZone"], "f.projects": ["Три проєкти", "Three projects"],
   "nav.rotation": ["Аналіз сівозміни", "Crop-rotation analysis"], theme: ["Тема", "Theme"],
   ok: ["Гаразд", "OK"], cancel: ["Скасувати", "Cancel"], save: ["Зберегти", "Save"], delete: ["Видалити", "Delete"], create: ["Створити", "Create"],
   "tab.journal": ["Журнал", "Journal"], "tab.irrigation": ["Полив", "Irrigation"], "tab.water": ["Вода і сценарії", "Water & scenarios"],

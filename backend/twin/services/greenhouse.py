@@ -70,6 +70,10 @@ class GreenhouseService:
             keys = ("t", "t_out", "rh", "rh_out", "vpd", "vent", "ach", "heat", "fog", "g_in", "etc", "cond", "t_soil")
             out["hourly"] = {k: [round(float(v), 3) for v in r[k]] for k in keys}
             out["hourly"]["time"] = [t.isoformat() for t in r["times"]]
+            # надворі + Kc: з цього браузер сам перераховує тиждень, поки користувач крутить повзунки
+            kcs = [float(kc)] * len(r["times"]) if isinstance(kc, float) else [float(v) for v in kc]
+            outdoor = dict(t=r["t_out"], rh=r["rh_out"], wind=wx["wind_speed_10m"], g=r["g_out"], kc=kcs)
+            out["outdoor"] = {k: [round(float(v), 4) for v in a] for k, a in outdoor.items()}
         return out
 
     def _weather(self, plot, t0, t1):

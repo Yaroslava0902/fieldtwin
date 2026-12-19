@@ -96,6 +96,7 @@
 
   /* Нова ділянка разом із першим сезоном — одне вікно: де, що росте, коли посіяно. Дату підказує агрокалендар. */
   const DEFAULT_CROP = { field: "tomato", orchard: "apple", greenhouse: "cucumber" }, DEFAULT_AREA = { field: 500, orchard: 1000, greenhouse: 72 };
+  { const d = T.gh.draft.get(); if (d) DEFAULT_AREA.greenhouse = +(d.length_m * d.width_m).toFixed(1); }   // розміри з пробної теплиці
   T.newPlot = async function (kind = "field") {
     const body = el("div", {},
       el("div", { class: "row" }, T.field("pKind", t("plot.kind"), T.select("pKind", T.PLOT_KINDS.map((k) => [k, t("plot.kind." + k)]), kind)), T.field("pName", t("plot.name"), el("input", { id: "pName", required: true, value: t("plot.def." + kind) }))),
