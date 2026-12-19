@@ -1,15 +1,19 @@
 # Архітектура FieldTwin 2.0
 
+## Теки
+
+`frontend/public` — сторінки, `backend` — сервер; спілкуються лише через `/api`. Шляхи модулів нижче — відносно `backend/`.
+
 ## Шари
 
 ```
 app.py → agrozone.app.create_app()
           ├── /api/rotation  → rotation/api.py → rotation/service.py → rotation/engine.py, physics.py, calibration.py
           ├── /api/twin      → twin/api/*.py   → twin/container.py (Twin) → twin/services/* → twin/engine/*
-          ├── /              → ui/home.html       (три проєкти)
-          ├── /twin          → ui/index.html      (двійник, ui/static/twin/*.js)
-          ├── /agrozone      → ui/rotation.html   (AgroZone, ui/static/app.js; /rotation — стара адреса)
-          └── /hydrobrain    → ui/hydrobrain.html (HydroBrain і швидка порада)
+          ├── /              → frontend/public/index.html       (три проєкти)
+          ├── /twin          → frontend/public/twin.html (двійник, static/twin/*.js)
+          ├── /agrozone      → frontend/public/agrozone.html (AgroZone, static/app.js; /rotation — стара адреса)
+          └── /hydrobrain    → frontend/public/hydrobrain.html (HydroBrain і швидка порада)
 ```
 
 * **engine** — чисті обчислення без сховища і HTTP: `season` (прогін сезону), `plant`, `weather`, `hydraulics`,
@@ -17,6 +21,25 @@ app.py → agrozone.app.create_app()
 * **services** — сценарії використання: збирають дані з `Store` і HydroBrain, викликають engine, зберігають результат.
 * **api** — лише перевірка форми запиту (pydantic) і виклик сервісу.
 * **agrozone/errors.py** перекладає винятки на HTTP: `UserError` → 400 `{code, params}`, `NotFound` → 404, недоступне джерело → 503.
+
+## Сесія і погода
+
+```
+браузер ── cookie ft_session ─► SessionMiddleware ─► Sessions.get(ключ) ─► Twin лише цієї сесії (data/sessions/<хеш ключа>/)
+   ▲                                                        │ немає погоди в кеші сесії
+   │ 425 weather_needed ◄───────────────────────────────────┘
+   ├─ GET  /weather/pending ─► точні адреси Open-Meteo
+   ├─ браузер сам питає Open-Meteo (своя IP-адреса)
+   ├─ POST /weather/relay   ─► перевірка: запит виданий сервером, координати, межі значень ─► кеш сесії
+   └─ повтор запиту
+
+IndexedDB ◄─ GET /session/export після змін;   сервер утратив диск ─► POST /session/import (лише JSON, з перевіркою)
+```
+
+## Схема поливу → поле
+
+`POST /network/effect`: гідравліка креслення → спосіб, площа, інтенсивність, рівномірність (DU → `ei_mult`) → сезон «за порадою» двічі,
+з параметрами поля і зі схемою → мм, м³, години, гроші, стрес, урожай. «Передати полю» записує ті самі параметри в сезон.
 
 ## Потік даних двійника
 

@@ -3,6 +3,9 @@
   "name": "fieldtwin",
   "main": "cloudflare/worker.js",
   "compatibility_date": "2026-12-01",
+  // сторінки роздає Cloudflare напряму; до контейнера доходять лише запити, яких немає серед файлів (/api/…)
+  "build": { "command": "node frontend/build.mjs" },
+  "assets": { "directory": "frontend/dist" },
   "containers": [
     {
       "class_name": "FieldTwin",
