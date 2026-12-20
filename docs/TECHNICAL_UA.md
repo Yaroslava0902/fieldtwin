@@ -237,7 +237,7 @@ Open-Meteo рахує безкоштовний ліміт за IP-адресою
 | PATCH/DELETE | `/seasons/{id}` | назва сезону, рік посадки; видалення (з журналом) |
 | GET | `/calendar/check`, `/calendar/{crop}` | агрокалендар: рівень ok/warn/error, вікно, дати заморозків, розпускання бруньок |
 | GET/POST/PATCH/DELETE | `/farms`, `GET /farms/{id}/schedule` | господарства; черговість поливу на спільному джерелі |
-| GET | `/param-schema` | опис 71 параметра (для форми Новачок/Експерт) |
+| GET | `/param-schema` | опис 71 параметра (для форми «Простий / Розширений») |
 | GET/PATCH | `/seasons/{id}/params` | усі параметри з джерелами; `{values, reset, mode}` |
 | GET/POST | `/seasons/{id}/journal` | журнал; `PATCH /journal/{eid}`, `/void`, `/restore` |
 | POST | `/seasons/{id}/import`, `/modis` | CSV, NDVI MODIS (фонове завдання з прогресом) |

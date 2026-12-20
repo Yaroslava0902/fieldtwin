@@ -78,7 +78,7 @@
 
   /* ---- як у HydroBrain 1.11.2: картка поля, рекомендація, датчик, полив, журнал; плюс план на тиждень та історія ---- */
   T.L({
-    "hb.get": ["Отримати рекомендацію", "Get a recommendation"], "hb.computing": ["Рахую…", "Computing…"],
+    "hb.allpar": ["Усі параметри поля ({n}) →", "All field parameters ({n}) →"], "hb.get": ["Отримати рекомендацію", "Get a recommendation"], "hb.computing": ["Рахую…", "Computing…"],
     "ir.notyet": ["Сезон ще не почався. Порада з'явиться після сівби; план нижче показує типовий перший тиждень.", "The season has not started. Advice appears after sowing; the plan below shows a typical first week."],
     "hb.hint": ["Рахую пораду за погодою на 72 години…", "Working out the advice from the 72-hour weather…"],
     "hb.f.sowing": ["сівба", "sowing"], "hb.f.method": ["полив", "irrigation"], "hb.f.soil": ["ґрунт", "soil"], "hb.f.geo": ["порода", "rock"], "hb.f.slope": ["ухил", "slope"],
@@ -154,7 +154,7 @@
   const ACT = { irrigate_now: ["--water", "drop"], postpone: ["--gold", "dawn"], skip: ["--ok", "sprout"], measure: ["--gold", "probe"] };
   const icon = (name) => el("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" }, el("path", { d: ICON[name] }));
   const en = () => T.lang() === "en";
-  const S = { info: null };
+  const S = { info: null, mode: "beginner" };
 
   function asOf() { const v = $("irAsOf") && $("irAsOf").value; return v ? new Date(v + "T08:00:00").toISOString() : null; }
   function defaultAsOf(season) {
@@ -172,7 +172,7 @@
             el("div", { id: "hbAsOfBox", hidden: true }, T.field("irAsOf", t("ir.asof"), el("input", { id: "irAsOf", type: "date" }))),
             el("button", { class: "btn btn-primary", id: "hbRec", onclick: recommend }, t("hb.get")))),
         el("p", { class: "hint", id: "irFinished", hidden: true }, t("ir.finished")),
-        el("div", { id: "hbWarn" })),
+        el("div", { id: "hbMode", class: "hb-mode" }), el("div", { id: "hbWarn" })),
       el("section", { class: "full", id: "recPanel" }, el("p", { class: "hint" }, t("hb.hint"))),
       el("section", { class: "full" }, el("div", { class: "card-icon" }, icon("drop"), el("h2", {}, t("hb.record"))),
         el("p", { class: "hint" }, t("hb.record_hint")),
@@ -222,7 +222,18 @@
     T.fill($("hbFacts"), facts.map(([k, x]) => el("li", {}, k ? el("span", {}, k + " ") : null, x)));
     const w = pr.warnings || [];
     T.fill($("hbWarn"), w.length ? el("details", { class: "more" }, el("summary", {}, t("hb.warn", { n: String(w.length) })), el("div", { class: "hb-warn" }, w.map((x) => el("div", {}, x)))) : null);
-    $("hbFt").hidden = pr.mode !== "expert";
+    S.mode = pr.mode; $("hbFt").hidden = pr.mode !== "expert";
+    T.fill($("hbMode"), T.modeSeg(pr.mode, setMode), pr.mode === "expert" ? el("button", { class: "link", onclick: () => T.openTab("params") }, t("hb.allpar", { n: String(pr.params.length) })) : null);
+  }
+
+  async function setMode(mode) {
+    if (mode === S.mode) return;
+    T.saveMode(mode);
+    try {
+      await T.busy("busy.params", () => api(`/seasons/${state.fid}/params`, { method: "PATCH", body: { mode } }));
+      T.tabs.params.built = false; await fieldCard();
+      if (state.advice && state.advice.field_id === state.fid) renderRec(state.advice);
+    } catch (e) { T.fail(e); }
   }
 
   /* ------------------------------------------------------------------ рекомендація */
@@ -264,16 +275,20 @@
   }
 
   function renderRec(r) {
+    const am = r.amount;
+    if (am && r.action !== "measure") state.adviceMm = r.orientative && am.range_mm ? Math.round((am.range_mm[0] + am.range_mm[1]) / 2) : am.gross_mm;
+    T.fill($("recPanel"), T.adviceView(r, S.mode === "expert"));
+  }
+
+  /* повна відповідь HydroBrain; той самий вигляд у вкладці «Полив» і на сторінці HydroBrain. full — технічні деталі відкриті */
+  T.adviceView = function (r, full) {
     const [col, ic] = ACT[r.action] || ACT.skip, m = r.moisture || {}, am = r.amount;
-    const panel = $("recPanel");
     const notes = (r.note_codes || []).map(T.msg);
     const verdict = (whenTxt) => el("div", { class: "verdict", style: `--c: var(${col})` }, el("div", { class: "v-icon" }, icon(ic)),
       el("div", {}, el("div", { class: "v-t" }, headlineText(r)), el("div", { class: "v-w" }, whenTxt ? el("b", {}, whenTxt) : null, whenTxt ? ", " : "", confText(r) ? t("hb.conf", { c: confText(r) }) : "", " ", el("span", { class: "num" }, `(${r.time_local})`))));
     if (r.action === "measure") {
-      T.fill(panel, verdict(null), el("p", { class: "hb-summary" }, en() ? (r.reasons || []).map(reasonText).join(" ") : (r.details || []).join(" ")), guidanceBlock(r.guidance), sourceBlock(r.forecast_core));
-      return;
+      return [verdict(null), el("p", { class: "hb-summary" }, en() ? (r.reasons || []).map(reasonText).join(" ") : (r.details || []).join(" ")), guidanceBlock(r.guidance), sourceBlock(r.forecast_core)];
     }
-    if (am) state.adviceMm = r.orientative && am.range_mm ? Math.round((am.range_mm[0] + am.range_mm[1]) / 2) : am.gross_mm;
     const when = r.action === "postpone" && r.when_local ? t("hb.when.at", { t: r.when_local }) : r.action === "irrigate_now" ? t("hb.when.now") : t("hb.when.check", { h: String(r.next_check_hours) });
     const summary = en() ? (r.reasons || []).slice(0, 2).map(reasonText).join(" ") : String(r.summary || "").slice(String(r.headline || "").length).replace(/^\.\s*/, "");
     // плитки
@@ -292,7 +307,7 @@
     tiles.push(has48 && risk.p_stress_48h != null ? [`${Math.round(risk.p_stress_48h * 100)}%`, t("hb.t.risk")] : ["—", t("hb.t.norisk")]);
     // погода
     const days = r.forecast_days || [], rmax = Math.max(5, ...days.map((d) => +d.rain_mm || 0));
-    T.fill(panel,
+    return [
       verdict(when),
       summary ? el("p", { class: "hb-summary" }, summary) : null,
       notes.length ? el("p", { class: "source demo" }, notes.join(" ")) : null,
@@ -309,11 +324,11 @@
         el("tr", {}, ["hb.w.day", "hb.w.rain", "hb.w.prob", "hb.w.eto", "hb.w.t"].map((k, i) => el("th", { class: i ? "num" : null }, t(k)))),
         days.map((d) => el("tr", {}, el("td", {}, d.date), el("td", { class: "num" }, el("span", { class: "rainbar" }, el("i", { style: `width:${Math.min(100, (+d.rain_mm || 0) / rmax * 100)}%` })), d.rain_mm),
           el("td", { class: "num" }, d.rain_prob_max == null ? "—" : Math.round(d.rain_prob_max) + "%"), el("td", { class: "num" }, d.eto_mm), el("td", { class: "num" }, `${d.tmin}…${d.tmax}°`)))))] : null,
-      r.today ? el("details", { class: "more" }, el("summary", {}, t("hb.tech")),
+      r.today ? el("details", { class: "more", open: !!full }, el("summary", {}, t("hb.tech")),
         el("p", { class: "hint num" }, t("hb.tech.txt", { stage: String(r.today.stage), dvs: String(r.today.dvs), kcb: String(r.today.kcb), p: String(r.today.p), km: String(r.today.k_micro), ece: String(r.today.ece),
           dr: String(m.depletion_mm), drs: String(m.depletion_sigma_mm), taw: String(m.taw_mm), raw: String(m.raw_mm), bias: String(m.sensor_bias), kf: String(r.today.k_field), um: String(am ? am.user_multiplier : "—"), mad: String(r.today.mad_factor) })),
-        (r.notes || []).length ? el("div", { class: "hb-warn" }, r.notes.map((n) => el("div", {}, n))) : null) : null);
-  }
+        (r.notes || []).length ? el("div", { class: "hb-warn" }, r.notes.map((n) => el("div", {}, /https?:/.test(n) ? n.slice(0, n.search(/https?:/)).replace(/\s*\([^()]*$/, "") : n))) : null) : null];
+  };
 
   /* шкала вологості: в'янення → поріг стресу → FC, з розкидом оцінки */
   function gauge(m) {

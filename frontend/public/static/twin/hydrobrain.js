@@ -35,28 +35,31 @@
     "hq.twin": ["Щоб вести журнал і бачити весь сезон, створіть ділянку в цифровому двійнику.", "To keep a journal and see the whole season, create a plot in the digital twin."],
     "method.drip": ["крапельний", "drip"], "method.sprinkler": ["дощування", "sprinkler"], "method.micro_sprinkler": ["мікродощування", "micro-sprinkler"], "method.hose": ["шланг", "hose"], "method.furrow": ["борозни", "furrow"],
   });
-  let last = null;
+  /* розширений режим: усі параметри моделі; введене живе, доки відкрита сторінка */
+  const extra = {}; let last = null, mf = null;
   function askForm() {
     const y = new Date().getFullYear(), v = (id, d) => (document.getElementById(id) || { value: d }).value;
     const keep = { crop: v("qCrop", "tomato"), sow: v("qSow", `${y}-05-15`), lat: v("qLat", 49.23), lon: v("qLon", 28.47), area: v("qArea", 100), m: v("qM", "drip"), th: v("qTh", ""), at: v("qAt", "") };
-    T.fill($("ask"), el("h2", {}, t("hq.title")), el("p", {}, t("hq.p")),
+    mf = T.modeForm({ skip: ["crop", "sowing_date", "irrigation_method", "area_m2", "lat", "lon"], vals: extra });
+    T.fill($("ask"), el("div", { class: "pf-head hq-head" }, el("h2", {}, t("hq.title")), mf.seg), el("p", {}, t("hq.p")),
       el("form", { class: "hq-form", onsubmit: ask }, T.field("qCrop", t("hq.crop"), el("select", { id: "qCrop" }, T.state.crops.filter((c) => !c.id.startsWith("custom_") && c.group !== "template").map((c) => el("option", { value: c.id, selected: c.id === keep.crop }, T.cropName(c.id))))),
         T.field("qSow", t("hq.sow"), el("input", { id: "qSow", type: "date", required: true, value: keep.sow })), T.field("qLat", t("hq.lat"), el("input", { id: "qLat", type: "number", step: "any", min: -60, max: 75, required: true, value: keep.lat })),
         T.field("qLon", t("hq.lon"), el("input", { id: "qLon", type: "number", step: "any", min: -180, max: 180, required: true, value: keep.lon })), T.field("qArea", t("hq.area"), el("input", { id: "qArea", type: "number", step: "any", min: 1, required: true, value: keep.area })),
         T.field("qM", t("hq.method"), T.select("qM", ["drip", "sprinkler", "micro_sprinkler", "hose", "furrow"].map((m) => [m, t("method." + m)]), keep.m)), T.field("qTh", t("hq.theta"), el("input", { id: "qTh", type: "number", step: "any", min: 1, max: 70, value: keep.th })),
-        T.field("qAt", t("hq.asof"), el("input", { id: "qAt", type: "date", value: keep.at })), el("button", { class: "btn btn-primary", id: "qGo" }, t("hq.go"))), el("div", { id: "qOut", "aria-live": "polite" }));
-    if (last) answer(last);
+        T.field("qAt", t("hq.asof"), el("input", { id: "qAt", type: "date", value: keep.at })), el("div", { class: "hq-more" }, mf.hint, mf.box), el("button", { class: "btn btn-primary", id: "qGo" }, t("hq.go"))), el("div", { id: "qOut", "aria-live": "polite" }));
+    mf.start(); if (last) answer(last);
   }
   async function ask(e) {
     e.preventDefault(); $("qGo").disabled = true;
-    const body = { crop: $("qCrop").value, sowing_date: $("qSow").value, lat: +$("qLat").value, lon: +$("qLon").value, area_m2: +$("qArea").value, irrigation_method: $("qM").value, theta: $("qTh").value === "" ? null : +$("qTh").value, as_of: $("qAt").value ? $("qAt").value + "T06:00:00Z" : null };
+    const body = { crop: $("qCrop").value, sowing_date: $("qSow").value, lat: +$("qLat").value, lon: +$("qLon").value, area_m2: +$("qArea").value, irrigation_method: $("qM").value, theta: $("qTh").value === "" ? null : +$("qTh").value, as_of: $("qAt").value ? $("qAt").value + "T06:00:00Z" : null, mode: mf.mode(), inputs: mf.values() };
     try {
-      last = { r: await T.busy("busy.hq", () => T.post("/quick-advice", body)), area: body.area_m2 };
+      last = { r: await T.busy("busy.hq", () => T.post("/quick-advice", body)), area: body.area_m2, full: body.mode === "expert" };
       answer(last);
     } catch (err) { last = null; T.fill($("qOut"), el("p", { class: "err" }, T.errText(err))); }
     $("qGo").disabled = false;
   }
-  function answer({ r, area }) {
+  function answer({ r, area, full }) {
+    if (full) return T.fill($("qOut"), el("div", { class: "hq-full" }, T.adviceView(r, true)), el("p", { class: "hint" }, T.sourceText(r.weather_source)), el("p", { class: "hint" }, t("hq.twin")));
     const off = (r.reasons || []).some((x) => x.code === "off_season"), am = r.amount || {};
     T.fill($("qOut"), el("div", { class: "hq-out " + (off ? "measure" : r.action) }, el("b", {}, t("hq." + r.action)), off ? el("p", {}, t("hq.off")) : am.gross_mm ? el("p", {}, t("hq.dose", { mm: T.fmt(am.gross_mm, 0), l: T.fmt(am.gross_mm * area, 0), a: T.fmt(area, 0) })) : null,
       !off && T.lang() !== "en" ? el("ul", {}, (r.details || []).slice(0, 4).map((d) => el("li", {}, d))) : null, el("p", { class: "hint" }, T.sourceText(r.weather_source)), el("p", { class: "hint" }, t("hq.twin"))));

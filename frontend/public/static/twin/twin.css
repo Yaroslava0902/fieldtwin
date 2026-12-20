@@ -675,3 +675,13 @@ main.tab.x-page { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items:
 .x-conf td.bad { box-shadow: inset 0 0 0 2px var(--warn); }
 .x-lim li { margin: .45rem 0; }
 @media (max-width: 900px) { main.tab.x-page, .x-two { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- простий / розширений режим ---- */
+.pf-modes { display: flex; justify-content: flex-end; }
+.hb-mode { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; margin-top: .8rem; }
+.hq-head { justify-content: space-between; align-items: center; }
+.hq-head h2 { margin: 0; min-width: 0; }
+.hq-more { grid-column: 1 / -1; }
+.hq-more .pf-field input, .hq-more .pf-field select { width: 100%; }
+.hq-full { margin-top: 1.2rem; }
+dialog.mid.wide { max-width: 860px; }

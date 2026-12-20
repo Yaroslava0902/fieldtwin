@@ -21,11 +21,6 @@
     "season.plot": ["Ділянка", "Plot"], "season.crop": ["Культура", "Crop"], "season.sowing": ["Сівба / висадка", "Sowing / planting"],
     "season.method": ["Спосіб поливу", "Irrigation method"], "season.created": ["Сезон створено. Ґрунт, датчик, техніку та інші параметри можна задати у вкладці «Параметри».", "Season created. Soil, sensor, equipment and other parameters can be set on the Parameters tab."],
     "season.need_plot": ["Спершу створіть ділянку.", "Create a plot first."],
-    "season.mode": ["Режим", "Mode"], "season.mode.beginner": ["Новачок", "Beginner"], "season.mode.expert": ["Експерт", "Expert"],
-    "season.mode_hint.beginner": ["Кілька основних полів; ґрунт, рельєф і геологію двійник визначить за координатами ділянки. Порожнє поле — автоматично.",
-      "A few main fields; soil, terrain and geology are found from the plot coordinates. An empty field means automatic."],
-    "season.mode_hint.expert": ["Будь-який параметр моделі, згрупований як у HydroBrain. Порожнє поле — автоматично (з карти, розрахунку або типове з позначкою «уточніть»).",
-      "Any model parameter, grouped as in HydroBrain. An empty field means automatic (from the map, calculated, or typical marked “please specify”)."],
     "busy.new_season": ["Створюю сезон: ґрунт, рельєф і геологія ділянки (до хвилини)…", "Creating the season: soil, terrain and geology of the plot (up to a minute)…"],
     "group.dacha": ["Город і дача", "Garden"], "group.field": ["Поле", "Field"], "group.orchard": ["Сад і виноградник", "Orchard & vineyard"],
     "group.template": ["Шаблон", "Template"], "group.custom": ["Мої культури", "My crops"], "group.other": ["Інші культури HydroBrain", "Other HydroBrain crops"],
@@ -110,7 +105,10 @@
   const DEFAULT_CROP = { field: "tomato", orchard: "apple", greenhouse: "cucumber" }, DEFAULT_AREA = { field: 500, orchard: 1000, greenhouse: 72 };
   { const d = T.gh.draft.get(); if (d) DEFAULT_AREA.greenhouse = +(d.length_m * d.width_m).toFixed(1); }   // розміри з пробної теплиці
   T.newPlot = async function (kind = "field") {
+    const mf = T.modeForm({ skip: ["crop", "sowing_date", "irrigation_method", "area_m2", "lat", "lon"],
+      onmode: (m) => { const x = $("pMethodBox"); if (x) x.hidden = m !== "expert"; const d = mf.box.closest("dialog"); if (d) d.classList.toggle("wide", m === "expert"); } });
     const body = el("div", {},
+      el("div", { class: "pf-modes" }, mf.seg),
       el("div", { class: "row" }, T.field("pKind", t("plot.kind"), T.select("pKind", T.PLOT_KINDS.map((k) => [k, t("plot.kind." + k)]), kind)), T.field("pName", t("plot.name"), el("input", { id: "pName", required: true, value: t("plot.def." + kind) }))),
       el("div", { class: "row" }, T.field("pLat", t("plot.lat"), el("input", { id: "pLat", type: "number", step: "any", min: -60, max: 75, value: 49.23, required: true })), T.field("pLon", t("plot.lon"), el("input", { id: "pLon", type: "number", step: "any", min: -180, max: 180, value: 28.47, required: true }))),
       el("div", { class: "btns" }, el("button", { type: "button", id: "pGeo", onclick: locate }, t("plot.locate")), el("span", { class: "hint" }, t("plot.hint"))),
@@ -118,9 +116,11 @@
       el("div", { class: "row" }, T.field("pArea", t("plot.area"), el("input", { id: "pArea", type: "number", step: "any", min: 1, value: DEFAULT_AREA[kind], required: true })),
         T.field("pCrop", t("season.crop"), el("select", { id: "pCrop" }, T.cropOptions(DEFAULT_CROP[kind]))),
         el("div", { id: "pSowBox" }, T.field("pSow", t("season.sowing"), el("input", { id: "pSow", type: "date" })))),
-      el("p", { class: "cal-hint ok", id: "pCal", "aria-live": "polite" }));
+      el("p", { class: "cal-hint ok", id: "pCal", "aria-live": "polite" }),
+      el("div", { id: "pMethodBox", hidden: true }, T.field("pMethod", t("season.method"), T.select("pMethod", T.METHODS.map((m) => [m, t("method." + m)]), "drip"))),
+      mf.hint, mf.box);
     const done = T.dialog(t("plot.new_title"), body, "create");
-    body.closest("dialog").classList.add("mid");
+    body.closest("dialog").classList.add("mid"); mf.start();
     let map = null, pin = null, per = null, touched = false;
     const suggest = async () => {
       try {
@@ -152,7 +152,7 @@
     if (!ok) return;
     let p = null;
     try {
-      const season = { crop: $("pCrop").value, sowing_date: per ? null : $("pSow").value, year: per, irrigation_method: "drip", mode: "beginner", inputs: {} };
+      const season = { crop: $("pCrop").value, sowing_date: per ? null : $("pSow").value, year: per, irrigation_method: mf.mode() === "expert" ? $("pMethod").value : "drip", mode: mf.mode(), inputs: mf.values() };
       p = await post("/plots", { name: $("pName").value, lat: +$("pLat").value, lon: +$("pLon").value, area_m2: +$("pArea").value, kind: $("pKind").value });
       const s = await T.busy("busy.new_season", () => post(`/plots/${p.id}/seasons`, season));
       await loadTree(s.field_id);
@@ -161,27 +161,14 @@
     T.openTab(T.isGreenhouse() && state.fid ? "climate" : "overview");
   };
   $("newPlotBtn").addEventListener("click", () => T.newPlot());
-  /* Новий сезон — як «Нове поле» в HydroBrain: перемикач Новачок / Експерт і форма параметрів за схемою моделі.
-     Новачок вводить кілька основних полів, Експерт може задати будь-який параметр; порожнє — автоматично. */
-  let schema = null, seasonMode = "beginner";
+  /* Новий сезон: простий режим — кілька основних полів, розширений — будь-який параметр моделі; порожнє — автоматично. */
   T.newSeason = async () => {
     if (!state.tree.length) return T.say(t("season.need_plot"));
-    try { schema = schema || await api("/param-schema"); } catch (e) { return T.fail(e); }
-    let form = null;
-    const formBox = el("div", { class: "pf-box" }), hint = el("p", { class: "hint" });
-    const seg = el("div", { class: "seg seg-sm", role: "group", "aria-label": t("season.mode") },
-      ["beginner", "expert"].map((m) => el("button", { type: "button", "data-mode": m, onclick: () => setMode(m) }, t("season.mode." + m))));
-    const setMode = (m) => {
-      seasonMode = m;
-      seg.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.mode === m));
-      hint.textContent = t("season.mode_hint." + m);
-      form = T.paramForm(schema, m, ["crop", "sowing_date", "irrigation_method", "lat", "lon"]);
-      T.fill(formBox, form.node);
-      const dlg = formBox.closest("dialog"); if (dlg) dlg.classList.toggle("wide", m === "expert");
-    };
+    const mf = T.modeForm({ skip: ["crop", "sowing_date", "irrigation_method", "lat", "lon"], simple: true,
+      onmode: (m) => { const d = mf.box.closest("dialog"); if (d) d.classList.toggle("wide", m === "expert"); } });
     const body = el("div", {},
-      el("div", { class: "pf-head" }, T.field("sPlot", t("season.plot"), T.select("sPlot", state.tree.map((p) => [p.id, p.name]), state.plotId)), seg),
-      hint,
+      el("div", { class: "pf-head" }, T.field("sPlot", t("season.plot"), T.select("sPlot", state.tree.map((p) => [p.id, p.name]), state.plotId)), mf.seg),
+      mf.hint,
       el("div", { class: "row" }, T.field("sCrop", t("season.crop"), el("select", { id: "sCrop" }, T.cropOptions("tomato"))),
         el("div", { id: "sDateBox" }, T.field("sSow", t("season.sowing"), el("input", { id: "sSow", type: "date", required: true }))),
         el("div", { id: "sPerBox", hidden: true, class: "row" },
@@ -189,9 +176,9 @@
           T.field("sPlant", t("season.planting_year"), el("input", { id: "sPlant", type: "number", min: 1900, max: 2100, placeholder: t("season.planting_ph") }))),
         T.field("sMethod", t("season.method"), T.select("sMethod", T.METHODS.map((m) => [m, t("method." + m)]), "drip"))),
       el("div", { id: "sCal", class: "cal-hint", "aria-live": "polite" }),
-      formBox);
+      mf.box);
     const done = T.dialog(t("season.new"), body, "create");
-    setMode(seasonMode);
+    mf.start();
     // агрокалендар наживо: чи має сенс дата для цієї культури на цій ділянці
     const suggest = async () => {       // дата за агрокалендарем: цього року, якщо вікно не минуло, інакше наступного
       const p = state.tree.find((x) => x.id === $("sPlot").value) || {};
@@ -223,7 +210,7 @@
     if (!(await done)) return;
     try {
       const per = perennial($("sCrop").value);
-      const req = { crop: $("sCrop").value, sowing_date: per ? null : $("sSow").value, irrigation_method: $("sMethod").value, mode: seasonMode, inputs: form.values(),
+      const req = { crop: $("sCrop").value, sowing_date: per ? null : $("sSow").value, irrigation_method: $("sMethod").value, mode: mf.mode(), inputs: mf.values(),
         year: per ? +$("sYear").value : null, planting_year: per && $("sPlant").value ? +$("sPlant").value : null };
       const plotId = $("sPlot").value;
       const s = await T.busy("busy.new_season", () => post(`/plots/${plotId}/seasons`, req));

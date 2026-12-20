@@ -165,7 +165,7 @@ def season_info(field_id: str):
 
 @router.get("/param-schema")
 def param_schema():
-    """Опис усіх параметрів HydroBrain для форми нового сезону (Новачок — лише beginner, Експерт — усі)."""
+    """Опис усіх параметрів HydroBrain для форми нового сезону (простий режим — лише beginner, розширений — усі)."""
     from hydrobrain import GROUP_NAMES, input_schema
 
     from ..services.fields import LOCKED_PARAMS, MODEL_SETTINGS, OPTIONAL_MEASUREMENTS

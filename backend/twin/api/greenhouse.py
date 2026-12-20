@@ -32,6 +32,8 @@ class QuickIn(BaseModel):
     theta: float | None = None
     depth_cm: float = Field(default=20, ge=2, le=200)
     as_of: str | None = None
+    mode: str = "beginner"
+    inputs: dict[str, Any] | None = None  # розширений режим: будь-які параметри моделі
 
 
 class RelayIn(BaseModel):
@@ -58,7 +60,8 @@ def simulate(plot_id: str, body: SimIn = SimIn()):
 def quick_advice(body: QuickIn):
     """Порада HydroBrain без збереження поля (сторінка HydroBrain)."""
     inputs = body.model_dump(include={"lat", "lon", "crop", "sowing_date", "irrigation_method", "area_m2"})
-    return quick.advise(twin().brain, inputs, body.theta, body.depth_cm, se.utc(body.as_of) if body.as_of else None)
+    return quick.advise(twin().brain, inputs, body.theta, body.depth_cm, se.utc(body.as_of) if body.as_of else None,
+                        mode=body.mode, extra=body.inputs)
 
 
 @router.get("/weather/pending")

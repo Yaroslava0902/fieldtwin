@@ -16,7 +16,7 @@
     "pr.reset": ["авто", "auto"], "pr.reset_title": ["Повернути автоматичне значення", "Return to the automatic value"],
     "pr.locked.plot": ["Координати ділянки — спільні для всіх її сезонів (кнопка «+ Ділянка» або вкладка «Карта»).", "Plot coordinates are shared by all its seasons (“+ Plot” button or the Map tab)."],
     "pr.locked.journal": ["Добрива записуються в журнал (вкладка «Журнал», запис «Добрива»).", "Fertiliser is recorded in the journal (Journal tab, “Fertiliser” entry)."],
-    "pr.warnings": ["Зауваження моделі", "Model notes"], "pr.empty_auto": ["порожньо = автоматично", "empty = automatic"],
+    "pr.warnings": ["Зауваження моделі", "Model notes"], "pr.empty_auto": ["авто", "auto"],
     "pr.list_hours": ["через кому, напр. 5, 6, 20", "comma-separated, e.g. 5, 6, 20"], "pr.list_calib": ["a, b", "a, b"],
     "pr.yes": ["так", "yes"], "pr.no": ["ні", "no"], "pr.unset": ["— авто —", "— auto —"],
     "pr.hyd": ["Ґрунтова вода (із поточних параметрів)", "Soil water (from the current parameters)"],
@@ -26,11 +26,16 @@
     "msg.param_required": ["Параметр «{key}» обов'язковий — його можна змінити, але не прибрати.", "Parameter “{key}” is required — you can change it but not remove it."],
     "src.p.user": ["ви", "you"], "src.p.map": ["з карти", "from the map"], "src.p.calc": ["розраховано", "calculated"], "src.p.ask": ["уточніть", "please specify"],
     "src.p.optional": ["необов'язково", "optional"], "src.p.model": ["налаштування моделі", "model setting"],
-    "pr.mode.beginner": ["Режим: Новачок — показано основні параметри.", "Mode: Beginner — the main parameters are shown."],
-    "pr.mode.expert": ["Режим: Експерт — усі параметри, разом із налаштуваннями моделі.", "Mode: Expert — all parameters, including model settings."],
-    "pr.to_expert": ["Перейти в режим Експерт", "Switch to Expert"], "pr.to_beginner": ["Повернутися в режим Новачок", "Back to Beginner"],
+    "pr.mode.beginner": ["Простий режим: показано основні параметри.", "Simple mode: the main parameters are shown."],
+    "pr.mode.expert": ["Розширений режим: усі параметри, разом із налаштуваннями моделі.", "Advanced mode: all parameters, including model settings."],
+    "pr.to_expert": ["Увімкнути розширений режим", "Switch to advanced"], "pr.to_beginner": ["Повернутися до простого", "Back to simple"],
     "pr.ask_n": ["Уточніть {n} параметр(ів): модель поки бере типові значення.", "Please specify {n} parameter(s): the model uses typical values for now."],
     "pr.ask_hint": ["значення, яке модель бере зараз", "value the model uses now"],
+    "season.mode": ["Режим", "Mode"], "season.mode.beginner": ["Простий", "Simple"], "season.mode.expert": ["Розширений", "Advanced"],
+    "season.mode_hint.beginner": ["Кілька основних полів; ґрунт, рельєф і геологію двійник визначить за координатами ділянки. Порожнє поле — автоматично.", "A few main fields; the twin finds soil, terrain and geology from the plot coordinates. Empty = automatic."],
+    "season.mode_hint.expert": ["Заповніть те, що знаєте про своє поле. Порожнє поле — автоматично: з карти, розрахунку або типове значення.", "Fill in what you know about your field. Empty = automatic: from the map, a calculation or a typical value."],
+    "pr.filled": ["заповнено {n}", "{n} filled"],
+    "pg.model": ["Налаштування моделі", "Model settings"],
     "pg.0": ["Геологія та локація", "Geology & location"], "pg.1": ["Ґрунт", "Soil"], "pg.2": ["Клімат і прогноз", "Climate & forecast"],
     "pg.3": ["Рослина", "Plant"], "pg.4": ["Полив, техніка, добрива", "Irrigation, equipment, fertiliser"], "pg.5": ["Поле і мікроклімат", "Field & microclimate"],
     "pg.6": ["Час і горизонт", "Time & horizon"], "pg.7": ["Невизначеності", "Uncertainties"], "pg.8": ["Датчики", "Sensors"],
@@ -132,20 +137,60 @@
     return input(p, id, cur, onchange, !!p.locked);
   }
 
-  /* Форма параметрів для нового сезону — як у HydroBrain: «Новачок» — основні поля, «Експерт» — усі групи.
-     Порожнє поле = автоматично (з карти, розрахунку або типового значення з позначкою «уточніть»). */
-  T.paramForm = function (schema, mode, skip) {
-    const vals = {}, groups = {};
+  /* Форма параметрів за схемою моделі: «Простий» — основні поля, «Розширений» — усі групи. Порожнє поле = автоматично
+     (з карти, розрахунку або типового значення з позначкою «уточніть»). vals — спільне сховище: введене не губиться при зміні режиму. */
+  T.paramForm = function (schema, mode, skip, vals = {}) {
+    const groups = {};
     const shown = schema.params.filter((p) => !p.locked && !skip.includes(p.key) && (mode === "expert" || (p.beginner && p.category !== "model")));
-    for (const p of shown) (groups[p.category === "model" ? "model" : p.group] = groups[p.category === "model" ? "model" : p.group] || []).push(p);
-    const field = (p) => el("div", { class: "pf-field" }, el("label", { for: "nf_" + p.key }, pname(p), p.unit ? el("small", {}, ", " + punit(p.unit)) : null),
-      input(p, "nf_" + p.key, null, (e) => { const raw = e.target.value; if (raw === "") delete vals[p.key]; else vals[p.key] = parse(p, raw); }, false));
+    for (const p of shown) { const g = p.category === "model" ? "model" : p.group; (groups[g] = groups[g] || []).push(p); }
+    const set = (p, e) => {
+      const raw = e.target.value;
+      if (raw === "") delete vals[p.key]; else vals[p.key] = parse(p, raw);
+      const box = e.target.closest(".pr-group"); if (box) count(box);
+    };
+    const field = (p) => el("div", { class: "pf-field", "data-key": p.key }, el("label", { for: "nf_" + p.key }, pname(p), p.unit ? el("small", {}, ", " + punit(p.unit)) : null),
+      input(p, "nf_" + p.key, p.key in vals ? vals[p.key] : null, (e) => set(p, e), false));
+    const count = (box) => {
+      const n = [...box.querySelectorAll(".pf-field")].filter((f) => f.dataset.key in vals).length;
+      box.querySelector("summary small").textContent = (n ? t("pr.filled", { n: String(n) }) + " / " : "") + box.querySelectorAll(".pf-field").length;
+    };
     const keys = Object.keys(groups).sort((a, b) => (a === "model") - (b === "model") || a - b);
     const node = mode === "expert"
-      ? el("div", {}, keys.map((g, i) => el("details", { class: "pr-group", open: i < 2 }, el("summary", {}, g === "model" ? t("src.p.model") : t("pg." + g), el("small", {}, String(groups[g].length))),
+      ? el("div", {}, keys.map((g, i) => el("details", { class: "pr-group", open: i < 2 }, el("summary", {}, g === "model" ? t("pg.model") : t("pg." + g), el("small", {})),
         el("div", { class: "pf-grid" }, groups[g].map(field)))))
       : el("div", { class: "pf-grid" }, shown.map(field));
-    return { node, values: () => ({ ...vals }) };
+    node.querySelectorAll(".pr-group").forEach(count);
+    // помилкове число в закритій групі: розкрити її, інакше браузер мовчки не надсилає форму
+    node.addEventListener("invalid", (e) => { const d = e.target.closest("details"); if (d) d.open = true; }, true);
+    return { node, values: () => Object.fromEntries(shown.filter((p) => p.key in vals).map((p) => [p.key, vals[p.key]])) };
+  };
+
+  /* Перемикач «Простий / Розширений» разом із формою — один для сторінки HydroBrain, нової ділянки й нового сезону.
+     simple: чи показувати основні параметри моделі в простому режимі. Вибір запам'ятовується в браузері. */
+  let schemaCache = null;
+  T.savedMode = () => { try { return localStorage.getItem("twin-mode") === "expert" ? "expert" : "beginner"; } catch (_) { return "beginner"; } };
+  T.saveMode = (m) => { try { localStorage.setItem("twin-mode", m); } catch (_) { /* без сховища */ } };
+  T.modeSeg = (mode, onpick) => {
+    const seg = el("div", { class: "seg seg-sm mode-seg", role: "group", "aria-label": t("season.mode") },
+      ["beginner", "expert"].map((m) => el("button", { type: "button", "data-mode": m, onclick: () => onpick(m) }, t("season.mode." + m))));
+    seg.mark = (m) => seg.querySelectorAll("button").forEach((b) => { b.classList.toggle("on", b.dataset.mode === m); b.setAttribute("aria-pressed", String(b.dataset.mode === m)); });
+    seg.mark(mode);
+    return seg;
+  };
+  T.modeForm = function ({ skip, simple = false, vals = {}, onmode = () => {} }) {
+    const box = el("div", { class: "pf-box" }), hint = el("p", { class: "hint" });
+    let mode = "beginner", form = null;
+    const draw = () => {
+      seg.mark(mode); hint.textContent = mode === "expert" ? t("season.mode_hint.expert") : simple ? t("season.mode_hint.beginner") : ""; hint.hidden = !hint.textContent;
+      form = schemaCache && (mode === "expert" || simple) ? T.paramForm(schemaCache, mode, skip, vals) : null;
+      T.fill(box, form ? form.node : null); onmode(mode);
+    };
+    const pick = async (m) => {
+      try { schemaCache = schemaCache || await api("/param-schema"); } catch (e) { T.fail(e); m = mode; }
+      mode = m; T.saveMode(m); draw();
+    };
+    const seg = T.modeSeg(mode, pick);
+    return { seg, hint, box, mode: () => mode, values: () => (form ? form.values() : {}), start: () => (simple || T.savedMode() === "expert" ? pick(T.savedMode()) : draw()) };
   };
   T.paramName = pname;
 
@@ -204,6 +249,7 @@
   }
 
   async function switchMode(mode) {
+    T.saveMode(mode);
     try {
       S.data = await T.busy("busy.params", () => api(`/seasons/${state.fid}/params`, { method: "PATCH", body: { mode } }));
       for (const [n, tab] of Object.entries(T.tabs)) if (n !== "params") tab.built = false;

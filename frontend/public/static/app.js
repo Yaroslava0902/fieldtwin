@@ -201,7 +201,7 @@
       "s3.covNone": "Do not suggest", "s3.covSlopes": "Only on slopes (against erosion)", "s3.covGap": "Yes, wherever there is a gap between crops",
       "s3.covHint": "A cover crop is sown only in the gap between harvests and never replaces a cash crop. It protects soil and adds carbon but costs money (seed, sowing) and earns nothing — so it is your call.",
       "s3.must": "Keep a crop in every option (contract, market, habit)", "s3.mustHint": "Mark up to 3 crops — every suggested rotation will contain them.",
-      "s3.exact": "Exact weights (Expert mode)", "s3.exactHint": "Sliders replace the ready-made strategy. Weights are normalised to 100%.", "s3.backRank": "Back to the ready-made strategy", "s3.total": "Total",
+      "s3.exact": "Exact weights (Advanced mode)", "s3.exactHint": "Sliders replace the ready-made strategy. Weights are normalised to 100%.", "s3.backRank": "Back to the ready-made strategy", "s3.total": "Total",
       "s3.sliderTxt": "Exact slider weights are used.",
       "s4.irrHint": "Rain and snow always come from NASA POWER for every day of 40+ years. Irrigation only adds water when the soil dries below the safe level. “Limited” means a yearly water quota; “Full” means water as needed.",
       "s4.quotaHint": "1 mm = 10 m³ per hectare = 100 L per are.", "s4.method": "How you water", "s4.mSurface": "Hose, can, furrows",
