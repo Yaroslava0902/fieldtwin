@@ -7,7 +7,7 @@
 from __future__ import annotations
 
 import math
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 
 from agrozone.errors import NotFound, UserError
 from hydrobrain import GROUP_NAMES, HydroBrain, input_schema
@@ -15,6 +15,7 @@ from hydrobrain.sources import SourceError
 
 from ..engine import calendar as cal
 from ..engine import crops
+from ..engine import season as se
 from ..engine.weather_sources import NeedBrowser
 from ..storage import PLOT_KINDS, Store
 
@@ -247,6 +248,16 @@ class FieldService:
         self.store.add_season(made["field_id"], plot_id, year, crop, meta)
         self.mark_adopted(made["field_id"])
         return dict(made, plot_id=plot_id, year=year, crop=crop, calendar=check)
+
+    def set_as_of(self, field_id, as_of) -> dict:
+        """Ділянка-приклад: уся ділянка рахується так, ніби сьогодні ця дата. Майбутнє і час до сівби не дозволені."""
+        self._season_row(field_id)
+        t, now = se.utc(as_of), datetime.now(timezone.utc)
+        sowing = se.utc(self.brain.load_field(field_id)["params"]["sowing_date"])
+        if not sowing + timedelta(days=3) <= t <= now:
+            raise UserError("as_of_range", lo=(sowing + timedelta(days=3)).date().isoformat(), hi=now.date().isoformat())
+        self.store.update_season_meta(field_id, as_of=t.isoformat())
+        return self.season(field_id)
 
     def update_season(self, field_id, name=None, planting_year=None) -> dict:
         self._season_row(field_id)

@@ -11,6 +11,7 @@ from app import app
 from hydrobrain import sources as hs
 from twin.api import deps
 from twin.container import build
+from twin.engine.weather import weather_at
 from twin.engine.weather_sources import FORECAST_URL, MET_URL, POWER_HOURLY_URL, NeedBrowser
 
 
@@ -168,3 +169,22 @@ def test_paid_key_never_leaves_the_server(online):
     twin.brain.sources.key = "SECRET"
     twin.brain.sources.forecast(49.23, 28.47, past_days=2, forecast_days=3)
     assert client.get("/api/twin/weather/pending").json()["requests"] == []
+
+
+def test_long_history_waits_for_the_browser(tmp_path):
+    """Прогноз уже є, а архів ще несе браузер: короткий ряд не можна видати за повний."""
+    brain = build(tmp_path, offline=True).brain
+    t0 = datetime.now(timezone.utc)
+
+    class Sources:
+        def forecast(self, *_, **__):
+            return dict(times=[t0])
+
+        def archive(self, *_):
+            raise NeedBrowser("archive")
+
+    brain.sources = Sources()
+    with pytest.raises(NeedBrowser):
+        brain._weather(dict(lat=49.2, lon=28.5), t0 - timedelta(days=150), 72)
+    with pytest.raises(NeedBrowser):  # давня дата йде одразу в архів
+        weather_at(brain, dict(lat=49.2, lon=28.5), t0 - timedelta(days=150))

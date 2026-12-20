@@ -27,6 +27,7 @@ from __future__ import annotations
 import itertools
 import json
 import time
+from math import factorial
 from pathlib import Path
 
 import numpy as np
@@ -302,6 +303,90 @@ def playground(models: dict, te: pd.DataFrame) -> dict:
                 pred={k: [_r(v, 2) for v in m.predict(d) * mm(d)] for k, m in models.items()})
 
 
+GROUPS = dict(
+    rain=["P_1", "P_h"],
+    heat=["ET0_1", "ET0_h", "Tmax_1", "RH_1", "SW_1", "U_1"],
+    soil=md.STATE,
+    past=md.PAST,
+    place=[*md.SEASON, *md.STATIC, "site"],
+)
+
+
+def simple_et(d: pd.DataFrame) -> np.ndarray:
+    """Витрата води за добу, мм: частка ETo, яку ґрунт такої вологості здатен віддати (FAO-56, p ≈ 0,5)."""
+    return 0.9 * d["ET0_h"].to_numpy() * np.minimum(1.0, d["w_rz"].to_numpy() / 0.5)
+
+
+def shapley(models: dict, days: pd.DataFrame, background: pd.DataFrame) -> dict:
+    """Точні внески Шеплі п'яти груп ознак, мм (h = 1): прогноз = середній прогноз на background + сума внесків.
+
+    Для кожної з 2⁵ комбінацій групи беруться з самого дня, решта — зі звичайних діб. Прогноз фізики — не окремий чинник:
+    його щоразу складено з дощу, випаровування і втрат (стік, дренаж), тож вплив дощу через фізику зараховано дощу.
+    Випаровування рахує simple_et; його відхилення від повного балансу ділять спека й вологість, втрати — дощ і вологість.
+    """
+    names = list(GROUPS)
+    n, m, g = len(days), len(background), len(names)
+    a = days.iloc[np.repeat(np.arange(n), m)].reset_index(drop=True)
+    b = pd.concat([background] * n, ignore_index=True)
+    et = [x["ph_et"].to_numpy() - simple_et(x) for x in (b, a)]
+    loss = [x["P_h"].to_numpy() - x["ph_et"].to_numpy() - x["phys"].to_numpy() * mm(x) for x in (b, a)]
+    value = {k: np.zeros((2**g, n)) for k in models}
+    for bits in range(2**g):
+        x, inside = b.copy(), [i for i in range(g) if bits >> i & 1]
+        for i in inside:
+            for c in GROUPS[names[i]]:
+                x[c] = a[c].to_numpy()
+        on = {names[i] for i in inside}
+        change = x["P_h"].to_numpy() - simple_et(x)
+        for (usual, today), who in ((et, {"heat", "soil"}), (loss, {"rain", "soil"})):
+            change -= usual + (today - usual) * len(on & who) / len(who)
+        x["phys"] = np.clip(change / mm(x), -x["w_rz"], None)
+        for k, model in models.items():
+            value[k][bits] = (model.predict(x) * mm(x)).reshape(n, m).mean(1)
+    out = {}
+    for k, v in value.items():
+        phi = np.zeros((g, n))
+        for i in range(g):
+            for bits in range(2**g):
+                if not bits >> i & 1:
+                    size = bits.bit_count()
+                    phi[i] += factorial(size) * factorial(g - size - 1) / factorial(g) * (v[bits | 1 << i] - v[bits])
+        out[k] = dict(base=v[0], phi=phi, pred=v[-1])
+    return out
+
+
+def explain(models: dict, tr: pd.DataFrame, te: pd.DataFrame, n_days: int = 600, n_back: int = 100) -> dict:
+    """Що вплинуло на прогноз: у середньому для сухих і дощових діб та для кількох справжніх діб тесту."""
+    shown = {k: models[k] for k in ("data", "fusion")}
+    back = tr.sample(n_back, random_state=SEED)
+    sample = te.sample(min(n_days, len(te)), random_state=SEED)
+    res, wet = shapley(shown, sample, back), (sample["P_h"] > 5).to_numpy()
+    dry = (sample["P_h"] <= 1).to_numpy()
+    mean = {k: {part: {g: _r(np.abs(r["phi"][i][mask]).mean(), 2) for i, g in enumerate(GROUPS)}
+                for part, mask in dict(dry=dry, wet=wet).items()} for k, r in res.items()}
+    # справжні доби обрано за погодою й ґрунтом, а не за точністю моделі; остання — найбільший промах
+    dry_day, w = te["P_h"] < 0.5, te["w_rz"]
+    miss = np.abs(models["fusion"].predict(te) - te["y"].to_numpy()) * mm(te)
+    pick = dict(
+        storm=te["P_h"].idxmax(),
+        hot=te.loc[dry_day & w.between(0.5, 0.8), "ET0_h"].idxmax(),
+        hot_dry=te.loc[dry_day & (w < 0.15), "ET0_h"].idxmax(),
+        rain=(te.loc[w < 0.4, "P_h"] - 8).abs().idxmin(),
+        cool=te.loc[dry_day & (te["P_past3"] < 1), "ET0_h"].idxmin(),
+        miss=te.index[int(np.argmax(miss))],
+    )
+    d = te.loc[list(pick.values())]
+    r, weight = shapley(shown, d, back), np.clip((d["P_h"].to_numpy() - models["fusion"].ramp) / models["fusion"].ramp, 0, 1)
+    cal = models["physics_cal"].predict(d) * mm(d)
+    days = [dict(key=k, site=row["site"], date=str(row["time"].date()), rain=_r(row["P_h"], 1), eto=_r(row["ET0_h"], 1),
+                 wet=_r(100 * row["w_rz"], 0), truth=_r(row["y"] * mm(d)[j], 1), physics=_r(cal[j], 1),
+                 phys_share=_r(100 * weight[j], 0),
+                 models={m: dict(base=_r(q["base"][j], 2), pred=_r(q["pred"][j], 2),
+                                 phi={g: _r(q["phi"][i][j], 2) for i, g in enumerate(GROUPS)}) for m, q in r.items()})
+            for j, (k, (_, row)) in enumerate(zip(pick, d.iterrows(), strict=True))]
+    return dict(n_days=len(sample), n_dry=int(dry.sum()), n_wet=int(wet.sum()), n_back=n_back, mean=mean, days=days)
+
+
 def run(progress=print) -> dict:
     t0, df = time.time(), md.load()
     df = df[df["site"].isin(md.UA_SITES)].reset_index(drop=True)
@@ -347,6 +432,7 @@ def run(progress=print) -> dict:
             out["errors"] = errors(te, {k: P[k] for k in ("physics_cal", "data", "fusion")})
             out["small"] = small_data(tr, te, h, best["ramp"])
             res["play"] = playground(M, te)
+            res["explain"] = explain(M, tr, te)
         res["horizons"][str(h)] = out
     res["seconds"] = round(time.time() - t0)
     return res

@@ -23,6 +23,22 @@
     "x.rain": ["Дощ за добу, мм", "Rain per day, mm"], "x.eto": ["Випаровування ETo, мм", "Evaporation ETo, mm"], "x.wet": ["Вологість ґрунту зараз, %", "Soil moisture now, %"], "x.wet.p": ["0% — найсухіше за всі сезони, 100% — найвологіше", "0% is the driest in all seasons, 100% the wettest"],
     "x.play.y": ["зміна запасу води за добу, мм", "change of soil water in a day, mm"], "x.play.gap": ["Випало {p} мм. Чисте ML каже «{a}», об'єднана модель — «{b}». Дерева рішень не вміють виходити за межі дощів, які бачили часто, а водний баланс уміє.",
       "{p} mm of rain fell. Data-only ML says “{a}”, the combined model says “{b}”. Decision trees cannot go beyond the rain they saw often; the water balance can."], "x.play.same": ["За такої погоди моделі здебільшого згодні.", "In this weather the models mostly agree."],
+    "x.why": ["Чому об'єднана модель так каже", "Why the combined model says so"], "x.why.base": ["Точка відліку: липнева доба без дощу, ETo 4 мм, вологість 50%", "Starting point: a July day with no rain, ETo 4 mm, moisture 50%"], "x.why.sum": ["Прогноз", "Forecast"],
+    "x.g.rain": ["Дощ", "Rain"], "x.g.heat": ["Спека й вітер", "Heat and wind"], "x.g.soil": ["Вологість ґрунту", "Soil moisture"], "x.g.past": ["Погода попередніх днів", "Weather of past days"], "x.g.place": ["Місце і пора року", "Place and season"],
+    "x.ex": ["Що вплинуло на прогноз", "What drove the forecast"], "x.ex.p": ["Шість справжніх діб із тесту. Відлік іде від середнього прогнозу для {n} випадкових діб навчання ({b} мм), кожен чинник додає або віднімає воду, а разом вони точно дають прогноз.",
+      "Six real days from the test. We start from the average forecast for {n} random training days ({b} mm); each factor adds or removes water, and together they give exactly the forecast."],
+    "x.ex.storm": ["Злива", "Storm"], "x.ex.hot": ["Спека, ґрунт вологий", "Heat, moist soil"], "x.ex.hot_dry": ["Спека, ґрунт сухий", "Heat, dry soil"], "x.ex.rain": ["Дощ на сухий ґрунт", "Rain on dry soil"], "x.ex.cool": ["Прохолодна доба", "Cool day"], "x.ex.miss": ["Найбільший промах", "Largest miss"],
+    "x.ex.day": ["{s}, {d}. Дощ {r} мм, ETo {e} мм, вологість {w}%.", "{s}, {d}. Rain {r} mm, ETo {e} mm, moisture {w}%."], "x.ex.truth": ["Насправді", "Actual"], "x.ex.y": ["внесок у прогноз, мм", "contribution to the forecast, mm"],
+    "x.ex.t.storm": ["Тут працює фізика. Обидві моделі бачать, що головне — дощ, але «лише дані» зараховує йому приблизно половину води, бо таких злив у навчанні майже не було.", "Physics is at work here. Both models see that rain matters most, but data-only credits it with about half the water, because training had almost no such storms."],
+    "x.ex.t.hot": ["Воду забирає спека. Внесок дощу від'ємний, бо його не було, а у середню добу трохи падає.", "Heat takes the water. Rain's contribution is negative because there was none, while an average day has a little."],
+    "x.ex.t.hot_dry": ["Спека ще сильніша, але сухий ґрунт віддає воду неохоче, тому вологість стримує втрату. Саме це каже й фізика ФАО-56.", "The heat is even stronger, but dry soil gives up water reluctantly, so moisture holds the loss back. FAO-56 physics says the same."],
+    "x.ex.t.rain": ["Майже весь прогноз пояснює дощ. Тут «лише дані» ближче до правди: перехід до фізики не завжди виграє.", "Rain explains almost the whole forecast. Here data-only is closer to the truth: switching to physics does not always win."],
+    "x.ex.t.cool": ["Дощу не було, але й випаровування майже нульове. Два внески гасять один одного, і запас води не змінюється.", "There was no rain, but almost no evaporation either. The two cancel out and the soil water stays the same."],
+    "x.ex.t.miss": ["У даних води прибуло більше, ніж випало. Схоже, дощ і вологість у реаналізі тут не узгоджені, тому помилилися обидві моделі.", "In the data more water arrived than fell. Rain and moisture in the reanalysis seem inconsistent here, so both models missed."],
+    "x.ex.mean": ["Що важить найбільше загалом", "What matters most overall"], "x.ex.mean.p": ["Середня сила впливу на прогноз об'єднаної моделі на {n} випадкових добах тесту. У дощову добу майже все вирішує дощ. У суху помітні також спека й вологість ґрунту.", "Average strength of influence on the combined model's forecast over {n} random test days. On a wet day rain decides almost everything. On a dry day heat and soil moisture matter too."],
+    "x.ex.dry": ["без дощу (до 1 мм)", "no rain (up to 1 mm)"], "x.ex.wet": ["дощ понад 5 мм", "rain over 5 mm"], "x.ex.abs": ["середній вплив, мм", "average influence, mm"],
+    "x.ex.how": ["Як це пораховано", "How it is calculated"], "x.ex.how.p": ["Внески Шеплі. Ознаки зібрано в п'ять груп, перебрано всі 32 комбінації «група з цього дня чи зі звичайного» й усереднено, скільки додає кожна. Прогноз фізики не рахується окремим чинником: його щоразу складено заново з дощу, випаровування та втрат. Внесок показує, що вплинуло на модель, а не доводить причину в природі.",
+      "Shapley values. Features are grouped into five, all 32 combinations of “group from this day or from a usual one” are tried, and what each adds is averaged. The physics forecast is not a separate factor: it is rebuilt each time from rain, evaporation and losses. A contribution shows what moved the model; it does not prove a cause in nature."],
     "x.ladder": ["Сім способів поєднати фізику й дані", "Seven ways to combine physics and data"], "x.mae": ["похибка на тесті, мм", "test error, mm"],
     "x.test": ["Хто точніший і де", "Who is more accurate, and where"], "x.h1": ["на добу", "1 day"], "x.h2": ["на дві доби", "2 days"],
     "x.t.temporal": ["Майбутні роки", "Future years"], "x.t.new_sites": ["Нові поля", "New fields"], "x.t.south": ["Інший клімат", "Another climate"], "x.t.storms": ["Небачені зливи", "Unseen storms"], "x.t.fcst": ["Прогноз погоди", "Weather forecast"],
@@ -54,7 +70,7 @@
     "x.lim.4": ["Дані й водний баланс — з проєкту HydroBrain. Порівняння способів поєднання, обмеження, класифікація та інтервали — робота FieldTwin.", "The data and the water balance come from the HydroBrain project. The comparison of combinations, the constraints, classification and intervals are FieldTwin work."],
     "x.more": ["П'ять родин моделей (сусіди, регресія, ліс, бустинг, нейромережа)", "Five model families (neighbours, regression, forest, boosting, neural network)"],
   });
-  let R = null, S = { h: "1", test: "temporal", by: "rain", cls: "classify_fcst", m: "fusion", rain: 40, eto: 4, wet: 30 };
+  let R = null, S = { h: "1", test: "temporal", by: "rain", day: "storm", cls: "classify_fcst", m: "fusion", rain: 40, eto: 4, wet: 30 };
   const name = (k) => t("x.m." + k), tone = (k) => T.css({ physics: "--soil", physics_cal: "--soil", data: "--muted", fusion: "--ok", now: "--void", classifier: "--gold" }[k] || "--water");
   const H = () => R.horizons[S.h], n1 = (v) => fmt(v, 2), sign = (v) => (v > 0.05 ? "+" : "") + fmt(v, 1);
   const seg = (key, opts, redraw) => el("div", { class: "seg seg-sm x-seg", role: "group" }, opts.map(([v, label]) => el("button", { type: "button", class: S[key] === v ? "on" : "", "aria-pressed": String(S[key] === v), onclick: () => { S[key] = v; redraw(); } }, label)));
@@ -69,6 +85,16 @@
     let s = 0; for (const [i, u] of [[a, 1 - x], [a + 1, x]]) for (const [j, v] of [[b, 1 - y], [b + 1, y]]) for (const [q, w] of [[c, 1 - z], [c + 1, z]]) s += u * v * w * g(i, j, q);
     return s;
   }
+  /* внески трьох повзунків за Шеплі відносно звичайної доби: ті самі 8 комбінацій, лише на сітці відповідей */
+  const REF = { rain: 0, eto: 4, wet: 50 }, KNOBS = ["rain", "eto", "wet"];
+  function knobs(k) {
+    const f = (bits) => at(k, ...KNOBS.map((n, i) => ((bits >> i) & 1 ? S[n] : REF[n]))), W = [1 / 3, 1 / 6, 1 / 3], size = (b) => (b & 1) + ((b >> 1) & 1) + ((b >> 2) & 1);
+    return { base: f(0), pred: f(7), phi: KNOBS.map((_, i) => { let s = 0; for (let b = 0; b < 8; b++) if (!((b >> i) & 1)) s += W[size(b)] * (f(b | (1 << i)) - f(b)); return s; }) };
+  }
+  function why() {
+    const q = knobs("fusion"), top = Math.max(1, ...q.phi.map(Math.abs)), row = (label, v, cls, bar = true) => el("li", { class: cls }, el("span", {}, label), bar ? el("i", {}, el("u", { class: v < 0 ? "neg" : "pos", style: `width:${(50 * Math.abs(v)) / top}%` })) : el("i", { class: "none" }), el("b", {}, `${sign(v)} ${t("unit.mm")}`));
+    T.fill($("xWhy"), el("h3", {}, t("x.why")), el("ul", { class: "x-why" }, row(t("x.why.base"), q.base, "base", false), KNOBS.map((n, i) => row(t("x." + n).split(",")[0], q.phi[i], "")), row(t("x.why.sum"), q.pred, "sum", false)));
+  }
   const SHOWN = ["physics_cal", "data", "residual", "fusion"];
   const cursor = { id: "xCur", afterDraw(ch) { const x = ch.scales.x, c = ch.ctx; if (ch.$at == null) return; const p = x.getPixelForValue(ch.$at); c.save(); c.strokeStyle = T.css("--text"); c.globalAlpha = 0.5; c.beginPath(); c.moveTo(p, ch.chartArea.top); c.lineTo(p, ch.chartArea.bottom); c.stroke(); c.restore(); } };
   function play() {
@@ -76,6 +102,7 @@
     T.fill($("xVals"), SHOWN.map((k) => T.kpi(`${sign(at(k, S.rain, S.eto, S.wet))} ${t("unit.mm")}`, name(k))));
     const a = at("data", S.rain, S.eto, S.wet), b = at("fusion", S.rain, S.eto, S.wet);
     $("xSay").textContent = S.rain >= 10 && Math.abs(a - b) > 2 ? t("x.play.gap", { p: fmt(S.rain, 0), a: `${sign(a)} ${t("unit.mm")}`, b: `${sign(b)} ${t("unit.mm")}` }) : t("x.play.same");
+    why();
     if (old && old.canvas === $("xPlay") && old.$tone === T.css("--text")) { SHOWN.forEach((k, i) => { old.data.datasets[i].data = data(k); }); old.$at = S.rain; old.update("none"); return; }
     const ch = T.chart("xPlay", { type: "line", plugins: [cursor], data: { datasets: SHOWN.map((k) => ({ label: name(k), data: data(k), borderColor: tone(k), backgroundColor: tone(k), borderWidth: k === "fusion" ? 3.2 : 2, borderDash: k === "physics_cal" ? [6, 4] : [], pointRadius: 0 })) },
       options: { plugins: { legend }, scales: { x: { type: "linear", min: 0, max: 50, title: { display: true, text: t("x.rain") } }, y: { title: { display: true, text: t("x.play.y") } } } } });
@@ -88,6 +115,20 @@
     const sets = [{ label: t("x.mae"), data: IDS.map(v), backgroundColor: IDS.map(tone) }];
     if (k === "fcst") { sets[0].label = t("x.cls.fcst"); sets.unshift({ label: t("x.cls.ideal"), data: IDS.map((m) => o.forecast[m].ideal), backgroundColor: IDS.map((m) => tone(m) + "66") }); }
     T.chart("xBars", { type: "bar", data: { labels: IDS.map(name), datasets: sets }, options: { indexAxis: "y", interaction: { mode: "nearest", axis: "y" }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${n1(c.parsed.x)}` } } }, scales: { x: { min: 0, title: { display: true, text: t("x.mae") } }, y: { grid: { display: false } } } } });
+  }
+  const G5 = ["rain", "heat", "soil", "past", "place"];
+  function day() {
+    const E = R.explain, d = E.days.find((x) => x.key === S.day), m = d.models, mmv = (v) => `${sign(v)} ${t("unit.mm")}`;
+    T.fill($("xDay"), el("p", {}, t("x.ex.p", { n: String(E.n_back), b: fmt(m.fusion.base, 1) })), seg("day", E.days.map((x) => [x.key, t("x.ex." + x.key)]), day),
+      el("p", { class: "x-dayline" }, el("b", {}, t("x.ex.day", { s: t("site." + d.site), d: `${T.dateFull(d.date)} ${d.date.slice(0, 4)}`, r: fmt(d.rain, 0), e: fmt(d.eto, 1), w: fmt(d.wet, 0) }))),
+      el("div", { class: "x-two" }, canvas("xDayC", t("x.ex")), el("div", {}, el("div", { class: "kpis" }, T.kpi(mmv(d.truth), t("x.ex.truth")), T.kpi(mmv(m.fusion.pred), name("fusion")), T.kpi(mmv(m.data.pred), name("data")), T.kpi(mmv(d.physics), name("physics_cal"))), el("p", {}, t("x.ex.t." + d.key)))));
+    T.chart("xDayC", { type: "bar", data: { labels: G5.map((g) => t("x.g." + g)), datasets: ["data", "fusion"].map((k) => ({ label: name(k), data: G5.map((g) => m[k].phi[g]), backgroundColor: tone(k) })) },
+      options: { indexAxis: "y", interaction: { mode: "nearest", axis: "y" }, plugins: { legend, tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${mmv(c.parsed.x)}` } } }, scales: { x: { title: { display: true, text: t("x.ex.y") } }, y: { grid: { display: false } } } } });
+  }
+  function overall() {
+    const E = R.explain, q = E.mean.fusion;
+    T.chart("xMean", { type: "bar", data: { labels: G5.map((g) => t("x.g." + g)), datasets: [["dry", "--gold"], ["wet", "--water"]].map(([k, c]) => ({ label: t("x.ex." + k), data: G5.map((g) => q[k][g]), backgroundColor: T.css(c) })) },
+      options: { indexAxis: "y", interaction: { mode: "nearest", axis: "y" }, plugins: { legend, tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${n1(c.parsed.x)} ${t("unit.mm")}` } } }, scales: { x: { min: 0, title: { display: true, text: t("x.ex.abs") } }, y: { grid: { display: false } } } } });
   }
   function cls() {
     const c = H()[S.cls], ids = Object.keys(c.models), m = c.models[S.m], x = Array.from({ length: 41 }, (_, i) => i / 40);
@@ -118,7 +159,8 @@
     const o = R.horizons["1"], sm = o.small, I = o.intervals, C = o.consistency, sec = (id, title, ...kids) => el("section", { id }, el("h2", {}, t(title)), kids);
     const sl = (k, range) => T.gh.slider("x_" + k, t("x." + k), range, S[k], (v) => { S[k] = v; play(); }).node;
     T.fill($("xMain"),
-      el("section", { class: "full x-play gh-form" }, el("h2", {}, t("x.play")), el("p", {}, t("x.play.p")), el("div", { class: "x-two" }, el("div", {}, sl("rain", [0, 50, 1]), sl("eto", [1, 7, 0.5]), sl("wet", [10, 90, 5]), el("p", { class: "hint" }, t("x.wet.p"))), canvas("xPlay", t("x.play"))), el("div", { class: "kpis", id: "xVals" }), el("p", { id: "xSay", class: "x-say", "aria-live": "polite" })),
+      el("section", { class: "full x-play gh-form" }, el("h2", {}, t("x.play")), el("p", {}, t("x.play.p")), el("div", { class: "x-two" }, el("div", {}, sl("rain", [0, 50, 1]), sl("eto", [1, 7, 0.5]), sl("wet", [10, 90, 5]), el("p", { class: "hint" }, t("x.wet.p"))), canvas("xPlay", t("x.play"))), el("div", { class: "kpis", id: "xVals" }), el("p", { id: "xSay", class: "x-say", "aria-live": "polite" }), el("div", { id: "xWhy" })),
+      R.explain ? el("section", { class: "full" }, el("h2", {}, t("x.ex")), el("div", { id: "xDay" }), el("h3", {}, t("x.ex.mean")), el("p", {}, t("x.ex.mean.p", { n: String(R.explain.n_days) })), canvas("xMean", t("x.ex.mean")), el("details", { class: "more" }, el("summary", {}, t("x.ex.how")), el("p", {}, t("x.ex.how.p")))) : null,
       el("section", { class: "full" }, el("h2", {}, t("x.ladder")), el("p", { class: "hint" }, t("x.by", { n: fmt(o.n.test, 0) })), el("div", { class: "x-ladder" }, IDS.map((k) => el("article", { class: k, style: `--tone:${tone(k)}` }, el("b", {}, name(k)), el("p", {}, t("x.d." + k)), el("span", {}, el("strong", {}, n1(o.temporal[k].mae)), " " + t("x.mae")))))),
       el("section", { class: "full" }, el("h2", {}, t("x.test")), el("div", { id: "xTest" })),
       sec("", "x.small", el("p", {}, t("x.small.p", { r: String(sm.repeats), w: String(sm.wins["1"]) })), canvas("xSmall", t("x.small"))),
@@ -131,7 +173,7 @@
         el("p", { style: "margin-top:1rem" }, el("a", { href: "/twin", onclick: () => { try { localStorage.setItem("twin-tab", "ml"); } catch (_) { /* ok */ } } }, t("x.more") + " →"))));
     const ks = ["physics_cal", "data", "fusion"];
     T.chart("xSmall", { type: "line", data: { labels: sm.seasons, datasets: ks.map((k) => ({ label: name(k), data: sm.mae[k].map((x) => x.mae), borderColor: tone(k), backgroundColor: tone(k), borderWidth: k === "fusion" ? 3 : 2, pointRadius: 3 })) }, options: { plugins: { legend }, scales: { x: { title: { display: true, text: t("x.small.x") }, grid: { display: false } }, y: { min: 0, title: { display: true, text: t("x.mae") } } } } });
-    play(); test(); cls(); errs();
+    play(); if (R.explain) { day(); overall(); } test(); cls(); errs();
   }
   try { const l = localStorage.getItem("agz-lang"); if (l) T.useLang(l); } catch (_) { /* без сховища */ }
   document.querySelectorAll("#langSeg button").forEach((b) => b.addEventListener("click", () => { T.useLang(b.dataset.lang); try { localStorage.setItem("agz-lang", b.dataset.lang); } catch (_) { /* ok */ } render(); }));

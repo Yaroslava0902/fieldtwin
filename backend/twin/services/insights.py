@@ -9,7 +9,6 @@ from agrozone.errors import NotFound
 from ..engine import field_ml
 from ..engine import season as se
 from ..engine.weather_sources import NeedBrowser
-from .season import utcnow
 
 
 class InsightsService:
@@ -29,7 +28,7 @@ class InsightsService:
 
     def _compute(self, field_id):
         ctx = self.seasons.context(field_id)
-        now = utcnow()
+        now = self.seasons.now(field_id)
         out = dict(field_id=field_id, physics_first=True)
         if now < ctx.sowing + timedelta(days=1):
             out.update(correction=dict(status="not_started", n=0, need=field_ml.MIN_READINGS), anomalies=[])

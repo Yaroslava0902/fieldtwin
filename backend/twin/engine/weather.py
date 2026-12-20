@@ -196,5 +196,14 @@ def season_weather(brain, P, start_utc: datetime, end_utc: datetime, prefer_demo
     return wx, wx["_demo"]
 
 
+def weather_at(brain, P, now: datetime, days=61, margin_h=24) -> dict:
+    """Погода для поради «станом на» now. Давня дата — з архіву (там є і наступні дні), недавня й сьогодні — з прогнозу."""
+    start, horizon = now - timedelta(days=days), int(P.get("horizon_h", 72))
+    end = now + timedelta(hours=horizon + margin_h)
+    if end < datetime.now(timezone.utc) - timedelta(days=6):
+        return brain.sources.archive(P["lat"], P["lon"], start.date(), end.date())
+    return brain._weather(P, start, horizon)
+
+
 def climate_years():
     return _table()[1]

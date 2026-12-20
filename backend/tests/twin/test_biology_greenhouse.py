@@ -166,3 +166,26 @@ def test_quick_advice_advanced_mode(client):
     assert sand["moisture"]["available_water_pct"] > clay["moisture"]["available_water_pct"]
     assert ask(sand=300).status_code >= 400
     assert ask(lat=3).json()["code"] == "param_locked"
+
+
+def test_example_plot_lives_on_its_own_date(client):
+    """Ділянка-приклад: «сьогодні» пересувається, сезон триває, пізніших записів ще немає."""
+    plot = client.post("/api/twin/plots", json=dict(name="p", lat=49.23, lon=28.47, area_m2=200)).json()
+    s = client.post(f"/api/twin/plots/{plot['id']}/seasons", json=dict(crop="tomato", sowing_date="2025-05-15")).json()
+    base = f"/api/twin/seasons/{s['field_id']}"
+    for day in ("2025-07-02", "2025-08-04"):
+        client.post(base + "/journal", json=dict(kind="irrigation", time=f"{day}T06:00:00Z", payload=dict(amount_mm=25)))
+    assert client.get(base + "/simulation").json()["status"] == "finished"
+    assert client.put(base + "/as-of", json=dict(as_of="2025-07-20T06:00:00Z")).status_code == 200
+    sim = client.get(base + "/simulation").json()
+    assert sim["status"] == "running" and sim["water"]["date"][-1] in ("2025-07-19", "2025-07-20") and sim["totals"]["irr"] == 25
+    adv = client.post(base + "/advice", json={}).json()
+    assert adv["time_local"].startswith("2025-07-20") and len(client.get(base + "/journal").json()) == 1
+    assert client.post(base + "/irrigation-plan", json={}).json()["days"][0]["date"] == "2025-07-20"
+    r = client.post(base + "/scenarios", json={})
+    assert r.status_code == 200, r.text
+    assert r.json()["mode"] == "forecast"
+    client.put(base + "/as-of", json=dict(as_of="2025-08-10T06:00:00Z"))
+    assert len(client.get(base + "/journal").json()) == 2 and client.get(base + "/simulation").json()["totals"]["irr"] == 50
+    r = client.put(base + "/as-of", json=dict(as_of="2100-01-01T00:00:00Z"))
+    assert r.status_code == 400 and r.json()["code"] == "as_of_range"

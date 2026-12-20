@@ -85,6 +85,7 @@
   function renderSelector() {
     renderKinds();
     const sel = $("seasonSel");
+    T.demoBar();
     if (!state.tree.length) { T.fill(sel, el("option", { value: "" }, t("season.none"))); T.renderNav(); return; }
     T.fill(sel, state.tree.flatMap((p) => (p.seasons.length ? p.seasons.map((s) => el("option", { value: s.field_id, selected: s.field_id === state.fid }, `${p.name} · ${T.seasonLabel(s)}`))
       : [el("option", { value: "plot:" + p.id, selected: !state.fid && state.plotId === p.id }, `${p.name} (${t("season.no_seasons")})`)])));
@@ -229,7 +230,7 @@
       T.openTab(tab);
       // прийшли зі сторінки «Мої поля» з наміром створити ділянку / сезон
       let want = null; try { want = localStorage.getItem("twin-intent"); localStorage.removeItem("twin-intent"); } catch (_) { /* ok */ }
-      if (want && want.startsWith("plot")) T.newPlot(want.split(":")[1] || "field"); else if (want === "season") T.newSeason();
+      if (want && want.startsWith("plot")) T.newPlot(want.split(":")[1] || "field"); else if (want === "season") T.newSeason(); else if (want === "demo") await T.demo();
     } catch (e) {
       T.fail(e);
       T.fill($("tabs"), el("main", { class: "tab" }, el("section", { class: "full empty-state" }, el("h2", {}, t("conn.title")),

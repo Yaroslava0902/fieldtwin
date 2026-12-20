@@ -151,7 +151,10 @@ class Store:
         if kind:
             sql += " AND kind=?"
             args.append(kind)
-        return [self._entry(r) for r in self._all(sql + " ORDER BY time, created_at", args)]
+        rows = [self._entry(r) for r in self._all(sql + " ORDER BY time, created_at", args)]
+        season = self._one("SELECT * FROM seasons WHERE field_id=?", (field_id,))
+        as_of = season and (self._season(season).get("meta") or {}).get("as_of")  # ділянка-приклад: пізніших записів ще «не було»
+        return [e for e in rows if to_utc_iso(e["time"]) <= to_utc_iso(as_of)] if as_of else rows
 
     def active_entries(self, field_id) -> list[dict]:
         return self.entries(field_id, include_voided=False)

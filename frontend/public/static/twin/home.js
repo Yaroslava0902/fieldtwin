@@ -7,6 +7,7 @@
     "h.title": ["Чи поливати сьогодні? Що сіяти далі?", "Irrigate today? What to plant next?"],
     "h.lead": ["Розрахунок для вашого поля, саду чи теплиці: за погодою, ґрунтом і тим, що ви самі виміряли.", "Calculations for your field, orchard or greenhouse, from weather, soil and your own measurements."],
     "h.cta": ["Відкрити двійник", "Open the twin"],
+    "h.demo": ["Подивитися на прикладі", "See an example"],
     "h.twin": ["Цифровий двійник", "Digital twin"],
     "h.twin.p": ["Повторює вашу ділянку в розрахунку: воду в ґрунті, ріст рослини, погоду, а в теплиці ще й мікроклімат. Працює і для десяти соток, і для десяти гектарів.", "Mirrors your plot in calculation: soil water, plant growth, weather and, for a greenhouse, its microclimate. Works for a garden and for ten hectares."],
     "h.twin.by": ["Авторський проєкт Yaroslava Stetsenko", "A project by Yaroslava Stetsenko"],
@@ -29,5 +30,6 @@
   }
   document.querySelectorAll("#langSeg button").forEach((b) => b.addEventListener("click", () => { T.useLang(b.dataset.lang); try { localStorage.setItem("agz-lang", b.dataset.lang); } catch (_) { /* ok */ } render(); }));
   $("themeBtn").addEventListener("click", () => { const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"; document.documentElement.setAttribute("data-theme", next); try { localStorage.setItem("agz-theme", next); } catch (_) { /* ok */ } });
+  $("demoLink").addEventListener("click", () => { try { localStorage.setItem("twin-intent", "demo"); } catch (_) { /* без сховища відкриється звичайний двійник */ } });
   render();
 })();

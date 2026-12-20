@@ -12,9 +12,8 @@ from hydrobrain.sources import SourceError
 
 from ..engine import irrigation_plan as plan
 from ..engine import season as se
-from ..engine.weather import demo_hourly
+from ..engine.weather import demo_hourly, weather_at
 from ..engine.weather_sources import NeedBrowser
-from .season import utcnow
 
 PLAN_DAYS = 7
 
@@ -27,6 +26,8 @@ class IrrigationService:
     # ------------------------------------------------------------------ порада HydroBrain (72 год)
     def advice(self, field_id, now=None) -> dict:
         """now — «станом на» (машина часу для завершених сезонів); None — зараз."""
+        if now is None and self.seasons.as_of(field_id):
+            now = self.seasons.now(field_id)
         if now is not None:
             self._rewind(field_id, now)
         self._forget_other_weather(field_id)
@@ -38,11 +39,10 @@ class IrrigationService:
         start = self._season_state(field_id)
         if self._greenhouse(field_id):
             return self._greenhouse_advice(field_id, now, offline)
-        if rain and not offline:
+        if (rain or now) and not offline:
             try:
                 f = self.brain.load_field(field_id)
-                t_now = now or datetime.now(timezone.utc)
-                weather = self.brain._weather(f["params"], t_now - timedelta(days=61), int(f["params"].get("horizon_h", 72)))
+                weather = weather_at(self.brain, f["params"], now or datetime.now(timezone.utc))
                 n = se.apply_rain_gauge(weather, weather["times"], rain)
                 if n:
                     notes.append(dict(code="rain_gauge_used", n=n))
@@ -118,7 +118,7 @@ class IrrigationService:
         wx = None
         if not offline:
             try:
-                wx = self.brain._weather(P, t_now - timedelta(days=61), int(P.get("horizon_h", 72)))
+                wx = weather_at(self.brain, P, t_now)
             except NeedBrowser:
                 raise
             except SourceError:
@@ -150,7 +150,7 @@ class IrrigationService:
     def weekly_plan(self, field_id, start_hour=6.0, members=None, as_of=None) -> dict:
         """as_of — «станом на» (для завершеного сезону: що двійник запланував би того дня); None — зараз."""
         ctx = self.seasons.context(field_id)
-        now = se.utc(as_of) if as_of else utcnow()
+        now = se.utc(as_of) if as_of else self.seasons.now(field_id)
         t0 = max(now, ctx.sowing)
         t1 = min(ctx.season_end, t0 + timedelta(days=PLAN_DAYS))
         if t0 >= ctx.season_end:

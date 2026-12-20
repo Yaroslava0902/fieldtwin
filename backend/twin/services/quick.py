@@ -10,7 +10,7 @@ from hydrobrain import HydroBrain, input_schema
 from hydrobrain.sources import SourceError
 
 from ..engine import crops, phenology
-from ..engine.weather import demo_hourly
+from ..engine.weather import demo_hourly, weather_at
 from ..engine.weather_sources import NeedBrowser
 from .fields import LOCKED_PARAMS
 
@@ -45,9 +45,9 @@ def advise(main: HydroBrain, inputs: dict, theta=None, depth_cm=20.0, as_of=None
             brain.add_sensor_reading(fid, float(theta), depth_cm=float(depth_cm), time=(now - timedelta(hours=1)).isoformat())
         demo = None
         try:
-            weather = brain._weather(P, now - timedelta(days=61), int(P.get("horizon_h", 72))) if as_of is None else None
-            if weather is None:
-                raise SourceError("as_of")
+            if now > datetime.now(timezone.utc) + timedelta(hours=2) or getattr(main.sources, "offline", False):
+                raise SourceError("as_of")  # майбутня дата: лише типовий клімат
+            weather = weather_at(brain, P, now)
             out = brain.recommend(fid, now=now, weather=weather)
         except NeedBrowser:
             raise

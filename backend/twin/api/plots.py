@@ -37,6 +37,10 @@ class SeasonPatch(BaseModel):
     planting_year: int | None = Field(default=None, ge=1900, le=2100)
 
 
+class AsOfIn(BaseModel):
+    as_of: str
+
+
 class FarmIn(BaseModel):
     name: str = ""
     data: dict[str, Any] = {}
@@ -99,6 +103,15 @@ def delete_plot(plot_id: str):
 @router.patch("/seasons/{field_id}")
 def patch_season(field_id: str, body: SeasonPatch):
     return twin().fields.update_season(field_id, **body.model_dump(exclude_unset=True))
+
+
+@router.put("/seasons/{field_id}/as-of")
+def set_as_of(field_id: str, body: AsOfIn):
+    """Ділянка-приклад: пересунути її «сьогодні»."""
+    t = twin()
+    out = t.fields.set_as_of(field_id, body.as_of)
+    t.journal.resync(field_id)
+    return out
 
 
 @router.delete("/seasons/{field_id}")

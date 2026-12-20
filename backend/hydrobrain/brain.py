@@ -412,8 +412,9 @@ class HydroBrain:
             try:
                 arc = self.sources.archive(P["lat"], P["lon"], start.date(), (wx["times"][0] - timedelta(days=1)).date())
                 wx = _concat_weather(arc, wx)
-            except SourceError:
-                pass
+            except SourceError as e:
+                if getattr(e, "must_reach_user", False):  # погоду ще несе браузер: не ховати, інакше ряд лишиться коротким
+                    raise
         return wx
 
     # ------------------------------------------------------------------ головне
