@@ -134,7 +134,7 @@
 
 /* ML-лабораторія без scikit-learn: сервер працює, запуск розрахунку недоступний */
 T.L({
-  "msg.ml_public_off": ["На спільному сервері навчання вимкнено: воно кілька хвилин займає весь процесор. Запустіть FieldTwin на своєму комп'ютері (python run.py), там воно працює.", "Training is off on the shared server: it occupies the whole processor for minutes. Run FieldTwin on your own computer (python run.py) to use it."],
+  "msg.ml_public_off": ["Повний перерахунок на спільному сервері вимкнено: він зайняв би його приблизно на пів години. Натисніть «Швидкий перерахунок» або запустіть FieldTwin на своєму комп'ютері (python run.py).", "The full rerun is off on the shared server: it would occupy it for about half an hour. Use the quick rerun or run FieldTwin on your own computer (python run.py)."],
   "msg.weather_needed": ["Не вдалося отримати погоду: браузер не зміг передати відповідь Open-Meteo серверу. Оновіть сторінку; якщо не допоможе, вимкніть для цього сайту блокувальник реклами.", "Could not get the weather: the browser failed to pass the Open-Meteo reply to the server. Reload the page; if that does not help, disable the ad blocker for this site."],
   "msg.backup_invalid": ["Це не копія FieldTwin або файл пошкоджено. Ваші теперішні дані не змінено.", "This is not a FieldTwin copy, or the file is damaged. Your current data is unchanged."],
   "msg.too_large": ["Файл завеликий (понад 16 МБ).", "The file is too large (over 16 MB)."],

@@ -35,7 +35,7 @@
     "ov.les.frost": ["Сезон обірвав мороз {d}.", "Frost ended the season on {d}."],
     "ov.next": ["Що далі", "What next"], "ov.next.p": ["Записаний урожай уточнює модель, а історія культур підказує, що сіяти далі.", "A recorded yield refines the model, and the crop history suggests what to plant next."],
     "ov.next.yield": ["Записати врожай", "Record the yield"], "ov.next.crop": ["Підібрати наступну культуру", "Choose the next crop"], "ov.next.season": ["Новий сезон", "New season"], "ov.next.sc": ["Порівняти режими поливу", "Compare irrigation regimes"],
-    "ov.pro": ["Чого чекати", "What to expect"], "ov.pro.p": ["Розрахунок на типовому кліматі вашої місцевості, без поливу. Щойно сезон почнеться, тут з'явиться порада на сьогодні.", "Calculated on the typical local climate, without irrigation. Once the season starts, today's advice appears here."],
+    "ov.pro": ["Чого чекати", "What to expect"], "ov.pro.p": ["Розрахунок на майбутній сезон, без поливу. Щойно сезон почнеться, тут з'явиться порада на сьогодні.", "Calculated for the coming season, without irrigation. Once the season starts, today's advice appears here."],
     "ov.pro.sow": ["сівба або висадка", "sowing or planting"], "ov.pro.prep": ["Підготуватися", "Prepare"],
     "ov.pro.prep.p": ["До початку сезону варто уточнити ґрунт, зібрати схему поливу й перевірити, чи вистачить тиску.", "Before the season, refine the soil, build the irrigation layout and check the pressure."],
     "ov.start": ["З чого почнемо?", "Where do we start?"],

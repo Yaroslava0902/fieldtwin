@@ -125,11 +125,21 @@ T.busy = async function (key, fn) {
 };
 
 /* ---------------------------------------------------------------- сервер */
+T.VERSION = "2.5.0";   // та сама, що __version__ сервера (звіряє тест)
+/* Сервер уже новий, а сторінку відкрито до оновлення: одна смуга з кнопкою, без втрати введеного. */
+function checkVersion(r) {
+  const v = r.headers && r.headers.get && r.headers.get("X-FieldTwin");
+  if (!v || v === T.VERSION || !document.body || T.$("updateBar")) return;
+  const seen = "ft-reloaded-" + v; let tried = false; try { tried = !!sessionStorage.getItem(seen); } catch (_) { /* без сховища */ }
+  if (tried) return;      // уже оновлювали: нові сторінки ще не розійшлися, не набридаємо
+  document.body.prepend(T.el("div", { id: "updateBar", role: "status" }, T.el("span", {}, T.t("upd.text")), T.el("button", { type: "button", onclick: () => { try { sessionStorage.setItem(seen, "1"); } catch (_) { /* ok */ } location.reload(); } }, T.t("upd.go"))));
+}
 /* Один запит без повторів. Мережеві й доменні помилки — винятком із кодом для перекладу. */
 async function call(path, opts = {}) {
   let r;
   try { r = await fetch(T.API + path, { headers: { "Content-Type": "application/json" }, ...opts, body: opts.body ? JSON.stringify(opts.body) : undefined }); }
   catch (_) { const err = new Error("server_unreachable"); err.code = "server_unreachable"; throw err; }   // мережа/сервер недоступні
+  checkVersion(r);
   let data = null; try { data = await r.json(); } catch (_) { /* порожня відповідь */ }
   if (!r.ok) {
     const err = new Error((data && typeof data.detail === "string" && data.detail) || "HTTP " + r.status);
@@ -351,7 +361,7 @@ T.heroFor = function (name) {
 
 /* ---------------------------------------------------------------- спільні рядки */
 T.L({
-  "brand.twin": ["Цифровий двійник поля", "Digital field twin"], "nav.twin": ["Цифровий двійник", "Digital twin"], "nav.greenhouse": ["Теплиця", "Greenhouse"], "nav.agrozone": ["Сівозміна · AgroZone", "Crop rotation · AgroZone"], "f.projects": ["Три проєкти", "Three projects"],
+  "brand.twin": ["Цифровий двійник поля", "Digital field twin"], "nav.twin": ["Цифровий двійник", "Digital twin"], "upd.text": ["Сайт оновився, а ця сторінка ще стара.", "The site was updated but this page is still the old one."], "upd.go": ["Оновити сторінку", "Reload the page"], "nav.greenhouse": ["Теплиця", "Greenhouse"], "nav.ml": ["Фізика + дані", "Physics + data"], "nav.agrozone": ["Сівозміна · AgroZone", "Crop rotation · AgroZone"], "f.projects": ["Три проєкти", "Three projects"],
   "nav.rotation": ["Аналіз сівозміни", "Crop-rotation analysis"], theme: ["Тема", "Theme"],
   ok: ["Гаразд", "OK"], cancel: ["Скасувати", "Cancel"], save: ["Зберегти", "Save"], delete: ["Видалити", "Delete"], create: ["Створити", "Create"],
   "tab.journal": ["Журнал", "Journal"], "tab.irrigation": ["Полив", "Irrigation"], "tab.water": ["Вода і сценарії", "Water & scenarios"],

@@ -1,11 +1,12 @@
 # FieldTwin
 
-Версія **2.4.0**. Некомерційний університетський проєкт. Три окремі проєкти під одним дахом:
+Версія **2.5.0**. Некомерційний університетський проєкт. Три окремі проєкти під одним дахом:
 
 | Сторінка | Що це | Хто |
 |---|---|---|
 | `/twin` | **Цифровий двійник** поля, саду чи теплиці: вода, ріст, мікроклімат, порада на сьогодні | Yaroslava Stetsenko |
 | `/greenhouse` | **Теплиця наживо**, частина двійника: 3D-теплиця, повзунки, клімат усередині перераховується одразу | Yaroslava Stetsenko |
+| `/ml` | **Фізика + дані**: гібридний прогноз вологості, порівняння й перевірки, повзунки | Yaroslava Stetsenko; дані й водний баланс — HydroBrain |
 | `/agrozone` | **AgroZone**: порівняння сівозмін на 40+ роках погоди NASA (NASA Space Apps Challenge 2026) | Yaroslava Stetsenko, Mykhailo Ivantsov, Alina Shevchenko |
 | `/hydrobrain` | **HydroBrain**: ядро поради поливу, порада однією формою (Lviv Data Science Summer School 2026) | Alina Shevchenko, Yaroslava Stetsenko, Maksym Klymenko, Yaroslav Dzuibenko, Ruslan Korytich, Maryna Bondarenko |
 
@@ -66,7 +67,7 @@ python backend/scripts/check_env.py        # покаже версію Python, �
 | `AGROZONE_DATA` | каталог даних (поля HydroBrain, `twin.sqlite`, кеш у `cache/`); типово `agrozone_data` |
 | `OPEN_METEO_API_KEY` | ключ Open-Meteo (необов'язково); з ним погоду бере сервер, а не браузер |
 | `FIELDTWIN_SERVER_METEO=1` | сервер спершу сам питає Open-Meteo без ключа (для скриптів без браузера) |
-| `FIELDTWIN_PUBLIC=1` | спільний сервер: вимикає навчання ML-лабораторії (стоїть у `Dockerfile`) |
+| `FIELDTWIN_PUBLIC=1` | спільний сервер: лишає в ML-лабораторії тільки швидкий перерахунок (стоїть у `Dockerfile`) |
 | `AGROZONE_OFFLINE=1` | без мережі: кеш джерел, а для двійника — демо-клімат ERA5-Land (завжди позначений у інтерфейсі) |
 
 Аналіз сівозміни потребує кліматичного ряду NASA POWER (онлайн або з кешу: `python backend/scripts/prefetch_field.py 49.25 31.95`).
@@ -102,6 +103,8 @@ ruff check .
 
 Поведінка сторінки `/data` у браузерній логіці (діалоги, форми, імпорт) перевіряється скриптом без браузера:
 `AGROZONE_DATA=$(mktemp -d) python run.py --offline --no-browser` і в іншому терміналі `node frontend/tests/data_page_e2e.cjs` (потрібен Node 18+, порожній каталог даних).
+
+«Фізика + дані»: `cd backend && python -m twin.engine.ml_hybrid` (≈ 7 хв) → `backend/twin/data/ml_hybrid.json`; ноутбук — `backend/notebooks/make_hybrid_notebook.py`.
 
 ML-лабораторія: `cd backend && python -m twin.engine.ml_lab` (≈ 3 хв) → `backend/twin/data/ml_results_h1.json`; ноутбук — `backend/notebooks/make_notebook.py`.
 

@@ -339,10 +339,15 @@ def main():
     warnings.filterwarnings("ignore", category=np.exceptions.RankWarning) if hasattr(np, "exceptions") else None
     h = int(sys.argv[1]) if len(sys.argv) > 1 else 1
     quick = "--quick" in sys.argv
-    res = run(h, quick)
+    as_json = "--json" in sys.argv  # сервер читає кроки рядками JSON (twin/api/ml.py)
+    res = run(h, quick, (lambda x: print(json.dumps(x), flush=True)) if as_json else print)
     OUT.mkdir(exist_ok=True)
     path = OUT / f"ml_results_h{h}{'_quick' if quick else ''}.json"
-    path.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    tmp = path.with_suffix(".tmp")  # сторінка не має прочитати наполовину записаний файл
+    tmp.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    tmp.replace(path)
+    if as_json:
+        return
     print("saved", path, f"({res['seconds']} s)")
     for c in res["conclusions"]:
         print("•", c)

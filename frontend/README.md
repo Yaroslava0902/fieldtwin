@@ -8,6 +8,7 @@
 * `static/twin/effect.js` — панель «Що ця схема дає полю».
 * `static/twin/gh_model.js` — модель теплиці в браузері, копія `backend/twin/engine/greenhouse.py`: змінюєте одну, змініть і другу
   (звіряє `backend/tests/twin/test_greenhouse_js.py`); `gh_ui.js` — повзунки й графіки, `gh_scene.js` — 3D, `greenhouse.js` — сторінка.
+* `static/twin/mlx.js` — сторінка `/ml` «Фізика + дані».
 * `build.mjs` — складає `public/` і `docs/` у `dist/` для Cloudflare (`npm run build` у корені).
 * `tests/` — перевірки сторінок проти запущеного сервера.
 

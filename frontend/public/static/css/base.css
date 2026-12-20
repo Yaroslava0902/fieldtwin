@@ -185,3 +185,8 @@ input[type=file]::file-selector-button { font: 600 .92rem var(--font); border: 1
 .home-how h2 { color: var(--heading); font-size: 1.3rem; }
 @media (max-width: 800px) { .home-main, .home-two { grid-template-columns: minmax(0, 1fr); } .home { gap: 28px; padding-top: 28px; } .footer-main { grid-template-columns: minmax(0, 1fr); } }
 button, input, select { font-family: inherit; }
+
+/* сайт оновився, поки сторінка була відкрита */
+#updateBar { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 3000; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: center; width: max-content; max-width: calc(100vw - 24px);
+  padding: 10px 12px 10px 18px; border-radius: 16px; background: var(--heading); color: var(--bg); box-shadow: var(--shadow); font-weight: 600; }
+#updateBar button { border: 0; border-radius: 999px; padding: 8px 16px; background: var(--accent); color: var(--accent-ink); font: 700 1rem var(--font); cursor: pointer; }

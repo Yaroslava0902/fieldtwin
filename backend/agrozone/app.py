@@ -27,7 +27,8 @@ ROOT = Path(__file__).resolve().parents[2]
 UI_DIR = Path(os.environ.get("FIELDTWIN_FRONTEND") or ROOT / "frontend" / "public")
 DOCS_DIR = Path(os.environ.get("FIELDTWIN_DOCS") or ROOT / "docs")
 PAGES = {"/": "index", "/twin": "twin", "/agrozone": "agrozone", "/hydrobrain": "hydrobrain", "/fields": "fields",
-         "/data": "data", "/greenhouse": "greenhouse", "/rotation": "agrozone"}  # /rotation — адреса з попередніх версій
+         "/data": "data", "/greenhouse": "greenhouse", "/ml": "ml",
+         "/rotation": "agrozone"}  # /rotation — адреса з попередніх версій
 MAX_BODY = 16 * 1024 * 1024
 
 
@@ -54,6 +55,7 @@ class SessionMiddleware:
             if message["type"] == "http.response.start":
                 headers = MutableHeaders(scope=message)
                 headers["Cache-Control"] = "no-store"
+                headers["X-FieldTwin"] = __version__  # сторінка звіряє зі своєю версією і пропонує оновитися
                 twin = deps._override or ctx["twin"]
                 if twin is not None and twin.brain.sources.pending():
                     headers["X-Weather-Needed"] = "1"

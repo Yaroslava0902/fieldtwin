@@ -4,6 +4,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -19,7 +21,7 @@ def test_journal_links_to_data_page(client):
 
 
 def test_three_projects_are_separate_and_credited(client):
-    for page in ("/", "/twin", "/agrozone", "/hydrobrain", "/fields", "/data", "/greenhouse"):
+    for page in ("/", "/twin", "/agrozone", "/hydrobrain", "/fields", "/data", "/greenhouse", "/ml"):
         html = client.get(page).text
         assert all(f'href="{u}"' in html for u in ("/twin", "/greenhouse", "/agrozone", "/hydrobrain")), page
     agrozone = client.get("/agrozone").text
@@ -80,3 +82,42 @@ def test_all_pages_share_template(client):
         assert "/static/css/base.css" in html, page
     css = client.get("/static/css/base.css").text
     assert ".hero {" in css and ".footer {" in css
+
+
+def test_page_and_server_versions_match(client):
+    from agrozone import __version__
+
+    core = client.get("/static/twin/core.js").text
+    assert f'T.VERSION = "{__version__}"' in core  # інакше кожен відвідувач бачив би «Сайт оновився»
+    assert client.get("/api/twin/session").headers["X-FieldTwin"] == __version__
+
+
+def test_public_server_runs_quick_ml_only(client, monkeypatch, tmp_path):
+    import time
+
+    from twin.api import ml
+    from twin.engine import ml_lab
+
+    if ml_lab.SKLEARN_ERROR:
+        pytest.skip("немає scikit-learn")
+    monkeypatch.setenv("FIELDTWIN_PUBLIC", "1")
+    monkeypatch.setattr(ml_lab, "OUT", tmp_path)
+    monkeypatch.setattr(ml, "BACKEND", tmp_path)  # замість справжнього навчання — короткий модуль із тими самими рядками
+    (tmp_path / "twin" / "engine").mkdir(parents=True)
+    (tmp_path / "twin" / "engine" / "ml_lab.py").write_text(
+        "import json, pathlib, sys\n"
+        "assert sys.argv[1:] == ['1', '--json', '--quick']\n"
+        "print(json.dumps(dict(code='ml_spatial')))\n"
+        "pathlib.Path('ml_results_h1_quick.json').write_text('{}')\n",
+        encoding="utf-8",
+    )
+    r = client.post("/api/twin/ml/run", json=dict(h=1, quick=False))
+    assert r.status_code == 400 and r.json()["code"] == "ml_public_off"
+    assert client.post("/api/twin/ml/run", json=dict(h=1, quick=True)).status_code == 200
+    for _ in range(100):
+        s = client.get("/api/twin/ml/status").json()
+        if not s["running"]:
+            break
+        time.sleep(0.1)
+    assert s["error"] is None and s["log"][-1] == dict(code="ml_spatial") and not s["full"]
+    assert client.post("/api/twin/ml/run", json=dict(h=1, quick=True)).json()["reused"]
