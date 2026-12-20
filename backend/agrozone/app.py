@@ -27,7 +27,8 @@ ROOT = Path(__file__).resolve().parents[2]
 UI_DIR = Path(os.environ.get("FIELDTWIN_FRONTEND") or ROOT / "frontend" / "public")
 DOCS_DIR = Path(os.environ.get("FIELDTWIN_DOCS") or ROOT / "docs")
 PAGES = {"/": "index", "/twin": "twin", "/agrozone": "agrozone", "/hydrobrain": "hydrobrain", "/fields": "fields",
-         "/data": "data", "/greenhouse": "greenhouse", "/rotation": "agrozone"}  # /rotation — адреса з попередніх версій
+         "/data": "data", "/greenhouse": "greenhouse", "/ml": "ml",
+         "/rotation": "agrozone"}  # /rotation — адреса з попередніх версій
 MAX_BODY = 16 * 1024 * 1024
 
 

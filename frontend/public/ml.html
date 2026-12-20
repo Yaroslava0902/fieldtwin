@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HydroBrain — FieldTwin</title>
+<link rel="icon" type="image/svg+xml" href="/static/img/logo.svg">
+<link rel="stylesheet" href="/static/css/base.css">
+<link rel="stylesheet" href="/static/twin/twin.css">
+<script>
+  // тема й мова — ті самі налаштування, що й на інших сторінках
+  (function () {
+    var t = null, l = null;
+    try { t = localStorage.getItem("agz-theme"); l = localStorage.getItem("agz-lang"); } catch (e) {}
+    if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+    document.documentElement.lang = l === "en" ? "en" : "uk";
+  })();
+</script>
+</head>
+<body data-project="twin">
+<header class="topbar">
+  <a class="brand" href="/" aria-label="FieldTwin">
+    <img src="/static/img/logo.svg" alt="" aria-hidden="true">
+    <span><b>FieldTwin</b><small data-t="x.title"></small></span>
+  </a>
+  <nav class="topnav" aria-label="FieldTwin">
+    <a href="/twin" data-t="nav.twin"></a>
+    <a href="/greenhouse" data-t="nav.greenhouse"></a>
+    <a href="/ml" class="on" data-t="nav.ml"></a>
+    <a href="/agrozone" data-t="nav.agrozone"></a>
+    <a href="/hydrobrain">HydroBrain</a>
+  </nav>
+  <div class="top-actions">
+    <div class="seg seg-sm" role="group" aria-label="Language" id="langSeg">
+      <button type="button" data-lang="uk">UA</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" data-t-title="theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>
+        <g class="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></g></svg>
+    </button>
+  </div>
+</header>
+<div class="hero hero-app" id="top">
+  <div class="hero-inner">
+    <h1 data-t="x.title"></h1>
+    <p class="lead" data-t="x.lead"></p>
+  </div>
+</div>
+<div id="status" role="alert"></div>
+<div id="busy" hidden><span class="spin"></span><span id="busyText"></span></div>
+<main class="tab x-page" id="xMain"></main>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-main">
+      <div class="footer-section"><h2 data-t="f.project"></h2><p><span data-t="f.author"></span> <b>Yaroslava Stetsenko</b></p></div>
+      <div class="footer-section"><h2 data-t="f.projects"></h2><p><a href="/twin" data-t="nav.twin"></a></p><p><a href="/agrozone" data-t="nav.agrozone"></a></p><p><a href="/hydrobrain">HydroBrain</a></p></div>
+      <div class="footer-section"><h2 data-t="f.sources"></h2><p>Open-Meteo · MET Norway · NASA POWER</p><p>ERA5-Land · ISRIC SoilGrids · NASA MODIS</p></div>
+    </div>
+    <div class="footer-meta">
+      <p data-t="f.disclaimer"></p>
+      <p class="credits">Leaflet · Chart.js · three.js · © OpenStreetMap · <a href="https://bootstrapmade.com/" rel="noopener" target="_blank">BootstrapMade</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="/vendor/chartjs/chart.umd.min.js"></script>
+<script src="/static/twin/core.js"></script>
+<script src="/static/twin/messages.js"></script>
+<script src="/static/twin/gh_model.js"></script>
+<script src="/static/twin/gh_ui.js"></script>
+<script src="/static/twin/mlx.js"></script>
+</body>
+</html>

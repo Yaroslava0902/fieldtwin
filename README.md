@@ -1,11 +1,12 @@
 # FieldTwin
 
-Версія **2.4.2**. Некомерційний університетський проєкт. Три окремі проєкти під одним дахом:
+Версія **2.5.0**. Некомерційний університетський проєкт. Три окремі проєкти під одним дахом:
 
 | Сторінка | Що це | Хто |
 |---|---|---|
 | `/twin` | **Цифровий двійник** поля, саду чи теплиці: вода, ріст, мікроклімат, порада на сьогодні | Yaroslava Stetsenko |
 | `/greenhouse` | **Теплиця наживо**, частина двійника: 3D-теплиця, повзунки, клімат усередині перераховується одразу | Yaroslava Stetsenko |
+| `/ml` | **Фізика + дані**: гібридний прогноз вологості, порівняння й перевірки, повзунки | Yaroslava Stetsenko; дані й водний баланс — HydroBrain |
 | `/agrozone` | **AgroZone**: порівняння сівозмін на 40+ роках погоди NASA (NASA Space Apps Challenge 2026) | Yaroslava Stetsenko, Mykhailo Ivantsov, Alina Shevchenko |
 | `/hydrobrain` | **HydroBrain**: ядро поради поливу, порада однією формою (Lviv Data Science Summer School 2026) | Alina Shevchenko, Yaroslava Stetsenko, Maksym Klymenko, Yaroslav Dzuibenko, Ruslan Korytich, Maryna Bondarenko |
 
@@ -102,6 +103,8 @@ ruff check .
 
 Поведінка сторінки `/data` у браузерній логіці (діалоги, форми, імпорт) перевіряється скриптом без браузера:
 `AGROZONE_DATA=$(mktemp -d) python run.py --offline --no-browser` і в іншому терміналі `node frontend/tests/data_page_e2e.cjs` (потрібен Node 18+, порожній каталог даних).
+
+«Фізика + дані»: `cd backend && python -m twin.engine.ml_hybrid` (≈ 7 хв) → `backend/twin/data/ml_hybrid.json`; ноутбук — `backend/notebooks/make_hybrid_notebook.py`.
 
 ML-лабораторія: `cd backend && python -m twin.engine.ml_lab` (≈ 3 хв) → `backend/twin/data/ml_results_h1.json`; ноутбук — `backend/notebooks/make_notebook.py`.
 

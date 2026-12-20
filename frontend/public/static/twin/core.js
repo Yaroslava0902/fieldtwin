@@ -125,7 +125,7 @@ T.busy = async function (key, fn) {
 };
 
 /* ---------------------------------------------------------------- сервер */
-T.VERSION = "2.4.2";   // та сама, що __version__ сервера (звіряє тест)
+T.VERSION = "2.5.0";   // та сама, що __version__ сервера (звіряє тест)
 /* Сервер уже новий, а сторінку відкрито до оновлення: одна смуга з кнопкою, без втрати введеного. */
 function checkVersion(r) {
   const v = r.headers && r.headers.get && r.headers.get("X-FieldTwin");
@@ -361,7 +361,7 @@ T.heroFor = function (name) {
 
 /* ---------------------------------------------------------------- спільні рядки */
 T.L({
-  "brand.twin": ["Цифровий двійник поля", "Digital field twin"], "nav.twin": ["Цифровий двійник", "Digital twin"], "upd.text": ["Сайт оновився, а ця сторінка ще стара.", "The site was updated but this page is still the old one."], "upd.go": ["Оновити сторінку", "Reload the page"], "nav.greenhouse": ["Теплиця", "Greenhouse"], "nav.agrozone": ["Сівозміна · AgroZone", "Crop rotation · AgroZone"], "f.projects": ["Три проєкти", "Three projects"],
+  "brand.twin": ["Цифровий двійник поля", "Digital field twin"], "nav.twin": ["Цифровий двійник", "Digital twin"], "upd.text": ["Сайт оновився, а ця сторінка ще стара.", "The site was updated but this page is still the old one."], "upd.go": ["Оновити сторінку", "Reload the page"], "nav.greenhouse": ["Теплиця", "Greenhouse"], "nav.ml": ["Фізика + дані", "Physics + data"], "nav.agrozone": ["Сівозміна · AgroZone", "Crop rotation · AgroZone"], "f.projects": ["Три проєкти", "Three projects"],
   "nav.rotation": ["Аналіз сівозміни", "Crop-rotation analysis"], theme: ["Тема", "Theme"],
   ok: ["Гаразд", "OK"], cancel: ["Скасувати", "Cancel"], save: ["Зберегти", "Save"], delete: ["Видалити", "Delete"], create: ["Створити", "Create"],
   "tab.journal": ["Журнал", "Journal"], "tab.irrigation": ["Полив", "Irrigation"], "tab.water": ["Вода і сценарії", "Water & scenarios"],

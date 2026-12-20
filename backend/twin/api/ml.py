@@ -17,7 +17,7 @@ from pydantic import BaseModel, Field
 
 from agrozone.errors import NotFound, UserError
 
-from ..engine import ml_lab
+from ..engine import ml_hybrid, ml_lab
 
 router = APIRouter()
 _job = dict(running=False, log=[], error=None)
@@ -45,6 +45,12 @@ def results(h: int = 1, quick: bool = False):
         if _path(h, q).exists():
             return json.loads(_path(h, q).read_text(encoding="utf-8"))
     raise NotFound("ml_results", f"h{h}")
+
+
+@router.get("/ml/hybrid")
+def hybrid():
+    """Збережені результати «фізика + дані» (python -m twin.engine.ml_hybrid) для сторінки /ml."""
+    return json.loads(ml_hybrid.OUT.read_text(encoding="utf-8"))
 
 
 @router.get("/ml/status")
