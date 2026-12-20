@@ -460,7 +460,7 @@ class Resolver:
             P["structure"] = "medium"
 
         if P["sand"] + P["clay"] > 100:
-            raise ValueError("Сума часток піску та глини не може перевищувати 100%")
+            raise ValueError("Сума часток піску та глини не може перевищувати 100%. Вкажіть обидва значення: якщо одне порожнє, для нього взято типове")
         # Check the effective constants, including a derived counterpart.
         from .soil import saxton_rawls
         hyd = saxton_rawls(P["sand"], P["clay"], P["om"], P["bd"])

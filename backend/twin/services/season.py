@@ -72,6 +72,18 @@ class SeasonService:
         self._cache, self._lock = {}, threading.Lock()
         self._agro = None
 
+    def as_of(self, field_id):
+        """Власна дата ділянки-прикладу (ISO) або None."""
+        try:
+            return (self.store.season(field_id).get("meta") or {}).get("as_of")
+        except KeyError:
+            return None
+
+    def now(self, field_id):
+        """«Сьогодні» для сезону: ділянка-приклад має свою дату, решта живе за справжнім годинником."""
+        as_of = self.as_of(field_id)
+        return se.utc(as_of) if as_of else utcnow()
+
     # ------------------------------------------------------------------ контекст сезону
     @property
     def agro(self) -> dict:
@@ -226,7 +238,7 @@ class SeasonService:
 
     def _simulate(self, field_id, prefer_demo):
         ctx = self.context(field_id)
-        now = utcnow()
+        now = self.now(field_id)
         projection = now < ctx.sowing + timedelta(days=2)
         end = ctx.season_end if projection else min(now, ctx.season_end)
         wx, source = self.weather(ctx, end, prefer_demo=prefer_demo)
@@ -365,7 +377,7 @@ class SeasonService:
     # ------------------------------------------------------------------ калібрування рослини
     def calibrate_plant(self, field_id) -> dict:
         ctx = self.context(field_id)
-        now = utcnow()
+        now = self.now(field_id)
         if now < ctx.sowing + timedelta(days=2):
             raise UserError("season_not_started")
         end = min(now, ctx.season_end)
@@ -447,7 +459,7 @@ class SeasonService:
     # ------------------------------------------------------------------ сценарії «що якщо»
     def scenarios(self, field_id, horizon_days=None, schedule_mm=20.0, schedule_every_days=5, members=None) -> dict:
         ctx = self.context(field_id)
-        now = utcnow()
+        now = self.now(field_id)
         if now >= ctx.season_end:
             mode, t0, t1 = "retrospective", ctx.sowing, ctx.season_end
         else:
@@ -565,9 +577,12 @@ class SeasonService:
             vals = [r[key] for r in rows if r[key] is not None]
             return None if not vals else dict(med=_round(np.median(vals), 2), lo=_round(min(vals), 2), hi=_round(max(vals), 2))
 
-        series = dict(dates=rows[0]["dates"], med=[], lo=[], hi=[])
-        if rows[0]["aw"]:
-            stack = np.array([r["aw"] for r in rows])
+        longest = max(rows, key=lambda r: len(r["dates"]))
+        series = dict(dates=longest["dates"], med=[], lo=[], hi=[])
+        if longest["aw"]:
+            # у теплий рік культура достигає раніше: після збирання тримаємо останнє значення того року
+            n = len(longest["aw"])
+            stack = np.array([r["aw"] + [r["aw"][-1]] * (n - len(r["aw"])) for r in rows if r["aw"]])
             series.update(
                 med=np.round(np.median(stack, axis=0), 1).tolist(),
                 lo=np.round(stack.min(axis=0), 1).tolist(),

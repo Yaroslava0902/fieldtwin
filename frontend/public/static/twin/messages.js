@@ -42,6 +42,7 @@
     "msg.entry_kind_unknown": ["Невідомий тип запису: {kind}", "Unknown entry type: {kind}"],
     "msg.polygon_invalid": ["Контур: потрібно щонайменше 3 точки з коректними координатами.", "Outline: at least 3 points with valid coordinates are needed."],
     "msg.crop_unknown": ["Невідома культура: {crop}", "Unknown crop: {crop}"],
+    "msg.as_of_range": ["Оберіть дату від {lo} до {hi}.", "Choose a date from {lo} to {hi}."],
     "msg.season_not_started": ["Сезон ще не почався — калібрувати нема за чим.", "The season has not started yet — nothing to calibrate against."],
     "msg.not_found": [(p) => `Не знайдено: ${T.t("what." + p.what)}`, (p) => `Not found: ${T.t("what." + p.what)}`],
     "what.season": ["сезон", "season"], "what.plot": ["ділянка", "plot"], "what.entry": ["запис журналу", "journal entry"], "what.network": ["креслення", "drawing"],

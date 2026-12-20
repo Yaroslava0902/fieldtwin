@@ -31,3 +31,27 @@ def test_constraints_hold_after_training():
     np.testing.assert_allclose(models["fusion"].predict(dry), models["guided"].predict(dry))
     full = np.minimum(models["residual"].predict(wet), wet["P_h"] / mh.mm(wet))
     np.testing.assert_allclose(models["fusion"].predict(wet), full)
+
+
+def test_contributions_add_up_to_the_forecast(client):
+    """Внески Шеплі: сума дає прогноз; модель, яка бачить лише дощ, має внесок лише від дощу."""
+    e = client.get("/api/twin/ml/hybrid").json()["explain"]
+    for d in e["days"]:
+        for m in d["models"].values():
+            assert abs(m["base"] + sum(m["phi"].values()) - m["pred"]) < 0.06
+    d = md.view(md.load().query("site == 'kyiv'"), 1, "ideal").dropna(subset=["y", "phys", "P_h", "ph_et"])
+
+    class RainOnly:
+        def predict(self, x):
+            return x["P_h"].to_numpy() / mh.mm(x)
+
+    class Physics:
+        def predict(self, x):
+            return x["phys"].to_numpy()
+
+    days, back = d[d["P_h"] > 5].head(5), d.sample(20, random_state=1)
+    r = mh.shapley(dict(rain=RainOnly(), physics=Physics()), days, back)
+    np.testing.assert_allclose(r["rain"]["phi"][0], days["P_h"] - back["P_h"].mean())
+    np.testing.assert_allclose(r["rain"]["phi"][1:], 0, atol=1e-9)
+    np.testing.assert_allclose(r["physics"]["pred"], days["phys"] * mh.mm(days), atol=1e-6)  # повний набір = справжній баланс
+    np.testing.assert_allclose(r["physics"]["phi"][3], 0, atol=1e-9)  # минула погода балансу напряму не стосується

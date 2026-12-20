@@ -13,7 +13,6 @@ from agrozone.errors import NotFound, UserError
 
 from ..engine import calibration as calm
 from ..engine import season as se
-from .season import utcnow
 
 
 class CalibrationService:
@@ -34,7 +33,7 @@ class CalibrationService:
         if not ctx.events.sensors:
             raise UserError("experiment_no_sensors")
         last = max(se.utc(s[0]) for s in ctx.events.sensors)
-        end = min(max(last + timedelta(hours=3), ctx.sowing + timedelta(days=3)), utcnow())
+        end = min(max(last + timedelta(hours=3), ctx.sowing + timedelta(days=3)), self.seasons.now(field_id))
         wx, source = self.seasons.weather(ctx, end)
         res = self.seasons._cached(
             self.seasons._key("experiment", field_id, source),

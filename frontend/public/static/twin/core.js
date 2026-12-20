@@ -30,7 +30,10 @@ T.dateLong = (iso) => new Date(iso.length <= 10 ? iso + "T12:00:00" : iso).toLoc
 T.dateFull = (iso) => (iso ? new Date(String(iso).length <= 10 ? iso + "T12:00:00" : iso).toLocaleDateString(T.locale(), { day: "numeric", month: "long" }) : "—");
 T.dateTime = (iso) => new Date(iso).toLocaleString(T.locale(), { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" });
 T.hhmm = (h) => `${String(Math.floor(h) % 24).padStart(2, "0")}:${String(Math.round((h % 1) * 60)).padStart(2, "0")}`;
-T.localInput = function (d = new Date()) { const p = (n) => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; };
+/* «зараз» обраного сезону: ділянка-приклад має власну дату */
+T.asOf = () => { for (const p of T.state.tree) for (const s of p.seasons) if (s.field_id === T.state.fid) return (s.meta || {}).as_of || null; return null; };
+T.now = () => (T.asOf() ? new Date(T.asOf()) : new Date());
+T.localInput = function (d = T.now()) { const p = (n) => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; };
 
 /* ---------------------------------------------------------------- DOM */
 T.$ = (id) => document.getElementById(id);
@@ -125,7 +128,7 @@ T.busy = async function (key, fn) {
 };
 
 /* ---------------------------------------------------------------- сервер */
-T.VERSION = "2.5.0";   // та сама, що __version__ сервера (звіряє тест)
+T.VERSION = "2.6.0";   // та сама, що __version__ сервера (звіряє тест)
 /* Сервер уже новий, а сторінку відкрито до оновлення: одна смуга з кнопкою, без втрати введеного. */
 function checkVersion(r) {
   const v = r.headers && r.headers.get && r.headers.get("X-FieldTwin");

@@ -277,7 +277,7 @@
     if (!$("entries")) return;
     const active = S.entries.filter((e) => e.status === "active" && e.kind === "irrigation");
     const total = active.reduce((s, e) => s + e.payload.amount_mm, 0);
-    const week = active.filter((e) => Date.now() - new Date(e.time).getTime() <= 7 * 864e5).reduce((s, e) => s + e.payload.amount_mm, 0);
+    const week = active.filter((e) => T.now() - new Date(e.time).getTime() <= 7 * 864e5).reduce((s, e) => s + e.payload.amount_mm, 0);
     T.fill($("kpis"), T.kpi(String(active.length), t("data.kpi.count")), T.kpi(T.fmt(total, 1), t("data.kpi.total")), T.kpi(T.fmt(week, 1), t("data.kpi.week")),
       area() ? T.kpi(T.fmt((total * area()) / 1000, 1), t("data.kpi.m3")) : null);
 
@@ -295,7 +295,7 @@
 
     const perDay = {};
     for (const e of active) perDay[dayKey(e.time)] = (perDay[dayKey(e.time)] || 0) + e.payload.amount_mm;
-    const days = []; for (let i = 29; i >= 0; i--) days.push(dayKey(new Date(Date.now() - i * 864e5).toISOString()));
+    const days = []; for (let i = 29; i >= 0; i--) days.push(dayKey(new Date(T.now() - i * 864e5).toISOString()));
     T.chart("dataChart", { type: "bar", data: { labels: days.map((d) => T.date(d)), datasets: [{ label: t("data.chart"), data: days.map((d) => Math.round((perDay[d] || 0) * 10) / 10), backgroundColor: T.css("--water") }] },
       options: { scales: { y: { beginAtZero: true, title: { display: true, text: t("unit.mm") } }, x: { ticks: { maxTicksLimit: 8 } } }, plugins: { legend: { display: false } } } });
   }

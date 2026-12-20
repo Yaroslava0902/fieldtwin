@@ -48,7 +48,7 @@
     const seq = ++S.seq, year = S.view === "year";
     document.querySelectorAll("#ghView button").forEach((b) => b.classList.toggle("on", b.dataset.v === S.view));
     $("ghFromBox").hidden = $("ghLive").hidden = year;
-    const body = { config: S.cfg, start: year ? `${new Date().getFullYear()}-01-01` : S.start, days: year ? 365 : 7, field_id: state.fid || null };
+    const body = { config: S.cfg, start: year ? `${T.now().getFullYear()}-01-01` : S.start, days: year ? 365 : 7, field_id: state.fid || null };
     try {
       const r = await T.busy("busy.gh", () => post(`/plots/${S.plot}/greenhouse/simulate`, body));
       if (seq !== S.seq) return;
@@ -81,7 +81,7 @@
     const d = G.draft.get(); if (d) { for (const k of Object.keys(S.cfg)) if (k in d) S.cfg[k] = d[k]; S.draft = true; G.draft.set(null); }
     if (!S.start || S.fid !== state.fid) {
       S.fid = state.fid;
-      const sim = state.fid ? await T.season() : null, today = iso(new Date());
+      const sim = state.fid ? await T.season() : null, today = iso(T.now());
       // завершений або майбутній сезон: тиждень із його середини, а не порожня зима
       S.start = sim && sim.status !== "running" ? sim.water.date[Math.floor(sim.water.date.length / 2)] : today;
     }

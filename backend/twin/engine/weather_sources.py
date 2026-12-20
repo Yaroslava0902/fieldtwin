@@ -61,6 +61,8 @@ ROUNDING = {"precipitation": 1.0, "shortwave_radiation": 20.0, "relative_humidit
 class NeedBrowser(SourceError):
     """Потрібну відповідь Open-Meteo має принести браузер користувача; запит уже в черзі pending()."""
 
+    must_reach_user = True
+
 
 def _load(path):
     with open(path, encoding="utf-8") as fh:

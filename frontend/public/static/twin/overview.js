@@ -44,7 +44,11 @@
     "ov.k.field": ["Поле або город", "Field or garden"], "ov.k.field.p": ["Овочі, зернові, картопля: від грядки до гектарів", "Vegetables, grain, potatoes: from a bed to hectares"],
     "ov.k.orchard": ["Сад або виноградник", "Orchard or vineyard"], "ov.k.orchard.p": ["Вік насаджень, зимовий мороз, заморозки в цвітіння", "Plant age, winter frost, frost at flowering"],
     "ov.k.greenhouse": ["Теплиця", "Greenhouse"], "ov.k.greenhouse.p": ["Температура, вологість, провітрювання, обігрів і полив", "Temperature, humidity, ventilation, heating and irrigation"],
-    "ov.demo": ["Подивитися на прикладі", "See an example"], "ov.demo.p": ["Створить дві ділянки-приклади: город із томатами та теплицю. Їх можна видалити в «Моїх полях».", "Creates two example plots: a tomato garden and a greenhouse. You can delete them in My fields."],
+    "ov.demo": ["Подивитися на прикладі", "See an example"], "ov.demo.p": ["Город із томатами й теплиця посеред літа. Дату можна пересувати.", "A tomato garden and a greenhouse in mid-summer. You can move the date."],
+    "busy.demo": ["Готую приклад: погода, сезон, журнал…", "Preparing the example: weather, season, journal…"],
+    "demo.b": ["Приклад.", "Example."], "demo.p": ["Поливи тут вигадані. Двійник рахує так, ніби сьогодні:", "The irrigation here is invented. The twin works as if today were:"],
+    "demo.back": ["← тиждень", "← week"], "demo.fwd": ["тиждень →", "week →"], "demo.day": ["Дата прикладу", "Example date"], "demo.del": ["Прибрати приклад", "Remove the example"],
+    "demo.del_p": ["Видалити обидві ділянки-приклади? Ваші ділянки лишаться.", "Delete both example plots? Your own plots stay."], "demo.del_ok": ["Видалити", "Delete"],
     "ov.demo.name": ["Город (приклад)", "Garden (example)"], "ov.demo.gh": ["Теплиця (приклад)", "Greenhouse (example)"],
     "ov.noseason": ["Що росте на ділянці «{p}»?", "What grows on “{p}”?"], "ov.noseason.p": ["Додайте сезон: культуру й дату сівби.", "Add a season: the crop and the sowing date."],
   });
@@ -63,28 +67,55 @@
       el("button", { class: "primary", onclick: () => T.newSeason() }, t("season.new")));
     return el("section", { class: "full start" }, el("h2", {}, t("ov.start")), el("p", {}, t("ov.start.p")),
       el("div", { class: "start-grid" }, ["field", "orchard", "greenhouse"].map((k) => el("button", { type: "button", class: "start-card", onclick: () => T.newPlot(k) }, art(k), el("b", {}, t("ov.k." + k)), el("span", {}, t(`ov.k.${k}.p`))))),
-      el("div", { class: "start-demo" }, el("button", { type: "button", id: "demoBtn", onclick: demo }, t("ov.demo")), el("span", { class: "hint" }, t("ov.demo.p"))));
+      el("div", { class: "start-demo" }, el("button", { type: "button", id: "demoBtn", onclick: () => T.demo() }, t("ov.demo")), el("span", { class: "hint" }, t("ov.demo.p"))));
   };
 
-  async function demo() {
-    $("demoBtn").disabled = true;
+  /* Приклад: город і теплиця, для яких «сьогодні» 20 липня. Дату можна пересувати смугою над вкладками. */
+  const demoSeasons = () => state.tree.flatMap((p) => p.seasons.filter((x) => (x.meta || {}).as_of).map((x) => ({ ...x, plot: p })));
+  T.demo = async function () {
+    const have = demoSeasons()[0], btn = $("demoBtn"); if (btn) btn.disabled = true;
     try {
-      await T.busy("busy.new_season", async () => {
-        const year = new Date().getFullYear() - (new Date().getMonth() < 9 ? 1 : 0);
+      await T.busy("busy.demo", async () => {
+        if (have) return T.reloadTree(have.field_id);
+        const now = new Date(), year = now.getFullYear() - (now < new Date(now.getFullYear(), 6, 21) ? 1 : 0);
+        const at = (md, h = 7) => new Date(`${year}-${md}T${String(h).padStart(2, "0")}:00:00`).toISOString(), today = { as_of: at("07-20", 9) };
+        const put = (fid) => api(`/seasons/${fid}/as-of`, { method: "PUT", body: today });
         const a = await post("/plots", { name: t("ov.demo.name"), lat: 49.23, lon: 28.47, area_m2: 200, kind: "field" });
         const s = await post(`/plots/${a.id}/seasons`, { crop: "tomato", sowing_date: `${year}-05-15`, irrigation_method: "drip", mode: "beginner", inputs: {} });
-        const at = (md, h = 7) => new Date(`${year}-${md}T${String(h).padStart(2, "0")}:00:00`).toISOString();
-        const rows = [["irrigation", "06-12", { amount_mm: 18 }], ["sensor", "06-20", { theta: 33, depth_cm: 20 }], ["irrigation", "07-02", { amount_mm: 22 }], ["irrigation", "07-14", { amount_mm: 25 }],
-          ["phenology", "07-20", { code: "flowering" }], ["sensor", "07-28", { theta: 31, depth_cm: 20 }], ["irrigation", "08-04", { amount_mm: 25 }], ["irrigation", "08-16", { amount_mm: 25 }], ["irrigation", "08-28", { amount_mm: 20 }]];
+        // записи йдуть до кінця літа: пізніші за «сьогодні» з'являються, коли дату пересувають уперед
+        const rows = [["irrigation", "06-12", { amount_mm: 18 }], ["sensor", "06-20", { theta: 33, depth_cm: 20 }], ["irrigation", "07-02", { amount_mm: 22 }], ["irrigation", "07-11", { amount_mm: 25 }], ["phenology", "07-18", { code: "flowering" }],
+          ["irrigation", "07-22", { amount_mm: 25 }], ["sensor", "07-28", { theta: 31, depth_cm: 20 }], ["irrigation", "08-04", { amount_mm: 25 }], ["irrigation", "08-16", { amount_mm: 25 }], ["irrigation", "08-28", { amount_mm: 20 }]];
         for (const [kind, md, payload] of rows) await post(`/seasons/${s.field_id}/journal`, { kind, time: at(md), payload });
+        await put(s.field_id);
         const g = await post("/plots", { name: t("ov.demo.gh"), lat: 49.23, lon: 28.47, area_m2: 72, kind: "greenhouse" });
         const gs = await post(`/plots/${g.id}/seasons`, { crop: "cucumber", sowing_date: `${year}-05-01`, irrigation_method: "drip", mode: "beginner", inputs: {} });
         for (const md of ["05-10", "05-20", "05-30", "06-08", "06-16", "06-24", "07-02", "07-10", "07-18", "07-26", "08-03", "08-11", "08-19"]) await post(`/seasons/${gs.field_id}/journal`, { kind: "irrigation", time: at(md), payload: { amount_mm: md < "06-10" ? 12 : 22 } });
+        await put(gs.field_id);
         await T.reloadTree(s.field_id);
       });
-      T.invalidate(); for (const tab of Object.values(T.tabs)) tab.built = false;
-      await T.openTab("overview");
+      refresh(); await T.openTab("overview");
     } catch (e) { T.fail(e); if ($("demoBtn")) $("demoBtn").disabled = false; }
+  };
+  function refresh() { T.invalidate(); state.advice = null; for (const tab of Object.values(T.tabs)) tab.built = false; }
+
+  /* смуга прикладу: чому тут літо, перехід у часі, прибрати приклад */
+  T.demoBar = function () {
+    const bar = $("demoBar"), now = T.asOf(); bar.hidden = !now; if (!now) return;
+    const row = demoSeasons().find((x) => x.field_id === state.fid), day = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`, cur = new Date(now);
+    const lo = new Date(`${row.sowing_date || row.year + "-05-15"}T09:00:00`); lo.setDate(lo.getDate() + 4);
+    const hi = new Date(Math.min(Date.now(), new Date(`${row.year}-09-30T09:00:00`)));
+    const go = async (d) => {
+      const x = new Date(Math.min(hi, Math.max(lo, d)));
+      try { await T.busy("busy.season", async () => { await api(`/seasons/${state.fid}/as-of`, { method: "PUT", body: { as_of: x.toISOString() } }); await T.reloadTree(state.fid); }); refresh(); await T.openTab(state.tab); } catch (e) { T.fail(e); T.demoBar(); }
+    };
+    const step = (n) => el("button", { type: "button", class: "btn btn-ghost", disabled: n < 0 ? cur <= lo : cur >= hi, onclick: () => { const d = new Date(cur); d.setDate(d.getDate() + n); go(d); } }, t(n < 0 ? "demo.back" : "demo.fwd"));
+    T.fill(bar, el("span", {}, el("b", {}, t("demo.b")), " ", t("demo.p")), el("span", { class: "demo-go" }, step(-7),
+      el("input", { type: "date", id: "demoDay", "aria-label": t("demo.day"), value: day(cur), min: day(lo), max: day(hi), onchange: (e) => { if (e.target.value) go(new Date(e.target.value + "T09:00:00")); } }), step(7)),
+      el("button", { type: "button", class: "link", onclick: remove }, t("demo.del")));
+  };
+  async function remove() {
+    if (!(await T.dialog(t("demo.del"), el("p", {}, t("demo.del_p")), "demo.del_ok"))) return;
+    try { for (const id of new Set(demoSeasons().map((x) => x.plot.id))) await api(`/plots/${id}`, { method: "DELETE" }); await T.reloadTree(); refresh(); await T.openTab("overview"); } catch (e) { T.fail(e); }
   }
 
   /* ------------------------------------------------ сезон */
@@ -132,7 +163,7 @@
     let ins = null; try { ins = state.insights || await api(`/seasons/${state.fid}/insights`); state.insights = ins; } catch (_) { /* необов'язково */ }
     const y = ins && ins.yield && ins.yield.status === "ok" ? ins.yield.hybrid : null;
     $("ovTitle").textContent = `${plot.name}: ${T.cropName(info.crop).toLowerCase()}` + (info.meta && info.meta.name ? ` · ${info.meta.name}` : "");
-    const days = Math.max(1, Math.round((Date.now() - new Date(S.sowing)) / 864e5));
+    const days = Math.max(1, Math.round((T.now() - new Date(S.sowing)) / 864e5));
     $("ovSub").textContent = [String(info.year), t("ov.st." + st), st === "running" ? t("ov.day", { d: String(days) }) : null, area ? `${fmt(area, 0)} м²` : null].filter(Boolean).join(" · ");
     T.fill($("ovQuick"), st === "running" ? el("div", { class: "btns" }, el("b", {}, t("ov.quick")), el("button", { onclick: quickIrr }, t("kind.irrigation")), el("button", { onclick: () => T.quickEntry("sensor", { depth_cm: 20 }) }, t("kind.sensor")),
       T.isGreenhouse() ? null : el("button", { onclick: () => T.quickEntry("rain") }, t("kind.rain")), el("button", { class: "link", onclick: () => T.openTab("journal") }, t("ov.more"))) : null);
@@ -159,7 +190,7 @@
         yieldKpi("ov.yield"), T.kpi(String(sm.stress_days), t("ov.sum.days"))), el("div", { class: "chart-box" }, el("canvas", { id: "ovChart", role: "img", "aria-label": t("ov.water") })));
       waterChart(S, 0);
       T.fill($("ovSide"), el("h2", {}, t("ov.pro.prep")), el("p", {}, t("ov.pro.prep.p")), el("div", { class: "btns col" }, T.isGreenhouse() ? el("button", { class: "primary", onclick: () => T.openTab("climate") }, t("tab.climate")) : null,
-        el("button", { onclick: () => T.openTab("params") }, t("sub.params")), el("button", { onclick: () => T.openTab("network") }, t("sub.network")), el("button", { onclick: () => T.openTab("water") }, t("ov.next.sc"))));
+        el("button", { onclick: () => T.openTab("params") }, t("sub.params")), el("button", { onclick: () => T.openTab("network") }, t("sub.network")), el("button", { onclick: () => T.openTab("water") }, t("ov.next.sc")), el("button", { class: "link", onclick: () => T.demo() }, t("ov.demo"))));
     }
     $("ovPlantBox").hidden = st === "projection"; $("ovRecentBox").hidden = st === "projection";
 
