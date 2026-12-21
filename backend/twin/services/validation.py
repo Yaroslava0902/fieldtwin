@@ -48,19 +48,27 @@ def irrigation(p: dict, area_m2) -> dict:
     return out
 
 
+YIELD_TOLERANCE = 0.05  # т/га і кг з ділянки можуть розходитися на 5 % (округлення); більше — помилка введення
+
+
 def yield_entry(p: dict, area_m2) -> dict:
     basis = p.get("basis") or "fresh"
     if basis not in ("fresh", "dry"):
         raise UserError("yield_basis")
+    t_ha = from_kg = None
     if _given(p, "t_ha"):
         t_ha = number(p["t_ha"], "t_ha", 0, 300)
-    elif _given(p, "kg"):
+    if _given(p, "kg"):
         area = p.get("area_m2") or area_m2
         if not area:
             raise UserError("area_required")
-        t_ha = number(p["kg"], "kg", 0, 1e7) / float(area) * 10.0
-    else:
+        from_kg = number(p["kg"], "kg", 0, 1e7) / float(area) * 10.0
+    if t_ha is None and from_kg is None:
         raise UserError("yield_required")
+    if t_ha is not None and from_kg is not None and abs(t_ha - from_kg) > YIELD_TOLERANCE * max(t_ha, from_kg, 1e-9):
+        # обидва числа введено, і вони описують різні врожаї: не вгадуємо, яке правильне
+        raise UserError("yield_conflict", t_ha=round(t_ha, 2), from_kg=round(from_kg, 2))
+    t_ha = t_ha if t_ha is not None else from_kg
     return dict(t_ha=round(t_ha, 3), basis=basis)
 
 

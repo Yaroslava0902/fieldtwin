@@ -7,6 +7,7 @@
     python -m hydrobrain diag --lat 49.3 --lon 28.3   — перевірити кожне джерело даних окремо
 Опції demo: --lat/--lon (координати поля), --crop, --sowing (дата сівби РРРР-ММ-ДД)
 """
+from .messages import uk
 from __future__ import annotations
 
 import argparse
@@ -48,7 +49,7 @@ def main():
     print("Поле:", f["field_id"])
     print("Ґрунт (розраховано):", f["soil_hydraulics"])
     for w in f["warnings"]:
-        print("  !", w)
+        print("  !", uk(w))
     if a.live:
         r = b.recommend(f["field_id"])
     else:

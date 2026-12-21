@@ -23,6 +23,8 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
+from .messages import msg
+
 PRIOR_WEIGHT = 2.0       # «вага» довідника в подіях зволоження
 FC_LAG_H = 48            # год після піку: стандартне визначення FC (стікання 1–3 доби)
 MIN_DAYS_WP = 30         # мінімум діб спостережень, щоб говорити про нижню межу
@@ -51,7 +53,7 @@ def estimate_fc_wp(times, theta, prior_fc: float, prior_wp: float, rain_times=No
     out = dict(theta_fc=float(prior_fc), theta_wp=float(prior_wp), n_events=0, fc_samples=[],
                fc_from_data=None, wp_from_data=None, n_days=0, notes=notes)
     if len(s) < 48:
-        notes.append("замало показів датчика (< 2 діб) — лишаємо довідникові значення")
+        notes.append(msg("cal_few_readings"))
         return out
     out["n_days"] = int(s.notna().sum() // 24)
     rain = None
@@ -92,20 +94,20 @@ def estimate_fc_wp(times, theta, prior_fc: float, prior_wp: float, rain_times=No
         fc = (n * fc_obs + PRIOR_WEIGHT * prior_fc) / (n + PRIOR_WEIGHT)
         out.update(theta_fc=float(fc), fc_from_data=fc_obs, n_events=int(n),
                    fc_samples=[round(float(x), 4) for x in strong])
-        notes.append(f"θFC: {n} сильних подій зволоження, θ через {FC_LAG_H} год після піку ≈ {fc_obs:.3f}")
+        notes.append(msg("cal_fc_events", n=int(n), lag=FC_LAG_H, fc=round(fc_obs, 3)))
     else:
-        notes.append("θFC: не знайдено подій зволоження зі стіканням — лишаємо довідник")
+        notes.append(msg("cal_fc_none"))
     if out["n_days"] >= MIN_DAYS_WP:
         low = float(np.nanpercentile(s, 1))
         out["wp_from_data"] = low
         if low < prior_wp:
             out["theta_wp"] = low
-            notes.append(f"θWP: ґрунт висихав до {low:.3f} < довідника {prior_wp:.3f} — беремо {low:.3f}")
+            notes.append(msg("cal_wp_dried", low=round(low, 3), prior=round(prior_wp, 3)))
         else:
-            notes.append(f"θWP: ґрунт не висихав нижче {low:.3f} (довідник {prior_wp:.3f}) — даних про в'янення немає")
+            notes.append(msg("cal_wp_not_dry", low=round(low, 3), prior=round(prior_wp, 3)))
     else:
-        notes.append(f"θWP: замало діб ({out['n_days']} < {MIN_DAYS_WP}) — лишаємо довідник")
+        notes.append(msg("cal_wp_few_days", n=int(out["n_days"]), need=MIN_DAYS_WP))
     if out["theta_fc"] - out["theta_wp"] < 0.03:          # фізична узгодженість
         out["theta_wp"] = out["theta_fc"] - 0.03
-        notes.append("θWP обмежено: θFC − θWP ≥ 0.03")
+        notes.append(msg("cal_wp_limited"))
     return out
