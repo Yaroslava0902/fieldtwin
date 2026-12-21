@@ -284,6 +284,9 @@ def input_schema(mode="beginner"):
 
 
 # ---------------------------------------------------------------------------
+SOIL_THETA_TOLERANCE = 0.08  # м³/м³: більша розбіжність між введеним θ і текстурою — попередження
+
+
 class Resolver:
     """Збирає повний набір параметрів: користувач → API → довідники → за замовчуванням → розраховано."""
 
@@ -468,6 +471,14 @@ class Resolver:
         wp = P["theta_wp"] if P["theta_wp"] is not None else hyd["theta_wp"]
         if fc <= wp:
             raise ValueError("Вологість θFC має бути більшою за θWP")
+        # Значення, введене вручну, має пріоритет, але розбіжність із текстурою показуємо: з текстури й далі
+        # беруться Ksat, сток і випаровування з поверхні, тож суперечливі дані дають суперечливий ґрунт.
+        for k, name in (("theta_fc", "θFC"), ("theta_wp", "θWP")):
+            if P[k] is not None and (prov.get(k) or {}).get("source") == "user" \
+                    and abs(float(P[k]) - hyd[k]) > SOIL_THETA_TOLERANCE:
+                warnings.append(f"Введене вручну {name} = {float(P[k]):.2f} м³/м³ не узгоджується з текстурою ґрунту "
+                                f"(пісок {P['sand']:.0f} %, глина {P['clay']:.0f} %: за Saxton & Rawls {name} ≈ {hyd[k]:.2f}). "
+                                f"Розрахунок бере ваше значення; перевірте текстуру або {name}")
 
         # σ_geo — з походження ґрунтових даних і геології
         if P.get("sigma_geo") is None:

@@ -36,6 +36,7 @@
     "msg.area_required": ["Для обсягу в м³ або урожаю в кг потрібна площа ділянки.", "A plot area is needed for a volume in m³ or a yield in kg."],
     "msg.bool_required": ["Потрібно так або ні.", "Yes or no is required."],
     "msg.yield_basis": ["Маса урожаю: «сира» або «суха».", "Yield mass: “fresh” or “dry”."],
+    "msg.yield_conflict": ["Урожай у т/га ({t_ha}) і в кг з ділянки ({from_kg} т/га) не збігаються. Залиште одне з двох або виправте число.", "The yield in t/ha ({t_ha}) and in kg from the plot ({from_kg} t/ha) disagree. Keep one of the two or fix the number."],
     "msg.yield_required": ["Вкажіть урожай у т/га або в кг з ділянки.", "Give the yield in t/ha or in kg from the plot."],
     "msg.fertilizer_unknown": ["Невідомий тип добрива.", "Unknown fertiliser type."],
     "msg.phenology_unknown": ["Оберіть фазу зі списку.", "Pick a stage from the list."],
