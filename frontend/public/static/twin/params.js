@@ -228,7 +228,7 @@
         el("div", { class: "pr-list" }, items.map(row)));
     }));
     const w = S.data.warnings || [];
-    T.fill($("prWarn"), w.length ? el("details", { class: "more" }, el("summary", {}, `${t("pr.warnings")} (${w.length})`), el("ul", { class: "warn-list" }, w.map((x) => el("li", {}, x)))) : null);
+    T.fill($("prWarn"), w.length ? el("details", { class: "more" }, el("summary", {}, `${t("pr.warnings")} (${w.length})`), el("ul", { class: "warn-list" }, w.map((x) => el("li", {}, T.msg(x))))) : null);
     updateBar();
   }
 

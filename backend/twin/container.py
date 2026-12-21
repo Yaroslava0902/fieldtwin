@@ -47,7 +47,9 @@ class TwinBrain(HydroBrain):
     def load_field(self, fid):
         f = super().load_field(fid)
         # «Рельєф недоступний: https://… (Caused by …)» → лише зрозуміла частина
-        f["warnings"] = [re.split(r"\s*[:(]\s*(?:геологічні сервіси|SoilGrids недоступний|REST|https?://)", str(w))[0]
+        # старі поля могли зберегти рядки з технічними деталями; нові зауваження — коди (hydrobrain/messages.py)
+        f["warnings"] = [w if isinstance(w, dict) else
+                         re.split(r"\s*[:(]\s*(?:геологічні сервіси|SoilGrids недоступний|REST|https?://)", str(w))[0]
                          for w in f.get("warnings") or []]
         f["params"]["dvs_speed"] = phenology.field_speed(f["params"], self._is_greenhouse(fid))
         return f

@@ -21,7 +21,7 @@ def _resolve(**kw):
 
 
 def _soil_warnings(warnings):
-    return [w for w in warnings if "не узгоджується з текстурою" in w]
+    return [w for w in warnings if isinstance(w, dict) and w["code"] == "theta_vs_texture"]
 
 
 def test_manual_theta_far_from_texture_is_used_but_flagged():
@@ -30,8 +30,9 @@ def test_manual_theta_far_from_texture_is_used_but_flagged():
     assert P["theta_fc"] == pytest.approx(0.40)  # пріоритет у користувача
     assert prov["theta_fc"]["source"] == "user"
     found = _soil_warnings(warnings)
-    assert len(found) == 1 and "θFC" in found[0]
-    assert f"{sandy['theta_fc']:.2f}" in found[0]  # друге число теж показано
+    assert len(found) == 1 and found[0]["name"] == "θFC"
+    assert found[0]["value"] == pytest.approx(0.40)
+    assert found[0]["texture"] == pytest.approx(round(sandy["theta_fc"], 2))  # друге число теж показано
 
 
 def test_manual_theta_close_to_texture_gives_no_warning():

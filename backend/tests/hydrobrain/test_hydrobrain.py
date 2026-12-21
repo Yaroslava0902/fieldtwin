@@ -144,7 +144,7 @@ def test_dry_soil_means_irrigate(tmp_path):
 def test_beginner_cannot_override_expert_params(tmp_path):
     b = HydroBrain(str(tmp_path), offline=True)
     f = b.create_field(dict(lat=49, lon=30, crop="tomato", sowing_date="2026-05-01", bd=1.7), mode="beginner")
-    assert f["params"]["bd"] != 1.7 and any("розширеному" in w for w in f["warnings"])
+    assert f["params"]["bd"] != 1.7 and any(w["code"] == "param_expert_only" for w in f["warnings"])
     f2 = b.create_field(dict(lat=49, lon=30, crop="tomato", sowing_date="2026-05-01", bd=1.7), mode="expert")
     assert f2["params"]["bd"] == 1.7
 

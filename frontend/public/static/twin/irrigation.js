@@ -56,7 +56,7 @@
     "ir.deficit": ["{pct}% (дефіцит {dr} мм із {taw})", "{pct}% (deficit {dr} mm of {taw})"], "ir.duration": ["≈ {min} хв", "≈ {min} min"], "ir.duration_label": ["Тривалість", "Duration"],
     "ir.conf": ["Упевненість", "Confidence"], "ir.risk": ["Ризик стресу за 48 год", "Stress risk within 48 h"], "ir.core": ["Ядро прогнозу", "Forecast core"],
     "ir.core.ml": ["фізика + ML-ядро", "physics + ML core"], "ir.core.physics": ["фізика", "physics"], "ir.core.ml_local": ["фізика + локальне ML", "physics + local ML"],
-    "ir.why": ["Чому так", "Why"], "ir.hb_notes": ["Нотатки HydroBrain (українською)", "HydroBrain notes (in Ukrainian)"],
+    "ir.why": ["Чому так", "Why"], "ir.hb_notes": ["Нотатки HydroBrain", "HydroBrain notes"],
     "ir.traj": ["Дефіцит води на 72 год (медіана і розкид сценаріїв)", "Water deficit over 72 h (median and scenario spread)"],
     "ir.dr": ["Дефіцит, мм", "Deficit, mm"], "ir.raw": ["Поріг стресу", "Stress threshold"], "ir.best": ["Найкращий сценарій", "Best case"], "ir.worst": ["Найгірший сценарій", "Worst case"],
     "ir.plan": ["План поливів на тиждень", "Irrigation plan for the week"], "ir.start": ["Початок поливу", "Start time"], "ir.members": ["Скільки минулих років узяти", "Past years to use"],
@@ -221,7 +221,7 @@
       ["", `${Number(info.plot.lat).toFixed(3)}, ${Number(info.plot.lon).toFixed(3)}`]].filter((f) => f && f[1] != null && f[1] !== "");
     T.fill($("hbFacts"), facts.map(([k, x]) => el("li", {}, k ? el("span", {}, k + " ") : null, x)));
     const w = pr.warnings || [];
-    T.fill($("hbWarn"), w.length ? el("details", { class: "more" }, el("summary", {}, t("hb.warn", { n: String(w.length) })), el("div", { class: "hb-warn" }, w.map((x) => el("div", {}, x)))) : null);
+    T.fill($("hbWarn"), w.length ? el("details", { class: "more" }, el("summary", {}, t("hb.warn", { n: String(w.length) })), el("div", { class: "hb-warn" }, w.map((x) => el("div", {}, T.msg(x))))) : null);
     S.mode = pr.mode; $("hbFt").hidden = pr.mode !== "expert";
     T.fill($("hbMode"), T.modeSeg(pr.mode, setMode), pr.mode === "expert" ? el("button", { class: "link", onclick: () => T.openTab("params") }, t("hb.allpar", { n: String(pr.params.length) })) : null);
   }
@@ -327,7 +327,7 @@
       r.today ? el("details", { class: "more", open: !!full }, el("summary", {}, t("hb.tech")),
         el("p", { class: "hint num" }, t("hb.tech.txt", { stage: String(r.today.stage), dvs: String(r.today.dvs), kcb: String(r.today.kcb), p: String(r.today.p), km: String(r.today.k_micro), ece: String(r.today.ece),
           dr: String(m.depletion_mm), drs: String(m.depletion_sigma_mm), taw: String(m.taw_mm), raw: String(m.raw_mm), bias: String(m.sensor_bias), kf: String(r.today.k_field), um: String(am ? am.user_multiplier : "—"), mad: String(r.today.mad_factor) })),
-        (r.notes || []).length ? el("div", { class: "hb-warn" }, r.notes.map((n) => el("div", {}, /https?:/.test(n) ? n.slice(0, n.search(/https?:/)).replace(/\s*\([^()]*$/, "") : n))) : null) : null];
+        (r.notes || []).length ? el("div", { class: "hb-warn" }, r.notes.map((n) => el("div", {}, typeof n === "string" && /https?:/.test(n) ? n.slice(0, n.search(/https?:/)).replace(/\s*\([^()]*$/, "") : T.msg(n)))) : null) : null];
   };
 
   /* шкала вологості: в'янення → поріг стресу → FC, з розкидом оцінки */
@@ -364,7 +364,7 @@
     try {
       const r = await T.busy("busy.advice", () => post(`/seasons/${state.fid}/calibrate-soil`));
       T.invalidate(); for (const [n, tab] of Object.entries(T.tabs)) if (n !== "irrigation") tab.built = false;
-      T.say(r.applied ? t("hb.calib_ok", { fc: fmt(r.theta_fc * 100, 1), wp: fmt(r.theta_wp * 100, 1) }) : t("hb.calib_no", { n: (r.notes || []).slice(-1)[0] || "" }), !!r.applied);
+      T.say(r.applied ? t("hb.calib_ok", { fc: fmt(r.theta_fc * 100, 1), wp: fmt(r.theta_wp * 100, 1) }) : t("hb.calib_no", { n: T.msg((r.notes || []).slice(-1)[0]) }), !!r.applied);
       await fieldCard();
     } catch (e) { T.fail(e); }
   }

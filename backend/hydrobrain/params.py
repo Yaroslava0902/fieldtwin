@@ -15,6 +15,7 @@ import math
 from dataclasses import asdict, dataclass, field
 from datetime import date, datetime, timezone
 
+from .messages import msg
 from .databases import (CROPS, DRAINAGE_CLASSES, FERTILIZERS, GEOLOGY, IRRIGATION_METHODS,
                         SOILS_UA)
 
@@ -306,10 +307,10 @@ class Resolver:
             if v is None or v == "":
                 continue
             if k not in SPEC:
-                warnings.append(f"Невідомий параметр «{k}» — проігноровано")
+                warnings.append(msg("param_unknown", key=k))
                 continue
             if k not in allowed:
-                warnings.append(f"«{SPEC[k].name_uk}» доступний лише в розширеному режимі — взято автоматичне значення")
+                warnings.append(msg("param_expert_only", key=k, name=SPEC[k].name_uk))
                 continue
             u[k] = _validate_value(SPEC[k], v)
 
@@ -324,7 +325,7 @@ class Resolver:
         put("lat", float(u["lat"]), "user")
         put("lon", float(u["lon"]), "user")
         if not (44 <= P["lat"] <= 53 and 22 <= P["lon"] <= 41):
-            warnings.append("Координати поза межами України — довідники розраховані на українські умови")
+            warnings.append(msg("outside_ukraine"))
 
         # --- рельєф
         terrain = None
@@ -332,7 +333,7 @@ class Resolver:
             try:
                 terrain = self.sources.terrain(P["lat"], P["lon"])
             except Exception as e:
-                warnings.append(f"Рельєф (DEM) недоступний: {e}")
+                warnings.append(msg("dem_unavailable"))  # деталі помилки — не для людини
         for k, dflt in (("alt", 150.0), ("slope_deg", 0.0), ("aspect_deg", 180.0)):
             if k in u:
                 put(k, float(u[k]), "user")
@@ -350,7 +351,7 @@ class Resolver:
                 try:
                     geo_info = self.sources.geology(P["lat"], P["lon"])
                 except Exception as e:
-                    warnings.append(f"Геологія: {e}")
+                    warnings.append(msg("geology_unavailable"))
             if geo_info and geo_info["geo"] != "unknown":
                 put("geo", geo_info["geo"], "api", f'{geo_info["source"]}: {geo_info["description"][:120]}')
             else:
@@ -370,11 +371,11 @@ class Resolver:
             try:
                 sg = self.sources.soilgrids(P["lat"], P["lon"])
             except Exception as e:
-                warnings.append(f"SoilGrids недоступний: {e}")
+                warnings.append(msg("soilgrids_unavailable"))
         if soil_src != "preset":
             if sg:
                 if sg.get("note"):
-                    warnings.append("SoilGrids: " + sg["note"])
+                    warnings.append(msg("soilgrids_neighbour"))
                 soil_src = "api"
                 # властивості, яких SoilGrids не дає (структура, ефективна глибина, засоленість, ґрунтові води), —
                 # від найближчого за текстурою і гумусом типу ґрунту України, а не від «чорнозему за замовчуванням»
@@ -387,7 +388,7 @@ class Resolver:
             else:
                 put("soil_type_ua", "chornozem_typical", "default",
                     "API недоступні — взято чорнозем типовий; оберіть тип ґрунту вручну для точності")
-                warnings.append("Тип ґрунту не визначено автоматично — використано чорнозем типовий")
+                warnings.append(msg("soil_type_default"))
         for k in ("sand", "clay", "om", "bd", "ph"):
             if k in u:
                 put(k, float(u[k]), "user")
@@ -396,8 +397,7 @@ class Resolver:
             else:
                 put(k, base[k], {"preset": "preset", "api": "derived"}.get(soil_src, "default"), base["name_uk"])
         if sg and soil_src == "preset" and abs(sg["clay"] - base["clay"]) > 15:
-            warnings.append(f"Вибраний тип ґрунту має глини {base['clay']}%, а SoilGrids показує "
-                            f"{sg['clay']:.0f}% — перевірте тип ґрунту")
+            warnings.append(msg("soil_type_clay_mismatch", preset=round(float(base["clay"])), soilgrids=round(float(sg["clay"]))))
         for k, bk in (("ece_soil", "ece"), ("structure", "structure"), ("ds", "depth")):
             if k in u:
                 put(k, u[k] if k == "structure" else float(u[k]), "user")
@@ -458,7 +458,7 @@ class Resolver:
             today = datetime.now(timezone.utc).date()
             put("sowing_date", date(today.year, 4, 25).isoformat(), "default",
                 "дата сівби не вказана — взято 25 квітня поточного року")
-            warnings.append("Не вказано дату сівби — стадія росту оцінена приблизно")
+            warnings.append(msg("sowing_date_default"))
         if P.get("structure") is None:
             P["structure"] = "medium"
 
@@ -476,9 +476,8 @@ class Resolver:
         for k, name in (("theta_fc", "θFC"), ("theta_wp", "θWP")):
             if P[k] is not None and (prov.get(k) or {}).get("source") == "user" \
                     and abs(float(P[k]) - hyd[k]) > SOIL_THETA_TOLERANCE:
-                warnings.append(f"Введене вручну {name} = {float(P[k]):.2f} м³/м³ не узгоджується з текстурою ґрунту "
-                                f"(пісок {P['sand']:.0f} %, глина {P['clay']:.0f} %: за Saxton & Rawls {name} ≈ {hyd[k]:.2f}). "
-                                f"Розрахунок бере ваше значення; перевірте текстуру або {name}")
+                warnings.append(msg("theta_vs_texture", name=name, value=round(float(P[k]), 2), texture=round(float(hyd[k]), 2),
+                                    sand=round(float(P["sand"])), clay=round(float(P["clay"]))))
 
         # σ_geo — з походження ґрунтових даних і геології
         if P.get("sigma_geo") is None:

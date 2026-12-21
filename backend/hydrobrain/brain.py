@@ -35,6 +35,7 @@ from .decision import decide
 from .learning import FeatureEngineer, UserPreferenceLearner, append_training_row
 from . import ml_forecast as mlf
 from . import meteo
+from .messages import msg
 from .soil_calibration import estimate_fc_wp
 from .sources import DataSources, SourceError
 
@@ -213,7 +214,7 @@ class HydroBrain:
             user_theta = any(k in inputs for k in ("theta_fc", "theta_wp"))
             if soil_changed:
                 f["soil_calibration"] = None
-                warnings.append("Ґрунт змінено — калібрування θFC/θWP за датчиком скинуто; його можна повторити")
+                warnings.append(msg("soil_cal_reset"))
             elif not user_theta:
                 self._apply_soil_cal(P, prov, cal)
         f.update(inputs=inputs, params=P, provenance=prov, warnings=warnings, mode=mode,
@@ -287,7 +288,7 @@ class HydroBrain:
             rv = (rv or []) + [v for _, v in irr]
         res = estimate_fc_wp(times, theta, prior["theta_fc"], prior["theta_wp"], rt, rv) if len(ev) >= 2 else \
             dict(theta_fc=prior["theta_fc"], theta_wp=prior["theta_wp"], n_events=0, n_days=0,
-                 notes=["замало показів датчика (потрібно щонайменше 2, а для оцінки θFC — події зволоження)"])
+                 notes=[msg("cal_few_readings")])
         res["prior"] = prior
         res["time"] = datetime.now(timezone.utc).isoformat()
         user_set = any(k in f["inputs"] for k in ("theta_fc", "theta_wp"))
@@ -295,7 +296,7 @@ class HydroBrain:
         changed = abs(res["theta_fc"] - old[0]) > 0.005 or abs(res["theta_wp"] - old[1]) > 0.005
         res["applied"] = bool(apply and changed and not user_set)
         if user_set:
-            res["notes"].append("θFC/θWP задано користувачем — калібрування лише показує оцінку, не змінює їх")
+            res["notes"].append(msg("cal_user_theta"))
         if res["applied"]:
             f["soil_calibration"] = res
             self._apply_soil_cal(P, f["provenance"], res)
@@ -879,7 +880,7 @@ class HydroBrain:
              for k, v in wx.items() if k != "times"}
         i_now = max(0, max(i for i, t in enumerate(times) if t <= now))
         if times[-1] < now + timedelta(hours=24):
-            notes.append("Прогноз погоди коротший за 24 год — рішення менш надійне")
+            notes.append(msg("forecast_short"))
         for key in ("temperature_2m", "relative_humidity_2m", "wind_speed_10m", "shortwave_radiation", "precipitation"):
             try:
                 values = np.asarray(W[key], float)
@@ -1024,7 +1025,7 @@ class HydroBrain:
                 ens = self.sources.ensemble_precip(P["lat"], P["lon"], forecast_days=math.ceil(horizon / 24) + 1)
                 members = _align_members(ens, times[a:b])
             except Exception as e:
-                notes.append(f"Ансамбль опадів недоступний ({str(e)[:60]}) — невизначеність з імовірності опадів")
+                notes.append(msg("ensemble_unavailable"))
         ctx_now = _ctx(S, i_now, state, None, P, eng, rain_hist, precip_f, prob_f)
         user_mult = user.multiplier(ctx_now)
         P["user_mult_max"] = user.max_up
@@ -1132,7 +1133,7 @@ class HydroBrain:
         try:
             auto_ft = self._maybe_auto_finetune(f, now)
         except Exception as e:                       # донавчання не повинно ламати рекомендацію
-            notes.append(f"Автоматичне донавчання не вдалося: {str(e)[:80]}")
+            notes.append(msg("finetune_failed"))
         guidance = self._guidance(f, core, auto_ft)
         self._save(f)
         out = dict(field_id=fid, time_utc=now.isoformat(), forecast_core=core, orientative=orientative,
@@ -1278,5 +1279,5 @@ def _initial_depletion(eng, S, W, start, taw0):
         rel = np.clip((th - 0.10) / (0.38 - 0.10), 0.0, 1.0)
         dr_nwp = (1.0 - rel) * taw0
         dr = 0.5 * dr_nwp + 0.5 * seasonal
-        return float(dr), max(0.25 * taw0, 5.0), "Стартова вологість: модель Open-Meteo + сезонне припущення (додайте показ датчика для точності)"
-    return float(seasonal), max(0.3 * taw0, 5.0), "Стартова вологість: сезонне припущення (додайте показ датчика для точності)"
+        return float(dr), max(0.25 * taw0, 5.0), msg("start_openmeteo")
+    return float(seasonal), max(0.3 * taw0, 5.0), msg("start_seasonal")
